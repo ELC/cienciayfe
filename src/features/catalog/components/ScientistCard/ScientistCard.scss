@@ -1,0 +1,124 @@
+@use "../../field-colors" as *;
+
+.scientist-card {
+  display: block;
+  container-type: inline-size;
+  aspect-ratio: 5 / 7;
+  color: inherit;
+  text-decoration: none;
+  perspective: 1000px;
+
+  &:hover &__inner,
+  &:focus-visible &__inner {
+    transform: rotateY(180deg);
+  }
+
+  @include field-colors;
+
+  &--unverified &__face {
+    border-style: dashed;
+  }
+
+  &__inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 600ms;
+    transform-style: preserve-3d;
+  }
+
+  &__face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--color-surface);
+    border: var(--card-frame-width) solid var(--field);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+    backface-visibility: hidden;
+
+    &--back {
+      display: grid;
+      grid-template-rows: repeat(3, auto) minmax(0, 1fr) auto;
+      gap: var(--space-2);
+      padding: var(--space-4);
+      background: linear-gradient(160deg, var(--color-surface), var(--color-bg));
+      transform: rotateY(180deg);
+    }
+  }
+
+  &__art {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  &__caption {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    padding: var(--space-8) var(--space-4) var(--space-4);
+    background: linear-gradient(transparent, var(--color-bg) 70%);
+  }
+
+  &__name {
+    margin: 0;
+    font-size: var(--font-size-base);
+    color: var(--color-accent);
+
+    &--title {
+      font-family: var(--font-family-serif);
+      font-size: var(--font-size-large);
+      line-height: 1.15;
+    }
+  }
+
+  &__years {
+    font-size: var(--font-size-small);
+    color: var(--color-text-muted);
+  }
+
+  &__field {
+    margin: 0;
+    font-size: var(--font-size-xsmall);
+    font-weight: 600;
+    color: var(--field);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    filter: brightness(1.6);
+  }
+
+  &__heading {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  &__rule {
+    width: 100%;
+    margin: var(--space-1) 0;
+    border: none;
+    border-top: 1px solid var(--field);
+  }
+
+  &__hook {
+    align-self: center;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--font-family-serif);
+    font-size: clamp(0.9rem, 6.5cqi, 1.2rem);
+    font-style: italic;
+    line-height: 1.5;
+    text-wrap: pretty;
+    opacity: 0.9;
+  }
+
+  &__more {
+    place-self: end;
+    font-size: var(--font-size-small);
+    color: var(--color-accent);
+  }
+}

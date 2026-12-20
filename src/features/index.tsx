@@ -4,9 +4,10 @@ import { NavLink, type RouteObject } from "react-router-dom";
 import { type AppFeature, hasNav } from "@shared";
 
 import { aboutFeature } from "./about/index.js";
+import { catalogFeature } from "./catalog/index.js";
 import { homeFeature } from "./home/index.js";
 
-const features: AppFeature[] = [homeFeature, aboutFeature];
+const features: AppFeature[] = [homeFeature, catalogFeature, aboutFeature];
 
 export const featureRoutes: RouteObject[] = features.flatMap(
   (feature) => feature.routes,

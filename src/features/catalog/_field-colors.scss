@@ -1,0 +1,25 @@
+@mixin field-colors {
+  &--astronomy {
+    --field: var(--field-astronomy);
+  }
+
+  &--physics {
+    --field: var(--field-physics);
+  }
+
+  &--chemistry {
+    --field: var(--field-chemistry);
+  }
+
+  &--mathematics {
+    --field: var(--field-mathematics);
+  }
+
+  &--biology {
+    --field: var(--field-biology);
+  }
+
+  &--cosmology {
+    --field: var(--field-cosmology);
+  }
+}
