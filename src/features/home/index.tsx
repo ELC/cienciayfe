@@ -1,8 +1,8 @@
-import { AppNavFeature } from "@shared";
+import type { AppNavFeature } from "@shared";
 
 import { HomePage } from "./HomePage.js";
 
-export const homeFeature = new AppNavFeature(
-  [{ index: true, element: <HomePage /> }],
-  { path: "/", label: "Inicio" },
-);
+export const homeFeature: AppNavFeature = {
+  routes: [{ index: true, element: <HomePage /> }],
+  nav: { path: "/", label: "Inicio" },
+};
