@@ -12,6 +12,7 @@ export default defineConfig({
     alias: {
       "@shared/shell": path.join(projectRoot, "src/shared/shell/index.ts"),
       "@features": path.join(projectRoot, "src/features/index.tsx"),
+      "@styles": path.join(projectRoot, "src/styles"),
     },
   },
   plugins: [react()],
