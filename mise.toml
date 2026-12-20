@@ -1,0 +1,25 @@
+min_version = "2024.12.0"
+
+[tools]
+node = "26.13.0"
+
+[tasks.install]
+description = "Install npm dependencies"
+run = "npm install"
+
+[tasks.dev]
+description = "Start the Vite dev server"
+run = "npm run dev"
+
+[tasks.build]
+description = "Production build"
+run = "npm run build"
+
+[tasks."build:pages"]
+description = "Production build for GitHub Pages (CI)"
+env = { VITE_BASE = "/cienciayfe/" }
+run = [
+  "npm ci",
+  "npm run build",
+  "cp dist/index.html dist/404.html",
+]
