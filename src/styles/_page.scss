@@ -1,0 +1,29 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: var(--layout-prose-width);
+  margin: 0 auto;
+  padding-block: var(--space-8);
+
+  &--wide {
+    max-width: var(--layout-wide-width);
+  }
+
+  &__kicker {
+    margin: 0;
+    font-size: var(--font-size-small);
+    color: var(--color-accent);
+    text-align: center;
+    letter-spacing: 0.1em;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--font-size-title);
+    font-weight: 200;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+  }
+}
