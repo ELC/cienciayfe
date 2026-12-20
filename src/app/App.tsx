@@ -1,16 +1,27 @@
 import type { ReactElement } from "react";
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter, Navigate, useRoutes } from "react-router-dom";
 
-import { AppRoutes } from "./AppRoutes.js";
+import { featureRoutes } from "@features";
+import { routerBasename } from "@shared";
+
+import { AppLayout } from "./AppLayout.js";
+
+function AppRoutes(): ReactElement | null {
+  return useRoutes([
+    {
+      element: <AppLayout />,
+      children: [
+        ...featureRoutes,
+        { path: "*", element: <Navigate to="/" replace /> },
+      ],
+    },
+  ]);
+}
 
 function App(): ReactElement {
   return (
-    <BrowserRouter
-      basename={import.meta.env.BASE_URL.replace(/\/$/, "") || undefined}
-    >
-      <main>
-        <AppRoutes />
-      </main>
+    <BrowserRouter basename={routerBasename}>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

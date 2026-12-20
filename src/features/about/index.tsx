@@ -1,9 +1,10 @@
-import { AppFeature } from "@shared/shell";
+import { AppNavFeature } from "@shared";
 
 import { AboutPage } from "./AboutPage.js";
 
-export const aboutFeature = new AppFeature({
-  id: "about",
-  routes: [{ path: "about", element: <AboutPage /> }],
-  homeEntries: [{ path: "/about", label: "Acerca de" }],
-});
+const ABOUT_PATH = "about";
+
+export const aboutFeature = new AppNavFeature(
+  [{ path: ABOUT_PATH, element: <AboutPage /> }],
+  { path: `/${ABOUT_PATH}`, label: "Acerca de" },
+);

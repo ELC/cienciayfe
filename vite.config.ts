@@ -10,7 +10,7 @@ export default defineConfig({
   base: process.env.VITE_BASE ?? "/",
   resolve: {
     alias: {
-      "@shared/shell": path.join(projectRoot, "src/shared/shell/index.ts"),
+      "@shared": path.join(projectRoot, "src/shared/index.ts"),
       "@features": path.join(projectRoot, "src/features/index.tsx"),
       "@styles": path.join(projectRoot, "src/styles"),
     },

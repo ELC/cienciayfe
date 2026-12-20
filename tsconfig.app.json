@@ -8,7 +8,7 @@
     "skipLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@shared/shell": ["src/shared/shell/index.ts"],
+      "@shared": ["src/shared/index.ts"],
       "@features": ["src/features/index.tsx"],
       "@styles/*": ["src/styles/*"]
     },
