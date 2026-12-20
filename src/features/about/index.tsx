@@ -2,7 +2,7 @@ import type { AppNavFeature } from "@shared";
 
 import { AboutPage } from "./AboutPage.js";
 
-const ABOUT_PATH = "about";
+export const ABOUT_PATH = "acerca-de";
 
 export const aboutFeature: AppNavFeature = {
   routes: [{ path: ABOUT_PATH, element: <AboutPage /> }],
