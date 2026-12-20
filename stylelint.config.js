@@ -4,6 +4,10 @@ const bemPattern = /^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a
 export default {
   extends: ["stylelint-config-standard-scss"],
   rules: {
+    "at-rule-disallowed-list": [
+      ["media", "container"],
+      { message: "Use intrinsic CSS grid sizing instead of media/container queries" },
+    ],
     "selector-class-pattern": [
       bemPattern,
       {
