@@ -1,0 +1,4 @@
+export { AboutPage } from "./about/index.js";
+export { CatalogPage } from "./catalog/index.js";
+export { HomePage } from "./home/index.js";
+export { ScientistNotFound, ScientistPage } from "./scientist/index.js";

@@ -1,10 +1,10 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@tanstack/react-router";
 
 import { measurementId } from "./config.js";
 
 export function usePageViewTracking(): void {
-  const { pathname, search } = useLocation();
+  const { pathname, searchStr } = useLocation();
 
   useEffect(() => {
     if (!measurementId || window.gtag) {
@@ -13,6 +13,7 @@ export function usePageViewTracking(): void {
     const dataLayer = (window.dataLayer ??= []);
     window.gtag = function gtag() {
       // gtag.js only processes the `arguments` object, not a spread array.
+      // eslint-disable-next-line prefer-rest-params
       dataLayer.push(arguments);
     };
     window.gtag("js", new Date());
@@ -31,5 +32,5 @@ export function usePageViewTracking(): void {
       page_title: document.title,
       page_location: window.location.href,
     });
-  }, [pathname, search]);
+  }, [pathname, searchStr]);
 }

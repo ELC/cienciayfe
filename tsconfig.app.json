@@ -9,7 +9,7 @@
     "baseUrl": ".",
     "paths": {
       "@shared": ["src/shared/index.ts"],
-      "@features": ["src/features/index.tsx"],
+      "@features": ["src/features/index.ts"],
       "@styles/*": ["src/styles/*"]
     },
 

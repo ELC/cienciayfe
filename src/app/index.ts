@@ -1,1 +1,1 @@
-export { default } from "./App.js";
+export { router } from "./router.js";
