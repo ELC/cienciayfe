@@ -3,13 +3,6 @@ import { useLocation } from "react-router-dom";
 
 import { measurementId } from "./config.js";
 
-declare global {
-  interface Window {
-    dataLayer?: unknown[];
-    gtag?: (...args: unknown[]) => void;
-  }
-}
-
 export function usePageViewTracking(): void {
   const { pathname, search } = useLocation();
 
