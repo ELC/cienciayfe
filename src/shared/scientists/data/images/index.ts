@@ -1,0 +1,10 @@
+export { default as boyle } from "./boyle.jpg";
+export { default as copernicus } from "./copernicus.jpg";
+export { default as faraday } from "./faraday.jpg";
+export { default as galileo } from "./galileo.jpg";
+export { default as kepler } from "./kepler.jpg";
+export { default as lemaitre } from "./lemaitre.jpg";
+export { default as maxwell } from "./maxwell.jpg";
+export { default as mendel } from "./mendel.jpg";
+export { default as newton } from "./newton.jpg";
+export { default as pascal } from "./pascal.jpg";
