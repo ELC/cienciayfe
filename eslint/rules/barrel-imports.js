@@ -8,7 +8,8 @@ export const barrelImports = {
         patterns: [
           {
             regex: "^\\.\\/[^/]+\\/(?!index\\.js$)",
-            message: "A barrel only imports files in its own folder or the barrel of a direct subfolder (./<folder>/index.js).",
+            message:
+              "A barrel only imports files in its own folder or the barrel of a direct subfolder (./<folder>/index.js).",
           },
         ],
       },

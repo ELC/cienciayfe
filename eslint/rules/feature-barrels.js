@@ -9,7 +9,8 @@ export const featureBarrels = {
         patterns: [
           {
             regex: "^\\.\\/[^/]+\\/",
-            message: "A feature barrel only imports files at the root of its feature (page.tsx); compose components in page.tsx.",
+            message:
+              "A feature barrel only imports files at the root of its feature (page.tsx); compose components in page.tsx.",
           },
         ],
       },

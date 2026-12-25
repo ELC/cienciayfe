@@ -1,6 +1,5 @@
 /**
- * Data shapes are Zod schemas in types.ts with z.infer types; everything else uses named type aliases.
- * Ambient declarations (*.d.ts) keep interfaces, which they need for declaration merging.
+ * `*.d.ts` files keep interfaces: declaration merging needs them.
  * @type {import("eslint").Linter.Config}
  */
 export const typeDefinitions = {

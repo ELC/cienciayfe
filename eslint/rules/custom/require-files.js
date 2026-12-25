@@ -5,11 +5,15 @@ import path from "node:path";
 export default {
   meta: {
     type: "problem",
-    docs: { description: "Require the given files to exist next to the linted file" },
+    docs: {
+      description: "Require the given files to exist next to the linted file",
+    },
     schema: [
       {
         type: "object",
-        properties: { files: { type: "array", items: { type: "string" }, minItems: 1 } },
+        properties: {
+          files: { type: "array", items: { type: "string" }, minItems: 1 },
+        },
         required: ["files"],
         additionalProperties: false,
       },
@@ -23,7 +27,11 @@ export default {
       Program(node) {
         for (const file of context.options[0].files) {
           if (!existsSync(path.join(dir, file))) {
-            context.report({ node, messageId: "missing", data: { file, source } });
+            context.report({
+              node,
+              messageId: "missing",
+              data: { file, source },
+            });
           }
         }
       },

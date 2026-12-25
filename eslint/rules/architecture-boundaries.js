@@ -10,7 +10,12 @@ export const architectureBoundaries = {
     },
     "boundaries/elements": [
       { type: "app", pattern: "src/app", partialMatch: false },
-      { type: "feature", pattern: "src/features/*", partialMatch: false, capture: ["name"] },
+      {
+        type: "feature",
+        pattern: "src/features/*",
+        partialMatch: false,
+        capture: ["name"],
+      },
       { type: "shared", pattern: "src/shared", partialMatch: false },
       { type: "styles", pattern: "src/styles", partialMatch: false },
     ],
@@ -41,7 +46,10 @@ export const architectureBoundaries = {
           },
           {
             from: { element: { type: "app" } },
-            allow: [{ to: { file: { categories: "registry" } } }, { to: { element: { type: "shared" } } }],
+            allow: [
+              { to: { file: { categories: "registry" } } },
+              { to: { element: { type: "shared" } } },
+            ],
           },
           {
             from: { file: { categories: "registry" } },
@@ -54,7 +62,8 @@ export const architectureBoundaries = {
           { allow: { to: { module: { origin: ["external", "core"] } } } },
           {
             disallow: { to: { module: { source: "zod" } } },
-            message: "Only types.ts files may import zod; define schemas in the folder's types.ts.",
+            message:
+              "Only types.ts files may import zod; define schemas in the folder's types.ts.",
           },
           {
             from: { file: { categories: "schema" } },
