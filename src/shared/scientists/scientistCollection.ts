@@ -1,28 +1,45 @@
 import type { Field } from "./disciplinaryField.js";
 import { type Scientist, ScientistListSchema } from "./types.js";
 
+/** Wraps around at the ends of the list. */
+export type BirthNeighbors = { previous: Scientist; next: Scientist };
+
 export class ScientistCollection {
-  /** Sorted by birth year. */
-  readonly all: readonly Scientist[];
+  readonly byBirthYear: readonly Scientist[];
 
   constructor(scientists: Scientist[]) {
     ScientistListSchema.parse(scientists);
-    this.all = scientists.toSorted((a, b) => a.born - b.born);
+    this.byBirthYear = scientists.toSorted(
+      (a, b) => a.personal.born - b.personal.born,
+    );
   }
 
   get featured(): Scientist[] {
-    return this.all.filter((s) => s.featured);
+    return this.byBirthYear.filter((s) => s.editorial.featured);
   }
 
   random(): Scientist {
-    return this.all[Math.floor(Math.random() * this.all.length)];
+    return this.byBirthYear[
+      Math.floor(Math.random() * this.byBirthYear.length)
+    ];
   }
 
   bySlug(slug: string): Scientist | null {
-    return this.all.find((s) => s.slug === slug) ?? null;
+    return this.byBirthYear.find((s) => s.slug === slug) ?? null;
+  }
+
+  neighbors(scientist: Scientist): BirthNeighbors {
+    const index = this.byBirthYear.findIndex((s) => s.slug === scientist.slug);
+    const count = this.byBirthYear.length;
+    const previousIndex = (index - 1 + count) % count;
+    const nextIndex = (index + 1) % count;
+    return {
+      previous: this.byBirthYear[previousIndex],
+      next: this.byBirthYear[nextIndex],
+    };
   }
 
   byField(field: Field): Scientist[] {
-    return this.all.filter((s) => s.field === field);
+    return this.byBirthYear.filter((s) => s.personal.field === field);
   }
 }

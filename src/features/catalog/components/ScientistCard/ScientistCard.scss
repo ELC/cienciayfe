@@ -38,7 +38,11 @@
       grid-template-rows: repeat(3, auto) minmax(0, 1fr) auto;
       gap: var(--space-2);
       padding: var(--space-4);
-      background: linear-gradient(160deg, var(--color-surface), var(--color-bg));
+      background: linear-gradient(
+        160deg,
+        var(--color-surface),
+        var(--color-bg)
+      );
       transform: rotateY(180deg);
     }
   }

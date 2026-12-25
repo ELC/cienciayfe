@@ -1,1 +1,2 @@
-export { ScientistNotFound, ScientistPage } from "./page.js";
+export { ScientistNotFound } from "./notFound.js";
+export { ScientistPage } from "./page.js";

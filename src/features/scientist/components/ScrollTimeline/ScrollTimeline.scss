@@ -1,0 +1,132 @@
+.scroll-timeline {
+  --slot: 15rem;
+  --rail-width: 7rem;
+
+  &__window {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: clip;
+  }
+
+  &__track {
+    position: relative;
+
+    &::before {
+      position: absolute;
+      inset: calc(var(--slot) / 2) auto calc(var(--slot) / 2)
+        calc(var(--rail-width) - 1px);
+      width: 2px;
+      content: "";
+      background: var(--field);
+    }
+
+    top: calc(50% - var(--slot) / 2);
+    display: grid;
+    grid-auto-rows: var(--slot);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: both;
+    animation-timeline: --paper-story;
+    animation-range: contain;
+  }
+
+  &__row {
+    --focus-start: calc((var(--i) - 1) / (var(--n) - 1) * 100%);
+    --focus-end: calc((var(--i) + 1) / (var(--n) - 1) * 100%);
+
+    display: grid;
+    grid-template-columns: var(--rail-width) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: center;
+    animation: scroll-timeline-focus ease-in-out both;
+    animation-timeline: --paper-story;
+    animation-range: contain var(--focus-start) contain var(--focus-end);
+
+    &:first-child {
+      animation-name: scroll-timeline-focus-out;
+      animation-range: contain 0% contain calc(100% / (var(--n) - 1));
+    }
+
+    &:last-child {
+      animation-name: scroll-timeline-focus-in;
+      animation-range: contain calc(100% - 100% / (var(--n) - 1)) contain 100%;
+    }
+  }
+
+  &__mark {
+    position: relative;
+    padding-right: var(--space-6);
+    font-family: var(--font-family-numeric);
+    font-size: var(--font-size-large);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-weight: 700;
+    color: var(--color-accent);
+    text-align: right;
+
+    &::after {
+      position: absolute;
+      top: 50%;
+      right: -7px;
+      width: 12px;
+      aspect-ratio: 1;
+      content: "";
+      background: var(--color-bg);
+      border: 2px solid var(--color-accent);
+      border-radius: 50%;
+      translate: 0 -50%;
+    }
+  }
+
+  &__row--resting .timeline-card--gallery {
+    animation: timeline-card-invite 900ms ease-in-out 300ms 2;
+  }
+}
+
+@keyframes scroll-timeline-focus {
+  0%,
+  100% {
+    opacity: 0.3;
+    filter: blur(3px);
+    scale: 0.88;
+  }
+
+  35%,
+  65% {
+    opacity: 1;
+    filter: none;
+    scale: 1;
+  }
+}
+
+@keyframes scroll-timeline-focus-out {
+  0%,
+  30% {
+    opacity: 1;
+    filter: none;
+    scale: 1;
+  }
+
+  100% {
+    opacity: 0.3;
+    filter: blur(3px);
+    scale: 0.88;
+  }
+}
+
+@keyframes scroll-timeline-focus-in {
+  0% {
+    opacity: 0.3;
+    filter: blur(3px);
+    scale: 0.88;
+  }
+
+  70%,
+  100% {
+    opacity: 1;
+    filter: none;
+    scale: 1;
+  }
+}

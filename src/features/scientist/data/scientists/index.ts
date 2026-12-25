@@ -1,0 +1,10 @@
+export { blaisePascal } from "./blaise-pascal.js";
+export { galileoGalilei } from "./galileo-galilei.js";
+export { georgesLemaitre } from "./georges-lemaitre.js";
+export { gregorMendel } from "./gregor-mendel.js";
+export { isaacNewton } from "./isaac-newton.js";
+export { jamesClerkMaxwell } from "./james-clerk-maxwell.js";
+export { johannesKepler } from "./johannes-kepler.js";
+export { michaelFaraday } from "./michael-faraday.js";
+export { nicolasCopernico } from "./nicolas-copernico.js";
+export { robertBoyle } from "./robert-boyle.js";

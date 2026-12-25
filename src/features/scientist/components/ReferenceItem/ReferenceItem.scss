@@ -1,0 +1,9 @@
+.reference-item {
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color 150ms ease-in-out;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}

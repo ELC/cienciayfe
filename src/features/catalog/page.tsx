@@ -11,7 +11,9 @@ export function CatalogPage(): ReactElement {
   const [selectedField, setSelectedField] = useState<Field | null>(null);
 
   const visible =
-    selectedField === null ? scientists.all : scientists.byField(selectedField);
+    selectedField === null
+      ? scientists.byBirthYear
+      : scientists.byField(selectedField);
   const cards = visible.map((scientist) => (
     <li key={scientist.slug}>
       <ScientistCard scientist={scientist} />

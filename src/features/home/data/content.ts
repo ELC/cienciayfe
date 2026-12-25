@@ -5,8 +5,7 @@ export const homeContent: HomeContent = {
     kicker: "«Los cielos cuentan la gloria de Dios» — Salmo 19",
     title: "Ciencia y Fe",
     tagline:
-      "Científicos que estudiaron la creación para conocer a su Creador. " +
-      "Cada afirmación, con su fuente.",
+      "Científicos que estudiaron la creación para conocer a su Creador. Cada afirmación, con su fuente.",
     cta: "Explorar el catálogo",
     scrollHint: "Desliza para descubrir",
   },

@@ -1,5 +1,4 @@
-// Steps between N (all fields), 3, 2 and 1 columns without media queries:
-// each (width - 100%) * 1000 term flips from huge to negative at its breakpoint.
+// N, 3, 2 or 1 columns: each (width - 100%) * 1000 term flips at its breakpoint.
 .field-legend {
   --item: 8rem;
   --gap: var(--space-4);
@@ -7,8 +6,14 @@
   --fits-3: calc(3 * var(--item) + 2 * var(--gap));
   --fits-2: calc(2 * var(--item) + var(--gap));
   --col-1: min((var(--fits-2) - 100%) * 1000, 100%);
-  --col-2: min((var(--fits-3) - 100%) * 1000, max(100% / 3 + 0.1%, var(--col-1)));
-  --col-3: min((var(--fits-n) - 100%) * 1000, max(100% / 4 + 0.1%, var(--col-2)));
+  --col-2: min(
+    (var(--fits-3) - 100%) * 1000,
+    max(100% / 3 + 0.1%, var(--col-1))
+  );
+  --col-3: min(
+    (var(--fits-n) - 100%) * 1000,
+    max(100% / 4 + 0.1%, var(--col-2))
+  );
 
   display: grid;
   grid-template-columns: repeat(

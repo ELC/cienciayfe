@@ -1,7 +1,7 @@
 export { scientists } from "./data/index.js";
 export { Field, fieldLabels } from "./disciplinaryField.js";
 export {
-  fieldStyle,
+  fieldColorStyle,
   formatLifespan,
   formatLifespanAndField,
   MAX_HOOK_LENGTH,

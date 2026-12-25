@@ -1,0 +1,42 @@
+.epilogue {
+  display: grid;
+  gap: var(--space-6);
+  width: min(var(--layout-prose-width), 100%);
+  justify-self: center;
+
+  &__title {
+    margin: 0;
+    font-size: var(--font-size-title);
+    color: var(--color-accent);
+  }
+
+  &__paragraph {
+    margin: 0;
+    font-size: var(--font-size-medium);
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  &__verse {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-4) var(--space-6);
+    font-size: var(--font-size-medium);
+    font-style: italic;
+    border-left: 3px solid var(--color-accent);
+
+    &-text {
+      margin: 0;
+    }
+  }
+
+  &__citation {
+    justify-self: end;
+    font-family: var(--font-family-numeric);
+    font-size: var(--font-size-small);
+    font-style: normal;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--color-accent);
+  }
+}

@@ -1,0 +1,42 @@
+import type { ReactElement } from "react";
+
+import type { Epilogue } from "../../data/index.js";
+import { scientistContent } from "../../data/index.js";
+import { RichText, SectionHeading } from "../index.js";
+
+import "./Epilogue.scss";
+
+export const epilogueAnchor = "reflexion";
+
+type EpilogueProps = { epilogue: Epilogue };
+
+export function Epilogue({ epilogue }: EpilogueProps): ReactElement {
+  const { reflection, verse } = epilogue;
+  const paragraphs = reflection.map((paragraph) => (
+    <p key={paragraph} className="epilogue__paragraph">
+      <RichText text={paragraph} />
+    </p>
+  ));
+  const citation = `${verse.citation} (${verse.translation})`;
+  return (
+    <section
+      className="epilogue"
+      id={epilogueAnchor}
+      aria-labelledby={`${epilogueAnchor}-titulo`}
+      data-fragment
+    >
+      <SectionHeading
+        fragment={epilogueAnchor}
+        className="epilogue__title"
+        id={`${epilogueAnchor}-titulo`}
+      >
+        {scientistContent.epilogueTitle}
+      </SectionHeading>
+      {paragraphs}
+      <blockquote className="epilogue__verse">
+        <p className="epilogue__verse-text">{verse.text}</p>
+        <cite className="epilogue__citation">{citation}</cite>
+      </blockquote>
+    </section>
+  );
+}

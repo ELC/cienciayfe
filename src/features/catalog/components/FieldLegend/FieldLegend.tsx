@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
 import { flushSync } from "react-dom";
 
-import { Field, fieldLabels, fieldStyle } from "@shared";
+import { Field, fieldLabels, fieldColorStyle } from "@shared";
 
 import { catalogContent } from "../../data/index.js";
 
@@ -23,11 +23,15 @@ type FieldLegendProps = {
   onChange: (field: Field | null) => void;
 };
 
-export function FieldLegend({ selected, onChange }: FieldLegendProps): ReactElement {
+export function FieldLegend({
+  selected,
+  onChange,
+}: FieldLegendProps): ReactElement {
   const items = allFields.map((field) => {
     const isSelected = field === selected;
     const selectedClass = isSelected ? " field-legend__item--selected" : "";
-    const dimmedClass = selected !== null && !isSelected ? " field-legend__item--dimmed" : "";
+    const dimmedClass =
+      selected !== null && !isSelected ? " field-legend__item--dimmed" : "";
     const itemClass = `field-legend__item${selectedClass}${dimmedClass}`;
     const handleClick = (): void =>
       withViewTransition(() => onChange(isSelected ? null : field));
@@ -37,7 +41,7 @@ export function FieldLegend({ selected, onChange }: FieldLegendProps): ReactElem
         <button
           type="button"
           className={itemClass}
-          style={fieldStyle(field)}
+          style={fieldColorStyle(field)}
           aria-pressed={isSelected}
           onClick={handleClick}
         >
@@ -48,7 +52,11 @@ export function FieldLegend({ selected, onChange }: FieldLegendProps): ReactElem
   });
 
   return (
-    <ul className="field-legend" aria-label={catalogContent.legendLabel} style={legendStyle}>
+    <ul
+      className="field-legend"
+      aria-label={catalogContent.legendLabel}
+      style={legendStyle}
+    >
       {items}
     </ul>
   );

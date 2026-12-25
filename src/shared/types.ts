@@ -9,35 +9,19 @@ export function nonEmptyArray<T extends z.ZodType>(item: T) {
   return z.tuple([item], item);
 }
 
-export const VerifiedReferenceSchema = z.strictObject({
+/** `quote`: verbatim words on the page, highlighted via `#:~:text=`. */
+export const ReferenceSchema = z.strictObject({
   title: z.string().min(1),
   url: z.url(),
+  quote: TextSchema,
 });
-
-export type VerifiedReference = z.infer<typeof VerifiedReferenceSchema>;
-
-/** A reference whose permanent link has not been sourced and reviewed yet. */
-export const UnverifiedReferenceSchema = z.strictObject({
-  title: z.string().min(1),
-});
-
-export type UnverifiedReference = z.infer<typeof UnverifiedReferenceSchema>;
-
-export const ReferenceSchema = z.union([VerifiedReferenceSchema, UnverifiedReferenceSchema]);
 
 export type Reference = z.infer<typeof ReferenceSchema>;
 
-/** Scientific references document the contribution; faith references show how the work related to the scientist's faith. */
-export const ReferencesSchema = z.object({
+/** `faith` ones show how the work related to the scientist's faith. */
+export const ReferencesSchema = z.strictObject({
   scientific: nonEmptyArray(ReferenceSchema),
   faith: nonEmptyArray(ReferenceSchema),
 });
 
 export type References = z.infer<typeof ReferencesSchema>;
-
-export const ScholarCitationSchema = z.strictObject({
-  user: z.string().min(1),
-  citation: z.string().min(1),
-});
-
-export type ScholarCitation = z.infer<typeof ScholarCitationSchema>;

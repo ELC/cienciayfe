@@ -6,14 +6,14 @@ import type { Scientist } from "./types.js";
 export const MAX_HOOK_LENGTH = 120;
 
 export function formatLifespan(scientist: Scientist): string {
-  return `${scientist.born}–${scientist.died ?? ""}`;
+  return `${scientist.personal.born}–${scientist.personal.died ?? ""}`;
 }
 
 export function formatLifespanAndField(scientist: Scientist): string {
-  return `${formatLifespan(scientist)} · ${fieldLabels[scientist.field]}`;
+  return `${formatLifespan(scientist)} · ${fieldLabels[scientist.personal.field]}`;
 }
 
-/** Exposes the field's color token as `--field` for the component's styles. */
-export function fieldStyle(field: Field): CSSProperties {
+/** Sets `--field` to the field's color token. */
+export function fieldColorStyle(field: Field): CSSProperties {
   return { "--field": `var(--field-${field})` } as CSSProperties;
 }

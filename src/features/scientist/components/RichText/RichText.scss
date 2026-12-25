@@ -1,0 +1,14 @@
+.rich-text {
+  &__keyword {
+    color: var(--color-accent);
+  }
+
+  &__mention {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    pointer-events: auto;
+  }
+}

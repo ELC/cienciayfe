@@ -1,0 +1,99 @@
+.story-moments {
+  container-type: inline-size;
+  height: calc(var(--n) * 70vh);
+  view-timeline: --paper-story block;
+
+  &__stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    align-items: center;
+    height: 100vh;
+    overflow: clip;
+  }
+
+  &__moment {
+    --focus-start: calc((var(--i) - 1) / (var(--n) - 1) * 100%);
+    --focus-end: calc((var(--i) + 1) / (var(--n) - 1) * 100%);
+
+    display: grid;
+    grid-area: 1 / 1;
+    gap: var(--space-4);
+    animation: story-moments-focus ease-in-out both;
+    animation-timeline: --paper-story;
+    animation-range: contain var(--focus-start) contain var(--focus-end);
+
+    &:first-child {
+      animation-name: story-moments-out;
+      animation-range: contain 0% contain calc(100% / (var(--n) - 1));
+    }
+
+    &:last-child {
+      animation-name: story-moments-in;
+      animation-range: contain calc(100% - 100% / (var(--n) - 1)) contain 100%;
+    }
+  }
+
+  &__story {
+    margin: 0;
+    position: relative;
+    font-size: var(--font-size-large);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+}
+
+@keyframes story-moments-focus {
+  0%,
+  25% {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 3rem;
+  }
+
+  35%,
+  65% {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+  }
+
+  75%,
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -3rem;
+  }
+}
+
+@keyframes story-moments-out {
+  0%,
+  30% {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -3rem;
+  }
+}
+
+@keyframes story-moments-in {
+  0%,
+  50% {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 3rem;
+  }
+
+  70%,
+  100% {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+  }
+}

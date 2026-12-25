@@ -1,0 +1,68 @@
+.note {
+  margin-left: 0.15em;
+  font-family: var(--font-family-numeric);
+  font-size: 0.6em;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: normal;
+  text-transform: none;
+
+  &__number {
+    padding: 0;
+    font: inherit;
+    color: var(--color-accent);
+    text-decoration: none;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    pointer-events: auto;
+  }
+
+  &:hover,
+  &:focus-within,
+  &--pinned {
+    .note__tip {
+      opacity: 1;
+      visibility: visible;
+      translate: 0 0;
+    }
+  }
+
+  &__tip {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    left: 0;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-1);
+    width: max-content;
+    max-width: min(24rem, 100%);
+    padding: var(--space-2) var(--space-4);
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-small);
+    font-variant-numeric: normal;
+    line-height: 1.4;
+    color: var(--color-text);
+    text-align: left;
+    text-decoration: none;
+    pointer-events: auto;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 calc(-1 * var(--space-2));
+    transition:
+      opacity 150ms ease-in-out,
+      translate 150ms ease-in-out,
+      visibility 150ms;
+  }
+
+  &__tip:hover {
+    border-color: var(--color-accent);
+  }
+
+  &__status {
+    overflow-wrap: anywhere;
+    color: var(--color-text-muted);
+  }
+}

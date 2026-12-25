@@ -17,6 +17,10 @@
     }
   }
 
+  &__more {
+    justify-self: center;
+  }
+
   &__section {
     display: grid;
     gap: var(--space-6);
@@ -30,10 +34,6 @@
       max-width: var(--layout-wide-width);
       text-align: start;
       justify-items: stretch;
-
-      > a {
-        justify-self: center;
-      }
     }
 
     &--closing {
