@@ -1,5 +1,6 @@
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   width: 100%;
   max-width: var(--layout-prose-width);
@@ -12,7 +13,7 @@
 
   &__kicker {
     margin: 0;
-    font-size: var(--font-size-small);
+    font-size: var(--font-size-medium);
     color: var(--color-accent);
     text-align: center;
     letter-spacing: 0.1em;

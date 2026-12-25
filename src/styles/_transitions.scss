@@ -1,0 +1,50 @@
+/* Moving between scientists turns a page like a book; going back turns it the other way. */
+:root:active-view-transition-type(page-turn) {
+  &::view-transition-old(root) {
+    transform-origin: left center;
+    animation: page-turn-out 500ms ease-in-out both;
+  }
+
+  &::view-transition-new(root) {
+    animation: page-turn-in 500ms ease-in-out both;
+  }
+}
+
+:root:active-view-transition-type(page-turn-back) {
+  &::view-transition-old(root) {
+    animation: page-turn-back-out 500ms ease-in-out both;
+  }
+
+  &::view-transition-new(root) {
+    transform-origin: left center;
+    animation: page-turn-back-in 500ms ease-in-out both;
+  }
+}
+
+@keyframes page-turn-out {
+  to {
+    opacity: 0;
+    transform: perspective(2000px) rotateY(-40deg) translateX(-20%);
+  }
+}
+
+@keyframes page-turn-in {
+  from {
+    opacity: 0;
+    transform: translateX(30%);
+  }
+}
+
+@keyframes page-turn-back-out {
+  to {
+    opacity: 0;
+    transform: translateX(30%);
+  }
+}
+
+@keyframes page-turn-back-in {
+  from {
+    opacity: 0;
+    transform: perspective(2000px) rotateY(-40deg) translateX(-20%);
+  }
+}
