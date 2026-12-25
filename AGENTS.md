@@ -12,8 +12,16 @@
 - Features never import from other features (neither relative paths nor `@features`, which is only for `src/app/`). Anything two features need (the scientist domain and data, references) lives in `@shared`. Link to other pages by typed path (`<Link to="/catalogo/$slug" params={{ slug }}>`): `src/router.d.ts` registers the router, so an unknown path or missing param fails `tsc`.
 - Import boundaries are enforced by ESLint (`eslint-plugin-boundaries`, configured in `eslint/rules/architecture-boundaries.js`, run with `npm run lint`); barrel presence by the local `local/require-barrel` rule in `eslint/rules/custom/`. Lint runs as part of `npm run build`.
 
+## Formatting
+
+- Comments wrap at 80 columns (`max-len` on comment lines); Prettier doesn't rewrap comments, so wrap them by hand.
+- Prettier formats everything (`npm run format`); `npm run build` fails on unformatted files (`format:check`). Don't hand-format around it, e.g. one object property per line.
+
 ## Components
 
+- Code files have at most 150 lines (`max-lines`); split by responsibility. Content under `data/` folders is exempt.
+- At most one exported React component per `.tsx` file (enforced by `local/single-component-export`); a second one gets its own component folder.
+- A component's private custom hooks live in a `hooks.ts` next to it, not in the `.tsx`; hooks shared across the feature go in the feature's `hooks/` folder.
 - Keep logic out of the returned TSX: compute class names, conditionals and derived values in local variables before `return`.
 
 ## TypeScript
@@ -26,12 +34,13 @@
   ```
 
 - No `interface` (lint error) except in `*.d.ts` ambient declarations, which need declaration merging. Data shapes are Zod schemas with `z.infer` types; other object types (component props, callbacks) are named `type` aliases, never inline object types.
-- Zod schemas (and the types inferred from them) live in the folder's `types.ts`, at most one per folder. Only `types.ts` files may import `zod` (enforced by `boundaries/dependencies`). Never make schema fields nullable (`.nullable()`/`.nullish()` are lint errors): model each alternative as its own named schema and join them with `z.union`. Consumers either take the specific variant (e.g. `VerifiedReference`) or narrow with a schema-backed type guard (e.g. `isVerifiedReference`), never with `"field" in value`.
+- Zod schemas (and the types inferred from them) live in the folder's `types.ts`, at most one per folder. Only `types.ts` files may import `zod` (enforced by `boundaries/dependencies`). Object schemas are always `z.strictObject` (`z.object`, `z.looseObject`, `.loose()`, `.passthrough()` are lint errors) with at most 8 fields; group related fields into named nested schemas rather than mixing many flat fields with nested ones. Never make schema fields nullable (`.nullable()`/`.nullish()` are lint errors): model each alternative as its own named schema and join them with `z.union`. Consumers either take the specific variant (e.g. `VerifiedReference`) or narrow with a schema-backed type guard (e.g. `isVerifiedReference`), never with `"field" in value`.
 
 ## Styling
 
 - SCSS, one file next to each component, nested with `&`. Global styles live in `src/styles/` (alias `@styles`).
 - Class names follow BEM (`block__element--modifier`); enforced by `npm run lint:css`.
+- Select elements only by class and pseudo-class: no tag or id selectors (`selector-max-type`/`selector-max-id`). Give the element a BEM class instead. The only exception is `src/styles/_reset.scss`.
 - Use the design tokens in `src/styles/_tokens.scss`; no hard-coded colors or spacing.
 - Layout is mobile first and desktop friendly using native CSS grid only: prefer `display: grid` with grid templates over flexbox, and never use media queries or container queries (container units like `cqi` are fine for sizing). Responsiveness comes from intrinsic grid sizing (`auto-fit`/`auto-fill`, `minmax()`, `min()`, `clamp()`).
 - Never cause horizontal scroll: no `vw` widths or viewport breakouts, grids use `minmax(min(<size>, 100%), 1fr)`, large headings use `clamp()`.
