@@ -1,7 +1,39 @@
-import { createRouter } from "@tanstack/react-router";
+import { createRouter, type ParsedLocation } from "@tanstack/react-router";
 
 import { routerBasename } from "@shared";
 
 import { routeTree } from "./routeTree.gen.js";
 
-export const router = createRouter({ routeTree, basepath: routerBasename, defaultPreload: "intent" });
+type LocationChange = {
+  fromLocation?: ParsedLocation;
+  toLocation: ParsedLocation;
+  pathChanged: boolean;
+};
+
+const scientistPath = /\/catalogo\/[^/]+\/?$/;
+
+/** Backward when the history index goes down, like flipping back a book. */
+function pageTurn({
+  fromLocation,
+  toLocation,
+  pathChanged,
+}: LocationChange): string[] | false {
+  if (fromLocation === undefined || !pathChanged) {
+    return false;
+  }
+  if (
+    !scientistPath.test(fromLocation.pathname) ||
+    !scientistPath.test(toLocation.pathname)
+  ) {
+    return false;
+  }
+  const back = toLocation.state.__TSR_index < fromLocation.state.__TSR_index;
+  return [back ? "page-turn-back" : "page-turn"];
+}
+
+export const router = createRouter({
+  routeTree,
+  basepath: routerBasename,
+  defaultPreload: "intent",
+  defaultViewTransition: { types: pageTurn },
+});

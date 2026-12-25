@@ -7,4 +7,7 @@ function RedirectHome(): ReactElement {
   return <Navigate to="/" replace />;
 }
 
-export const Route = createRootRoute({ component: AppLayout, notFoundComponent: RedirectHome });
+export const Route = createRootRoute({
+  component: AppLayout,
+  notFoundComponent: RedirectHome,
+});

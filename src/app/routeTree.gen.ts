@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AcercaDeRouteImport } from './routes/acerca-de'
 import { Route as CatalogoIndexRouteImport } from './routes/catalogo/index'
 import { Route as CatalogoSlugRouteImport } from './routes/catalogo/$slug'
+import { Route as CatalogoRandomRouteImport } from './routes/catalogo/random'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,17 +35,24 @@ const CatalogoSlugRoute = CatalogoSlugRouteImport.update({
   path: '/catalogo/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CatalogoRandomRoute = CatalogoRandomRouteImport.update({
+  id: '/catalogo/random',
+  path: '/catalogo/random',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/acerca-de': typeof AcercaDeRoute
   '/catalogo/$slug': typeof CatalogoSlugRoute
+  '/catalogo/random': typeof CatalogoRandomRoute
   '/catalogo/': typeof CatalogoIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/acerca-de': typeof AcercaDeRoute
   '/catalogo/$slug': typeof CatalogoSlugRoute
+  '/catalogo/random': typeof CatalogoRandomRoute
   '/catalogo': typeof CatalogoIndexRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,29 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/acerca-de': typeof AcercaDeRoute
   '/catalogo/$slug': typeof CatalogoSlugRoute
+  '/catalogo/random': typeof CatalogoRandomRoute
   '/catalogo/': typeof CatalogoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/acerca-de' | '/catalogo/$slug' | '/catalogo/'
+  fullPaths:
+    '/' | '/acerca-de' | '/catalogo/$slug' | '/catalogo/random' | '/catalogo/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/acerca-de' | '/catalogo/$slug' | '/catalogo'
-  id: '__root__' | '/' | '/acerca-de' | '/catalogo/$slug' | '/catalogo/'
+  to: '/' | '/acerca-de' | '/catalogo/$slug' | '/catalogo/random' | '/catalogo'
+  id:
+    | '__root__'
+    | '/'
+    | '/acerca-de'
+    | '/catalogo/$slug'
+    | '/catalogo/random'
+    | '/catalogo/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AcercaDeRoute: typeof AcercaDeRoute
   CatalogoSlugRoute: typeof CatalogoSlugRoute
+  CatalogoRandomRoute: typeof CatalogoRandomRoute
   CatalogoIndexRoute: typeof CatalogoIndexRoute
 }
 
@@ -99,6 +116,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CatalogoSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/catalogo/random': {
+      id: '/catalogo/random'
+      path: '/catalogo/random'
+      fullPath: '/catalogo/random'
+      preLoaderRoute: typeof CatalogoRandomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -106,6 +130,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AcercaDeRoute: AcercaDeRoute,
   CatalogoSlugRoute: CatalogoSlugRoute,
+  CatalogoRandomRoute: CatalogoRandomRoute,
   CatalogoIndexRoute: CatalogoIndexRoute,
 }
 export const routeTree = rootRouteImport
