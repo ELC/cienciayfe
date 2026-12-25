@@ -8,7 +8,13 @@
 
 **Controversy** (es: _Controversia_): A disputed episode or claim about a **Scientist** (e.g. Galileo's trial), presented with its own **References** for each position.
 
+**Denomination** (es: _Denominación_): The Christian tradition a **Scientist** belonged to, from a fixed list (Catholic, Lutheran, Anglican, Presbyterian, Sandemanian), or "Unknown" when undocumented. Backed by a **Reference**. Nuances within a tradition (an Augustinian friar, Jansenist sympathies, private antitrinitarian beliefs) are details of the Scientist's Denomination, not Denominations of their own.
+
+**Church History Event** (es: _Hito eclesiástico_): A dated event in the history of one or more **Denominations** (e.g. the Council of Trent; Luther's 95 Theses concern both Lutherans and Catholics), independent of any **Scientist**. Backed by a **Reference**. Not to be confused with a Scientist's own faith moments, which are part of their life.
+
 **Catalog** (es: _Catálogo_): The gallery of all **Scientists**.
+
+**Chronology** (es: _Cronología_): The shared timeline of all **Scientists'** lives and **Church History Events**, showing who lived concurrently and how events were sequenced. Distinct from a single Scientist's own timeline of life events.
 
 **Featured** (es: _Destacado_): A **Scientist** hand-picked to be showcased on the landing page.
 
