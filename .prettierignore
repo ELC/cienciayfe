@@ -1,0 +1,4 @@
+dist
+patches
+package-lock.json
+src/app/routeTree.gen.ts
