@@ -1,16 +1,14 @@
 import type { ReactElement } from "react";
-
 import {
   type HistoricalImage,
   type LifeEvent,
   LifeEventKind,
-  scientistContent,
-} from "../../data/index.js";
+  lifeEventKindLabels,
+} from "@shared";
+
 import { Gallery } from "../index.js";
 
 import "./TimelineCard.scss";
-
-const { timeline: timelineContent } = scientistContent;
 
 type TimelineCardProps = {
   event: LifeEvent;
@@ -34,7 +32,7 @@ export function TimelineCard({
   const className = cardClass(event, images.length > 0);
   const content = (
     <>
-      <p className="timeline-card__kind">{timelineContent.kinds[event.kind]}</p>
+      <p className="timeline-card__kind">{lifeEventKindLabels[event.kind]}</p>
       <p className="timeline-card__title">{event.title}</p>
       <p className="timeline-card__place">📍 {event.place}</p>
     </>

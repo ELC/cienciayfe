@@ -1,5 +1,7 @@
-import { FILE, PD, RVR1960, UPLOAD } from "../constants.js";
-import { LifeEventKind as K, type ScientistData } from "../types.js";
+import { Field } from "../disciplinaryField.js";
+import { kepler } from "./images/index.js";
+import { FILE, PD, RVR1960, UPLOAD, commons } from "./constants.js";
+import { LifeEventKind as K, type Scientist } from "../types.js";
 
 const newtonMacTutor = {
   title:
@@ -38,7 +40,21 @@ const keplerQuotes = {
   url: "https://mathshistory.st-andrews.ac.uk/Biographies/Kepler/quotations/",
 };
 
-export const johannesKepler: ScientistData = {
+export const johannesKepler: Scientist = {
+  slug: "johannes-kepler",
+  personal: {
+    name: "Johannes Kepler",
+    born: 1571,
+    died: 1630,
+    field: Field.Astronomy,
+    hook: "Un niño frágil, una madre acusada de bruja y un cielo que se negaba a ser un círculo.",
+    portrait: {
+      src: kepler,
+      alt: "Retrato de Johannes Kepler",
+      attribution: commons("JKepler.jpg"),
+    },
+  },
+  editorial: { verified: true, featured: false },
   life: [
     {
       year: 1571,

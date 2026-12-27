@@ -1,10 +1,7 @@
 import { type CSSProperties, type ReactElement, useRef } from "react";
+import { type HistoricalImage, type LifeEvent } from "@shared";
 
-import {
-  type HistoricalImage,
-  type LifeEvent,
-  scientistContent,
-} from "../../data/index.js";
+import { scientistContent } from "../../data/index.js";
 import { eventFragments, TimelineCard } from "../index.js";
 
 import { useGlide, useRestingIndex } from "./hooks.js";

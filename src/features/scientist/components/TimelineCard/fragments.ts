@@ -1,4 +1,4 @@
-import { type LifeEvent, LifeEventKind } from "../../data/index.js";
+import { type LifeEvent, LifeEventKind } from "@shared";
 
 const kindFragments: Record<LifeEventKind, string> = {
   [LifeEventKind.Born]: "nacimiento",

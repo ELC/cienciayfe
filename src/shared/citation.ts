@@ -1,4 +1,4 @@
-import type { Reference } from "@shared";
+import type { Reference } from "./types.js";
 
 /** `-`, `,` and `&` are text-fragment syntax, so encode them too. */
 function encodeFragmentText(text: string): string {

@@ -1,5 +1,7 @@
-import { FILE, NVI, PD, UPLOAD } from "../constants.js";
-import { LifeEventKind as K, type ScientistData } from "../types.js";
+import { Field } from "../disciplinaryField.js";
+import { faraday } from "./images/index.js";
+import { FILE, NVI, PD, UPLOAD, commons } from "./constants.js";
+import { LifeEventKind as K, type Scientist } from "../types.js";
 
 const faradayRi = {
   title:
@@ -41,7 +43,21 @@ const faradayJerrold = {
   url: "https://www.gutenberg.org/cache/epub/46763/pg46763-images.html",
 };
 
-export const michaelFaraday: ScientistData = {
+export const michaelFaraday: Scientist = {
+  slug: "michael-faraday",
+  personal: {
+    name: "Michael Faraday",
+    born: 1791,
+    died: 1867,
+    field: Field.Physics,
+    hook: "Hijo de un herrero pobre, aprendiz de encuadernador, leía los libros que le daban para coser.",
+    portrait: {
+      src: faraday,
+      alt: "Fotografía de Michael Faraday",
+      attribution: commons("Michael_Faraday_sitting_crop.jpg"),
+    },
+  },
+  editorial: { verified: true, featured: false },
   life: [
     {
       year: 1791,

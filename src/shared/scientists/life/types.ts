@@ -1,8 +1,6 @@
 import { z } from "zod";
 
-import { ReferenceSchema, TextSchema as text } from "@shared";
-
-import { mentionProblems } from "./mentions.js";
+import { ReferenceSchema, TextSchema as text } from "../../types.js";
 
 export const LifeEventKind = {
   Born: "born",
@@ -39,12 +37,4 @@ export const StoryMomentSchema = z.strictObject({
 
 export type StoryMoment = z.infer<typeof StoryMomentSchema>;
 
-export const LivesSchema = z
-  .record(z.string(), z.array(LifeEventSchema).max(20))
-  .superRefine((lives, context) => {
-    for (const message of mentionProblems(lives)) {
-      context.addIssue({ code: "custom", message });
-    }
-  });
-
-export type Lives = z.infer<typeof LivesSchema>;
+export const LifeSchema = z.array(LifeEventSchema).max(20);

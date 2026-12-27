@@ -1,4 +1,4 @@
-import type { LifeEvent, StoryMoment } from "./types.js";
+import type { LifeEvent, StoryMoment } from "@shared";
 
 /** one moment per life event so both columns stay in sync. */
 export function storyOf(events: LifeEvent[]): StoryMoment[] {

@@ -6,9 +6,9 @@ import {
   formatLifespan,
   type Reference,
   type Scientist,
+  type Detail,
 } from "@shared";
 
-import type { Detail } from "../../data/index.js";
 import { scientistContent } from "../../data/index.js";
 
 import {

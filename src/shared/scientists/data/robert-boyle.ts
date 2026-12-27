@@ -1,5 +1,7 @@
-import { FILE, NVI, PD, UPLOAD } from "../constants.js";
-import { LifeEventKind as K, type ScientistData } from "../types.js";
+import { Field } from "../disciplinaryField.js";
+import { boyle } from "./images/index.js";
+import { FILE, NVI, PD, UPLOAD, commons } from "./constants.js";
+import { LifeEventKind as K, type Scientist } from "../types.js";
 
 const boyleWorks = {
   title:
@@ -27,7 +29,21 @@ const boyleVirtuoso = {
   url: "https://archive.org/stream/boyleworks05/boyleworks05_djvu.txt",
 };
 
-export const robertBoyle: ScientistData = {
+export const robertBoyle: Scientist = {
+  slug: "robert-boyle",
+  personal: {
+    name: "Robert Boyle",
+    born: 1627,
+    died: 1691,
+    field: Field.Chemistry,
+    hook: "Una tormenta en Ginebra le hizo creer que llegaba el día del juicio. Esa noche hizo una promesa.",
+    portrait: {
+      src: boyle,
+      alt: "Retrato de Robert Boyle",
+      attribution: commons("Robert_Boyle_by_Johann_Kerseboom.jpg"),
+    },
+  },
+  editorial: { verified: true, featured: false },
   life: [
     {
       year: 1627,

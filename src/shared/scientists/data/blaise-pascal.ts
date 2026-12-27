@@ -1,5 +1,7 @@
-import { FILE, NTV, PD, UPLOAD } from "../constants.js";
-import { LifeEventKind as K, type ScientistData } from "../types.js";
+import { Field } from "../disciplinaryField.js";
+import { pascal } from "./images/index.js";
+import { FILE, NTV, PD, UPLOAD, commons } from "./constants.js";
+import { LifeEventKind as K, type Scientist } from "../types.js";
 
 const pascalMacTutor = {
   title:
@@ -24,7 +26,21 @@ const pascalPensees = {
   url: "https://www.gutenberg.org/cache/epub/18269/pg18269-images.html",
 };
 
-export const blaisePascal: ScientistData = {
+export const blaisePascal: Scientist = {
+  slug: "blaise-pascal",
+  personal: {
+    name: "Blaise Pascal",
+    born: 1623,
+    died: 1662,
+    field: Field.Mathematics,
+    hook: "Una noche de 1654 escribió «Fuego» en un papel y lo llevó cosido a su ropa hasta la muerte.",
+    portrait: {
+      src: pascal,
+      alt: "Retrato de Blaise Pascal",
+      attribution: commons("Blaise_Pascal_Versailles,_circa_1690.JPG"),
+    },
+  },
+  editorial: { verified: true, featured: false },
   life: [
     {
       year: 1623,

@@ -1,4 +1,4 @@
-import { type ScientistContent, LifeEventKind } from "./types.js";
+import type { ScientistContent } from "./types.js";
 
 export const scientistContent: ScientistContent = {
   notFound: "Científico no encontrado",
@@ -20,17 +20,6 @@ export const scientistContent: ScientistContent = {
   },
   timeline: {
     label: "Línea de vida",
-    kinds: {
-      [LifeEventKind.Born]: "Nacimiento",
-      [LifeEventKind.Studied]: "Estudios",
-      [LifeEventKind.Family]: "Familia",
-      [LifeEventKind.Work]: "Trabajo",
-      [LifeEventKind.Faith]: "Fe",
-      [LifeEventKind.Discovery]: "Descubrimiento",
-      [LifeEventKind.Published]: "Publicación",
-      [LifeEventKind.Controversy]: "Controversia",
-      [LifeEventKind.Died]: "Muerte",
-    },
   },
   closeGallery: "Cerrar",
 };

@@ -1,5 +1,7 @@
-import { FILE, NTV, PD, UPLOAD } from "../constants.js";
-import { LifeEventKind as K, type ScientistData } from "../types.js";
+import { Field } from "../disciplinaryField.js";
+import { copernicus } from "./images/index.js";
+import { FILE, NTV, PD, UPLOAD, commons } from "./constants.js";
+import { LifeEventKind as K, type Scientist } from "../types.js";
 
 const galileoChronology = {
   title:
@@ -18,7 +20,23 @@ const copernicusSep = {
   url: "https://plato.stanford.edu/entries/copernicus/",
 };
 
-export const nicolasCopernico: ScientistData = {
+export const nicolasCopernico: Scientist = {
+  slug: "nicolas-copernico",
+  personal: {
+    name: "Nicolás Copérnico",
+    born: 1473,
+    died: 1543,
+    field: Field.Astronomy,
+    hook:
+      "Huérfano de padre a los diez años y canónigo sin ser sacerdote, " +
+      "tardó casi treinta años en publicar su idea.",
+    portrait: {
+      src: copernicus,
+      alt: "Retrato de Nicolás Copérnico",
+      attribution: commons("Nikolaus_Kopernikus_MOT.jpg"),
+    },
+  },
+  editorial: { verified: true, featured: false },
   life: [
     {
       year: 1473,

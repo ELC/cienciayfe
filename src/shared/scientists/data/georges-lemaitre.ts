@@ -1,5 +1,7 @@
-import { FILE, NVI, PD, UPLOAD } from "../constants.js";
-import { LifeEventKind as K, type ScientistData } from "../types.js";
+import { Field } from "../disciplinaryField.js";
+import { lemaitre } from "./images/index.js";
+import { FILE, NVI, PD, UPLOAD, commons } from "./constants.js";
+import { LifeEventKind as K, type Scientist } from "../types.js";
 
 const lemaitreMitton = {
   title:
@@ -48,7 +50,21 @@ const piusXii1951 = {
   url: "https://www.vatican.va/content/pius-xii/it/speeches/1951/documents/hf_p-xii_spe_19511122_di-serena.html",
 };
 
-export const georgesLemaitre: ScientistData = {
+export const georgesLemaitre: Scientist = {
+  slug: "georges-lemaitre",
+  personal: {
+    name: "Georges Lemaître",
+    born: 1894,
+    died: 1966,
+    field: Field.Cosmology,
+    hook: "Soldado en las trincheras, sacerdote después. A Einstein, su gran idea le pareció «abominable».",
+    portrait: {
+      src: lemaitre,
+      alt: "Fotografía de Georges Lemaître",
+      attribution: commons("GLemaitre30.jpg"),
+    },
+  },
+  editorial: { verified: true, featured: true },
   life: [
     {
       year: 1894,

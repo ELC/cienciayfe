@@ -1,5 +1,7 @@
-import { FILE, NVI, PD, UPLOAD } from "../constants.js";
-import { LifeEventKind as K, type ScientistData } from "../types.js";
+import { Field } from "../disciplinaryField.js";
+import { galileo } from "./images/index.js";
+import { FILE, NVI, PD, UPLOAD, commons } from "./constants.js";
+import { LifeEventKind as K, type Scientist } from "../types.js";
 
 const galileoChronology = {
   title:
@@ -32,7 +34,21 @@ const galileoQuotes = {
   url: "https://mathshistory.st-andrews.ac.uk/Biographies/Galileo/quotations/",
 };
 
-export const galileoGalilei: ScientistData = {
+export const galileoGalilei: Scientist = {
+  slug: "galileo-galilei",
+  personal: {
+    name: "Galileo Galilei",
+    born: 1564,
+    died: 1642,
+    field: Field.Astronomy,
+    hook: "Pensó en ser monje, pulió sus propias lentes y acabó ciego, confinado en una villa junto a Florencia.",
+    portrait: {
+      src: galileo,
+      alt: "Retrato de Galileo Galilei",
+      attribution: commons("Galileo_Galilei_(1564-1642)_RMG_BHC2700.tiff"),
+    },
+  },
+  editorial: { verified: true, featured: true },
   life: [
     {
       year: 1564,

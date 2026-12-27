@@ -1,5 +1,7 @@
-import { FILE, PD, RVR1960, UPLOAD } from "../constants.js";
-import { LifeEventKind as K, type ScientistData } from "../types.js";
+import { Field } from "../disciplinaryField.js";
+import { newton } from "./images/index.js";
+import { FILE, PD, RVR1960, UPLOAD, commons } from "./constants.js";
+import { LifeEventKind as K, type Scientist } from "../types.js";
 
 const newtonMacTutor = {
   title:
@@ -46,7 +48,23 @@ const newtonSep = {
   url: "https://plato.stanford.edu/entries/newton-philosophy/",
 };
 
-export const isaacNewton: ScientistData = {
+export const isaacNewton: Scientist = {
+  slug: "isaac-newton",
+  personal: {
+    name: "Isaac Newton",
+    born: 1643,
+    died: 1727,
+    field: Field.Physics,
+    hook: "Nació tan pequeño que habría cabido en una jarra. De joven escribió a Dios la lista de sus pecados.",
+    portrait: {
+      src: newton,
+      alt: "Retrato de Isaac Newton",
+      attribution: commons(
+        "Portrait_of_Sir_Isaac_Newton,_1689_(brightened).jpg",
+      ),
+    },
+  },
+  editorial: { verified: true, featured: true },
   life: [
     {
       year: 1643,

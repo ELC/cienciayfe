@@ -1,15 +1,9 @@
 import type { ReactElement } from "react";
+import { type LifeEvent, galleryOf } from "@shared";
 
 import type { Reference, Scientist } from "@shared";
 
-import {
-  type LifeEvent,
-  type Detail,
-  epilogueOf,
-  galleryOf,
-  lifeOf,
-  storyOf,
-} from "../../data/index.js";
+import { storyOf } from "../../data/index.js";
 import {
   Epilogue,
   Note,
@@ -19,7 +13,7 @@ import {
   TimelineCarousel,
 } from "../index.js";
 
-type PaperColumnsProps = { scientist: Scientist; detail: Detail };
+type PaperColumnsProps = { scientist: Scientist };
 
 function uniqueReferences(references: Reference[]): Reference[] {
   return [
@@ -29,13 +23,10 @@ function uniqueReferences(references: Reference[]): Reference[] {
   ];
 }
 
-export function PaperColumns({
-  scientist,
-  detail,
-}: PaperColumnsProps): ReactElement {
-  const events = lifeOf(scientist.slug);
+export function PaperColumns({ scientist }: PaperColumnsProps): ReactElement {
+  const events = scientist.life;
   const moments = storyOf(events);
-  const epilogue = epilogueOf(scientist.slug);
+  const epilogue = scientist.epilogue;
   const { denomination } = epilogue;
   const references = uniqueReferences([
     denomination.reference,
@@ -45,7 +36,7 @@ export function PaperColumns({
     references.findIndex((candidate) => candidate.title === reference.title) +
     1;
   const imagesOf = (event: LifeEvent): ReturnType<typeof galleryOf> =>
-    galleryOf(scientist.slug, event);
+    galleryOf(scientist, event);
   const byline = (
     <>
       {denomination.label}
@@ -75,5 +66,7 @@ export function PaperColumns({
     bylineSuffix: byline,
     epilogue: <Epilogue epilogue={epilogue} />,
   };
-  return <Paper scientist={scientist} detail={detail} slots={slots} />;
+  return (
+    <Paper scientist={scientist} detail={scientist.detail} slots={slots} />
+  );
 }

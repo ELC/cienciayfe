@@ -4,8 +4,8 @@ import {
   type ReactNode,
   useRef,
 } from "react";
+import { type HistoricalImage } from "@shared";
 
-import type { HistoricalImage } from "../../data/index.js";
 import { scientistContent } from "../../data/index.js";
 
 import { usePreloadedImages } from "./hooks.js";

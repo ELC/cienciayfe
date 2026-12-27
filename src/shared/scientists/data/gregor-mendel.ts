@@ -1,5 +1,7 @@
-import { FILE, NVI, PD, UPLOAD } from "../constants.js";
-import { LifeEventKind as K, type ScientistData } from "../types.js";
+import { Field } from "../disciplinaryField.js";
+import { mendel } from "./images/index.js";
+import { FILE, NVI, PD, UPLOAD, commons } from "./constants.js";
+import { LifeEventKind as K, type Scientist } from "../types.js";
 
 const mendelHartl = {
   title:
@@ -32,7 +34,23 @@ const mendelGenome = {
   url: "https://www.genome.gov/genetics-glossary/Gregor-Johann-Mendel",
 };
 
-export const gregorMendel: ScientistData = {
+export const gregorMendel: Scientist = {
+  slug: "gregor-mendel",
+  personal: {
+    name: "Gregor Mendel",
+    born: 1822,
+    died: 1884,
+    field: Field.Biology,
+    hook:
+      "Demasiado tímido para ser párroco y sin título de maestro, " +
+      "encontró su lugar en el huerto de un monasterio.",
+    portrait: {
+      src: mendel,
+      alt: "Fotografía de Gregor Mendel",
+      attribution: commons("Gregor_Mendel_2.jpg"),
+    },
+  },
+  editorial: { verified: true, featured: true },
   life: [
     {
       year: 1822,

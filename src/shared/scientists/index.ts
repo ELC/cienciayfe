@@ -4,6 +4,7 @@ export {
   fieldColorStyle,
   formatLifespan,
   formatLifespanAndField,
+  galleryOf,
   MAX_HOOK_LENGTH,
 } from "./scientist.js";
 export { ScientistCollection } from "./scientistCollection.js";
@@ -14,3 +15,14 @@ export {
   ScientistListSchema,
   ScientistSchema,
 } from "./types.js";
+export type {
+  Claim,
+  Detail,
+  Epilogue,
+  HistoricalImage,
+  LifeEvent,
+  StoryMoment,
+} from "./types.js";
+export { LifeEventKind } from "./types.js";
+export { lifeEventKindLabels } from "./kinds.js";
+export { mentionPattern } from "./life/index.js";

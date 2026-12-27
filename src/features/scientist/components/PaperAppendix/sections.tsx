@@ -1,9 +1,7 @@
 import type { ReactElement, ReactNode } from "react";
+import { citationUrl, type Claim, type Detail, type Reference } from "@shared";
 
-import type { Reference } from "@shared";
-
-import type { Claim, Detail } from "../../data/index.js";
-import { citationUrl, scientistContent } from "../../data/index.js";
+import { scientistContent } from "../../data/index.js";
 import { ReferenceItem } from "../index.js";
 
 const { appendix } = scientistContent;

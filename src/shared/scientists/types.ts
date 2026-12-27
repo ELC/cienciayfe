@@ -1,7 +1,12 @@
 import { z } from "zod";
 
-import { nonEmptyArray, ReferenceSchema, ReferencesSchema } from "../types.js";
+import {
+  nonEmptyArray,
+  ReferenceSchema,
+  TextSchema as text,
+} from "../types.js";
 import { Field } from "./disciplinaryField.js";
+import { LifeSchema, mentionProblems } from "./life/index.js";
 import { MAX_HOOK_LENGTH } from "./scientist.js";
 
 export const ControversySchema = z.strictObject({
@@ -31,7 +36,6 @@ export const PersonalInformationSchema = z.strictObject({
 
 export type PersonalInformation = z.infer<typeof PersonalInformationSchema>;
 
-/** Not shown as content. */
 export const EditorialSchema = z.strictObject({
   verified: z.boolean(),
   featured: z.boolean(),
@@ -39,12 +43,80 @@ export const EditorialSchema = z.strictObject({
 
 export type Editorial = z.infer<typeof EditorialSchema>;
 
+export {
+  type LifeEvent,
+  LifeEventKind,
+  LifeEventSchema,
+  LifeSchema,
+  type StoryMoment,
+  StoryMomentSchema,
+} from "./life/index.js";
+
+export const ClaimSchema = z.strictObject({
+  text,
+  reference: ReferenceSchema,
+});
+
+export type Claim = z.infer<typeof ClaimSchema>;
+
+/** Only documented, sourced disputes; an empty list hides the section. */
+export const DetailSchema = z.strictObject({
+  biography: z.array(text).min(2).max(3),
+  contributions: z.array(ClaimSchema).min(3).max(5),
+  faith: z.array(ClaimSchema).min(2).max(4),
+  controversies: z.array(ControversySchema),
+});
+
+export type Detail = z.infer<typeof DetailSchema>;
+
+export const HistoricalImageSchema = z.strictObject({
+  src: z.url(),
+  alt: text,
+  caption: text,
+  credit: text,
+  source: z.url(),
+});
+
+export type HistoricalImage = z.infer<typeof HistoricalImageSchema>;
+
+/** Images per life event, by key `${year}-${kind}`. */
+export const GallerySchema = z.record(
+  z.string(),
+  z.array(HistoricalImageSchema).min(1),
+);
+
+export type Gallery = z.infer<typeof GallerySchema>;
+
+/** Documented tradition or "Desconocida"; the reference backs either. */
+export const DenominationSchema = z.strictObject({
+  label: text,
+  reference: ReferenceSchema,
+});
+
+export const VerseSchema = z.strictObject({
+  text,
+  citation: text,
+  translation: text,
+});
+
+export const EpilogueSchema = z.strictObject({
+  denomination: DenominationSchema,
+  reflection: z.array(text).min(1),
+  verse: VerseSchema,
+});
+
+export type Epilogue = z.infer<typeof EpilogueSchema>;
+
+/** Everything about one scientist, written in `data/<slug>.ts`. */
 export const ScientistSchema = z.strictObject({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   personal: PersonalInformationSchema,
-  references: ReferencesSchema,
-  controversies: z.array(ControversySchema),
+  /** Not shown as content. */
   editorial: EditorialSchema,
+  life: LifeSchema,
+  gallery: GallerySchema,
+  epilogue: EpilogueSchema,
+  detail: DetailSchema,
 });
 
 export type Scientist = z.infer<typeof ScientistSchema>;
@@ -54,4 +126,10 @@ export const ScientistListSchema = z
   .min(1)
   .refine((list) => new Set(list.map((s) => s.slug)).size === list.length, {
     message: "Scientist slugs must be unique",
+  })
+  .superRefine((list, context) => {
+    const lives = Object.fromEntries(list.map((s) => [s.slug, s.life]));
+    for (const message of mentionProblems(lives)) {
+      context.addIssue({ code: "custom", message });
+    }
   });

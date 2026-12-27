@@ -1,5 +1,7 @@
-import { FILE, NVI, PD, UPLOAD } from "../constants.js";
-import { LifeEventKind as K, type ScientistData } from "../types.js";
+import { Field } from "../disciplinaryField.js";
+import { maxwell } from "./images/index.js";
+import { FILE, NVI, PD, UPLOAD, commons } from "./constants.js";
+import { LifeEventKind as K, type Scientist } from "../types.js";
 
 const maxwellLife = {
   title:
@@ -28,7 +30,21 @@ const maxwellTreatise = {
   url: "https://archive.org/stream/bub_gb_92QSAAAAIAAJ/bub_gb_92QSAAAAIAAJ_djvu.txt",
 };
 
-export const jamesClerkMaxwell: ScientistData = {
+export const jamesClerkMaxwell: Scientist = {
+  slug: "james-clerk-maxwell",
+  personal: {
+    name: "James Clerk Maxwell",
+    born: 1831,
+    died: 1879,
+    field: Field.Physics,
+    hook: "En la escuela lo llamaban «Dafty». De niño solo quería saber una cosa: «¿cómo funciona eso?».",
+    portrait: {
+      src: maxwell,
+      alt: "Fotografía de James Clerk Maxwell",
+      attribution: commons("James-Clerk-Maxwell-1831-1879.jpg"),
+    },
+  },
+  editorial: { verified: true, featured: false },
   life: [
     {
       year: 1831,

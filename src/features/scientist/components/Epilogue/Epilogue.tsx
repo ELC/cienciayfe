@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
+import { type Epilogue } from "@shared";
 
-import type { Epilogue } from "../../data/index.js";
 import { scientistContent } from "../../data/index.js";
 import { RichText, SectionHeading } from "../index.js";
 

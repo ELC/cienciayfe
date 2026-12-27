@@ -1,7 +1,6 @@
 import type { ReactElement, ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-
-import { mentionPattern } from "../../data/index.js";
+import { mentionPattern } from "@shared";
 
 import "./RichText.scss";
 
