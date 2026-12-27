@@ -5,7 +5,7 @@ import {
   ReferenceSchema,
   TextSchema as text,
 } from "../types.js";
-import { Field } from "./disciplinaryField.js";
+import { Field } from "./field/index.js";
 import { LifeSchema, mentionProblems } from "./life/index.js";
 import { MAX_HOOK_LENGTH } from "./scientist.js";
 

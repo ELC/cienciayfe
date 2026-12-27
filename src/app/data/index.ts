@@ -1,4 +1,3 @@
-export { appContent } from "./content.js";
+export { dictionaries } from "./content.js";
 export { navEntries } from "./navigation.js";
-export { seoContent } from "./seo.js";
-export type { PageMeta } from "./types.js";
+export type { AppContent, PageMeta, SeoContent } from "./types.js";

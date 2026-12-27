@@ -1,18 +1,18 @@
 import { type LifeEvent, LifeEventKind } from "@shared";
 
 const kindFragments: Record<LifeEventKind, string> = {
-  [LifeEventKind.Born]: "nacimiento",
-  [LifeEventKind.Studied]: "estudios",
-  [LifeEventKind.Family]: "familia",
-  [LifeEventKind.Work]: "trabajo",
-  [LifeEventKind.Faith]: "fe",
-  [LifeEventKind.Discovery]: "descubrimiento",
-  [LifeEventKind.Published]: "publicacion",
-  [LifeEventKind.Controversy]: "controversia",
-  [LifeEventKind.Died]: "muerte",
+  [LifeEventKind.Born]: "birth",
+  [LifeEventKind.Studied]: "studies",
+  [LifeEventKind.Family]: "family",
+  [LifeEventKind.Work]: "work",
+  [LifeEventKind.Faith]: "faith",
+  [LifeEventKind.Discovery]: "discovery",
+  [LifeEventKind.Published]: "published",
+  [LifeEventKind.Controversy]: "controversy",
+  [LifeEventKind.Died]: "death",
 };
 
-/** e.g. `1609-publicacion`; repeats get `-2`, `-3`… */
+/** e.g. `1609-published`; repeats get `-2`, `-3`… */
 export function eventFragments(events: LifeEvent[]): string[] {
   const seen = new Map<string, number>();
   return events.map((event) => {

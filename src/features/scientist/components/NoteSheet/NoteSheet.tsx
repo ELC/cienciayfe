@@ -1,20 +1,20 @@
 import { type MouseEvent, type ReactElement, useRef } from "react";
 import { createPortal } from "react-dom";
 
-import { citationUrl, type Reference } from "@shared";
+import { type Reference, useCitationUrl } from "@shared";
 
-import { scientistContent } from "../../data/index.js";
-
+import { useScientistContent } from "../../hooks/index.js";
 import "./NoteSheet.scss";
 
 type NoteSheetProps = { reference: Reference; number: number };
 type SourceProps = { reference: Reference };
 
 function Source({ reference }: SourceProps): ReactElement {
+  const citeUrl = useCitationUrl();
   return (
     <a
       className="note-sheet__link"
-      href={citationUrl(reference)}
+      href={citeUrl(reference)}
       target="_blank"
       rel="noreferrer"
     >
@@ -25,6 +25,7 @@ function Source({ reference }: SourceProps): ReactElement {
 
 /** A tap opens the source as a sheet from the bottom, like the photos. */
 export function NoteSheet({ reference, number }: NoteSheetProps): ReactElement {
+  const { closeGallery } = useScientistContent();
   const dialog = useRef<HTMLDialogElement>(null);
   const open = (): void => dialog.current?.showModal();
   const close = (): void => dialog.current?.close();
@@ -42,7 +43,7 @@ export function NoteSheet({ reference, number }: NoteSheetProps): ReactElement {
         type="button"
         className="note-sheet__close"
         onClick={close}
-        aria-label={scientistContent.closeGallery}
+        aria-label={closeGallery}
       >
         ×
       </button>

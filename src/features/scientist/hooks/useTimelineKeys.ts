@@ -1,10 +1,12 @@
 import { useEffect } from "react";
 
+import { Key } from "@shared";
+
 import { animateScroll, easeInOutSine } from "./animateScroll.js";
 
 const SLIDE_MS = 1100;
-const nextKeys = new Set(["ArrowDown", "ArrowRight"]);
-const previousKeys = new Set(["ArrowUp", "ArrowLeft"]);
+const nextKeys = new Set<string>([Key.ArrowDown, Key.ArrowRight]);
+const previousKeys = new Set<string>([Key.ArrowUp, Key.ArrowLeft]);
 
 type Track = { top: number; range: number; last: number };
 

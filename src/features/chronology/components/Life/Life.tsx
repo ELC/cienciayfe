@@ -1,16 +1,17 @@
 import type { ReactElement } from "react";
 
-import { chronologyContent } from "../../data/index.js";
 import type { Placed, Track } from "../../layout/index.js";
 import { LifeDots, type Select } from "../index.js";
 import { barStyle, labelStyle, tailStyle } from "./styles.js";
 
+import { useChronologyContent } from "../../hooks/index.js";
 import "./Life.scss";
 
 type LifeProps = { person: Placed; track: Track; onSelect: Select };
 
 /** One scientist's bar, portrait, name and moment circles. */
 export function Life({ person, track, onSelect }: LifeProps): ReactElement {
+  const { posthumous } = useChronologyContent().life;
   const orientation = track.frame.horizontal ? "horizontal" : "vertical";
   const tail = tailStyle(person, track);
   return (
@@ -24,7 +25,7 @@ export function Life({ person, track, onSelect }: LifeProps): ReactElement {
         <div
           className={`life__tail life__tail--${orientation}`}
           style={tail}
-          title={chronologyContent.life.posthumous}
+          title={posthumous}
         />
       )}
       <div

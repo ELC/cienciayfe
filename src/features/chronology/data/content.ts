@@ -1,23 +1,7 @@
+import { type Localized } from "@i18n";
+
+import { en } from "./en.js";
+import { es } from "./es.js";
 import type { ChronologyContent } from "./types.js";
 
-export const chronologyContent: ChronologyContent = {
-  page: {
-    title: "Cronología",
-    lead: "Quién vivió al mismo tiempo, y qué pasaba en la historia de su iglesia.",
-    zoomIn: "Acercar",
-    zoomOut: "Alejar",
-  },
-  life: {
-    posthumous: "Póstumo",
-    moment: "momento",
-    moments: "momentos",
-    showAll: "Ver todos los momentos",
-    fullStory: "Ver historia completa →",
-  },
-  church: {
-    title: "Historia de la Iglesia",
-    kind: "Hito eclesiástico",
-    source: "Fuente",
-  },
-  close: "Cerrar",
-};
+export const chronologyContent: Localized<ChronologyContent> = { es, en };

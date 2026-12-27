@@ -1,14 +1,16 @@
 import { type ReactElement, useState } from "react";
 
-import { type Field, scientists } from "@shared";
+import { type Field, useScientists } from "@shared";
 
 import { FieldLegend, ScientistCard } from "./components/index.js";
-import { catalogContent } from "./data/index.js";
 
+import { useCatalogContent } from "./hooks/index.js";
 import "./page.scss";
 
 export function CatalogPage(): ReactElement {
   const [selectedField, setSelectedField] = useState<Field | null>(null);
+  const scientists = useScientists();
+  const content = useCatalogContent();
 
   const visible =
     selectedField === null
@@ -22,8 +24,8 @@ export function CatalogPage(): ReactElement {
 
   return (
     <section className="page page--wide">
-      <p className="page__kicker">{catalogContent.kicker}</p>
-      <h1 className="page__title">{catalogContent.title}</h1>
+      <p className="page__kicker">{content.kicker}</p>
+      <h1 className="page__title">{content.title}</h1>
       <FieldLegend selected={selectedField} onChange={setSelectedField} />
       <ul className="catalog-page__grid">{cards}</ul>
     </section>

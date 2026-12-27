@@ -1,6 +1,6 @@
 import { type ReactElement, useId, useRef } from "react";
 
-import { citationUrl, type Reference } from "@shared";
+import { type Reference, useCitationUrl } from "@shared";
 
 import { usePinned } from "./hooks.js";
 
@@ -10,13 +10,14 @@ type NoteProps = { reference: Reference; number: number };
 type NoteTipProps = { reference: Reference; id: string };
 
 function NoteTip({ reference, id }: NoteTipProps): ReactElement {
+  const citeUrl = useCitationUrl();
   const title = <span className="note__title">{reference.title}</span>;
   return (
     <a
       className="note__tip"
       role="tooltip"
       id={id}
-      href={citationUrl(reference)}
+      href={citeUrl(reference)}
       target="_blank"
       rel="noreferrer"
     >
@@ -29,10 +30,11 @@ function NoteTip({ reference, id }: NoteTipProps): ReactElement {
 type NoteNumberProps = { reference: Reference; number: number; id: string };
 
 function NoteNumber({ reference, number, id }: NoteNumberProps): ReactElement {
+  const citeUrl = useCitationUrl();
   return (
     <a
       className="note__number"
-      href={citationUrl(reference)}
+      href={citeUrl(reference)}
       target="_blank"
       rel="noreferrer"
       aria-describedby={id}

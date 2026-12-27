@@ -6,10 +6,9 @@ import {
 } from "react";
 import { type HistoricalImage } from "@shared";
 
-import { scientistContent } from "../../data/index.js";
-
 import { usePreloadedImages } from "./hooks.js";
 
+import { useScientistContent } from "../../hooks/index.js";
 import "./Gallery.scss";
 
 type GalleryProps = {
@@ -50,6 +49,7 @@ function GalleryFigure({ image }: GalleryFigureProps): ReactElement {
 
 export function Gallery(props: GalleryProps): ReactElement {
   const { images, label } = props;
+  const { openGallery, closeGallery } = useScientistContent();
   const dialog = useRef<HTMLDialogElement>(null);
   usePreloadedImages(images);
   const open = (): void => dialog.current?.showModal();
@@ -68,7 +68,7 @@ export function Gallery(props: GalleryProps): ReactElement {
         type="button"
         className={`gallery__trigger ${props.triggerClassName}`}
         onClick={open}
-        aria-label={`Ver imágenes: ${label}`}
+        aria-label={`${openGallery}: ${label}`}
       >
         {props.children}
       </button>
@@ -82,7 +82,7 @@ export function Gallery(props: GalleryProps): ReactElement {
           type="button"
           className="gallery__close"
           onClick={close}
-          aria-label={scientistContent.closeGallery}
+          aria-label={closeGallery}
         >
           ×
         </button>

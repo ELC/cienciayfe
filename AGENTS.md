@@ -12,8 +12,14 @@
 - Every feature has `page.tsx` and `page.scss` at its root: the page that
   composes the feature's components. The feature's `index.ts` imports only root
   files (`./page.js`), never from subfolders. Both are enforced by ESLint
-  (`local/require-files` and `no-restricted-imports`).
-- `src/shared/`: cross-feature code, imported only through the `@shared` barrel.
+  (`local/require-files` and `no-restricted-imports`). The one exception is
+  `src/features/language/`: shell widgets (the language picker and suggestion)
+  kept isolated from the shell like a feature, with no page; its `index.ts`
+  exports from `./components/index.js` (exempted in
+  `eslint/rules/feature-barrels.js`).
+- `src/shared/`: cross-feature code, imported only through the `@shared` barrel,
+  except language code (`src/shared/i18n/`), which has its own `@i18n` barrel so
+  language-related imports stand apart.
 - Feature data (static content, seed lists, images) lives in a `data/` subfolder
   of its feature, not next to components.
 - Feature components live in `components/<Name>/` (one folder per component with
@@ -40,6 +46,9 @@
 
 - Comments wrap at 80 columns (`max-len` on comment lines); Prettier doesn't
   rewrap comments, so wrap them by hand.
+- Markdown prose wraps at 80 columns: Prettier rewraps it (`proseWrap: "always"`
+  in `.prettierrc.json`), so `npm run format` fixes it and `format:check` fails
+  on unwrapped files. Headings and bare URLs can't wrap and may run longer.
 - Prettier formats everything (`npm run format`); `npm run build` fails on
   unformatted files (`format:check`). Don't hand-format around it, e.g. one
   object property per line.

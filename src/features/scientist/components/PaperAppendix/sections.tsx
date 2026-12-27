@@ -1,10 +1,15 @@
 import type { ReactElement, ReactNode } from "react";
-import { citationUrl, type Claim, type Detail, type Reference } from "@shared";
+import {
+  type Claim,
+  type Detail,
+  type Reference,
+  useCitationUrl,
+} from "@shared";
 
-import { scientistContent } from "../../data/index.js";
+import type { ScientistContent } from "../../data/index.js";
 import { ReferenceItem } from "../index.js";
 
-const { appendix } = scientistContent;
+type AppendixContent = ScientistContent["appendix"];
 
 type ClaimListProps = {
   claims: Claim[];
@@ -13,12 +18,15 @@ type ClaimListProps = {
 
 export type PaperSection = { id: string; title: string; content: ReactNode };
 
-function cite(reference: Reference, number: number): ReactElement {
+type CiteProps = { reference: Reference; number: number };
+
+function Cite({ reference, number }: CiteProps): ReactElement {
+  const citeUrl = useCitationUrl();
   return (
-    <sup key={number} className="paper-appendix__cite">
+    <sup className="paper-appendix__cite">
       <a
         className="paper-appendix__cite-link"
-        href={citationUrl(reference)}
+        href={citeUrl(reference)}
         target="_blank"
         rel="noreferrer"
       >
@@ -34,7 +42,7 @@ function ClaimList({ claims, numberOf }: ClaimListProps): ReactElement {
     return (
       <li key={claim.text} className="paper-appendix__claim">
         {claim.text}
-        {cite(claim.reference, number)}
+        <Cite reference={claim.reference} number={number} />
       </li>
     );
   });
@@ -64,7 +72,7 @@ function controversyBlocks(
   return detail.controversies.map((controversy) => {
     const cites = controversy.references.map((reference) => {
       const number = numberOf(reference);
-      return cite(reference, number);
+      return <Cite key={number} reference={reference} number={number} />;
     });
     return (
       <div key={controversy.title} className="paper-appendix__controversy">
@@ -95,6 +103,7 @@ function bibliographyItems(references: Reference[]): ReactElement[] {
 export function paperSections(
   detail: Detail,
   references: Reference[],
+  appendix: AppendixContent,
 ): PaperSection[] {
   const numberOf = citationNumbering(references);
   const contributions = ClaimList({ claims: detail.contributions, numberOf });
@@ -110,23 +119,23 @@ export function paperSections(
     controversies.length > 0
       ? [
           {
-            id: "controversias",
+            id: "controversies",
             title: appendix.controversies,
             content: controversies,
           },
         ]
       : [];
   return [
-    { id: "biografia", title: appendix.biography, content: biography },
+    { id: "biography", title: appendix.biography, content: biography },
     {
-      id: "contribuciones-cientificas",
+      id: "scientific-contributions",
       title: appendix.contributions,
       content: contributions,
     },
-    { id: "fe", title: appendix.faith, content: faith },
+    { id: "faith", title: appendix.faith, content: faith },
     ...controversySections,
     {
-      id: "referencias",
+      id: "references",
       title: appendix.references,
       content: <ol className="paper-appendix__bibliography">{bibliography}</ol>,
     },

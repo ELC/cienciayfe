@@ -10,7 +10,7 @@ type LocationChange = {
   pathChanged: boolean;
 };
 
-const scientistPath = /\/catalogo\/[^/]+\/?$/;
+const scientistPath = /\/[a-z]{2}\/catalog\/[^/]+\/?$/;
 
 /** Backward when the history index goes down, like flipping back a book. */
 function pageTurn({

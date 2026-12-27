@@ -30,6 +30,7 @@ export const ScientistContentSchema = z.strictObject({
   epilogueTitle: text,
   neighbors: NeighborsContentSchema,
   timeline: TimelineContentSchema,
+  openGallery: text,
   closeGallery: text,
 });
 

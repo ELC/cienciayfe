@@ -3,14 +3,59 @@ import { fileURLToPath } from "node:url";
 
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig, type PluginOption } from "vite";
+
+import { type Language, languages } from "./src/shared/i18n/language.ts";
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
 const siteOrigin = "https://elc.github.io";
 const base = process.env.VITE_BASE ?? "/";
 
-export default defineConfig({
+type SitemapOptions = { exclude: boolean };
+type PrerenderPage = { path: string; sitemap?: SitemapOptions };
+
+/** Seeds one language's crawl; its random page is kept out of the sitemap. */
+function languagePages(language: Language): PrerenderPage[] {
+  return [
+    { path: `${base}${language}/` },
+    { path: `${base}${language}/catalog/random/`, sitemap: { exclude: true } },
+  ];
+}
+
+/** TanStack Start with static prerendering; `build` is false in dev. */
+function startPlugin(build: boolean): PluginOption {
+  return tanstackStart({
+    srcDirectory: "src",
+    router: {
+      entry: "app/router.ts",
+      basepath: base,
+      routesDirectory: "app/routes",
+      generatedRouteTree: "app/routeTree.gen.ts",
+    },
+    // Crawled paths keep the base, so seeds carry it too and the sitemap
+    // host is the bare origin.
+    prerender: {
+      enabled: true,
+      crawlLinks: true,
+      autoStaticPathsDiscovery: false,
+    },
+    // The root only redirects; each language's home seeds its own crawl.
+    pages: [
+      { path: base, sitemap: { exclude: true } },
+      ...languages.flatMap(languagePages),
+    ],
+    // GitHub Pages serves 404.html for unknown paths. Build only: in dev,
+    // SPA mode renders every page as the empty shell.
+    spa: {
+      enabled: build,
+      prerender: { outputPath: "/404", crawlLinks: false },
+    },
+    sitemap: { host: siteOrigin },
+  });
+}
+
+export default defineConfig(({ command }) => ({
   base,
   define: {
     "import.meta.env.VITE_SITE_ORIGIN": JSON.stringify(siteOrigin),
@@ -18,37 +63,10 @@ export default defineConfig({
   resolve: {
     alias: {
       "@shared": path.join(projectRoot, "src/shared/index.ts"),
+      "@i18n": path.join(projectRoot, "src/shared/i18n/index.ts"),
       "@features": path.join(projectRoot, "src/features/index.ts"),
       "@styles": path.join(projectRoot, "src/styles"),
     },
   },
-  plugins: [
-    tanstackStart({
-      srcDirectory: "src",
-      router: {
-        entry: "app/router.ts",
-        basepath: base,
-        routesDirectory: "app/routes",
-        generatedRouteTree: "app/routeTree.gen.ts",
-      },
-      // Crawled paths keep the base, so seeds carry it too and the sitemap
-      // host is the bare origin.
-      prerender: {
-        enabled: true,
-        crawlLinks: true,
-        autoStaticPathsDiscovery: false,
-      },
-      pages: [
-        { path: base },
-        { path: `${base}catalogo/random/`, sitemap: { exclude: true } },
-      ],
-      // GitHub Pages serves 404.html for unknown paths.
-      spa: {
-        enabled: true,
-        prerender: { outputPath: "/404", crawlLinks: false },
-      },
-      sitemap: { host: siteOrigin },
-    }),
-    react(),
-  ],
-});
+  plugins: [startPlugin(command === "build"), react()],
+}));

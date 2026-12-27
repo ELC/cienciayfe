@@ -1,12 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactElement, ReactNode } from "react";
 
+import { type Language, useLanguage } from "@i18n";
+
 import "./Story.scss";
 
 const token = /\[(.+?)\]\(([a-z0-9-]+)\)|\*(.+?)\*/g;
 
 /** `[Name](slug)` becomes a link to that scientist, `*word*` an accent. */
-function storyParts(text: string): ReactNode[] {
+function storyParts(text: string, language: Language): ReactNode[] {
   const parts: ReactNode[] = [];
   let last = 0;
   for (const match of text.matchAll(token)) {
@@ -14,7 +16,11 @@ function storyParts(text: string): ReactNode[] {
     parts.push(text.slice(last, match.index));
     parts.push(
       slug ? (
-        <Link key={match.index} to="/catalogo/$slug/" params={{ slug }}>
+        <Link
+          key={match.index}
+          to="/$lang/catalog/$slug/"
+          params={{ lang: language, slug }}
+        >
           {name}
         </Link>
       ) : (
@@ -32,5 +38,6 @@ function storyParts(text: string): ReactNode[] {
 type StoryProps = { text: string };
 
 export function Story({ text }: StoryProps): ReactElement {
-  return <p className="story">{storyParts(text)}</p>;
+  const language = useLanguage();
+  return <p className="story">{storyParts(text, language)}</p>;
 }

@@ -9,6 +9,7 @@
     "baseUrl": ".",
     "paths": {
       "@shared": ["src/shared/index.ts"],
+      "@i18n": ["src/shared/i18n/index.ts"],
       "@features": ["src/features/index.ts"],
       "@styles/*": ["src/styles/*"]
     },

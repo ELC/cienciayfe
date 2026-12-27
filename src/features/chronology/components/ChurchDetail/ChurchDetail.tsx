@@ -1,13 +1,12 @@
 import type { ReactElement } from "react";
 
-import { type ChurchEvent, citationUrl, denominationLabels } from "@shared";
+import { useLocalized } from "@i18n";
+import { type ChurchEvent, denominationLabels, useCitationUrl } from "@shared";
 
-import { chronologyContent } from "../../data/index.js";
 import { DetailHeader, Moment, MomentTone } from "../index.js";
 
+import { useChronologyContent } from "../../hooks/index.js";
 import "./ChurchDetail.scss";
-
-const { church: content } = chronologyContent;
 
 type ChurchDetailProps = { event: ChurchEvent; onClose: () => void };
 
@@ -15,9 +14,12 @@ export function ChurchDetail({
   event,
   onClose,
 }: ChurchDetailProps): ReactElement {
+  const { church: content } = useChronologyContent();
+  const labels = useLocalized(denominationLabels);
+  const citeUrl = useCitationUrl();
   const years =
     event.end === undefined ? `${event.start}` : `${event.start}–${event.end}`;
-  const churches = event.denominations.map((name) => denominationLabels[name]);
+  const churches = event.denominations.map((name) => labels[name]);
   const heading = {
     kicker: `${years} · ${content.kind}`,
     title: event.title,
@@ -35,7 +37,7 @@ export function ChurchDetail({
           {event.summary}{" "}
           <a
             className="church-detail__source"
-            href={citationUrl(event.source)}
+            href={citeUrl(event.source)}
             target="_blank"
             rel="noreferrer"
           >

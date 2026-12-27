@@ -1,5 +1,6 @@
 export { scientists } from "./data/index.js";
-export { Field, fieldLabels } from "./disciplinaryField.js";
+export { Field, fieldLabels } from "./field/index.js";
+export { useScientists } from "./hooks.js";
 export {
   fieldColorStyle,
   formatLifespan,
@@ -24,5 +25,5 @@ export type {
   StoryMoment,
 } from "./types.js";
 export { LifeEventKind } from "./types.js";
-export { lifeEventKindLabels } from "./kinds.js";
+export { lifeEventKindLabels } from "./kinds/index.js";
 export { mentionPattern } from "./life/index.js";

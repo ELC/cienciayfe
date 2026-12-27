@@ -1,5 +1,6 @@
 import { type ReactElement, type ReactNode, useRef } from "react";
 
+import { useLocalized } from "@i18n";
 import {
   fieldLabels,
   fieldColorStyle,
@@ -9,20 +10,17 @@ import {
   type Detail,
 } from "@shared";
 
-import { scientistContent } from "../../data/index.js";
-
 import {
   smoothJump,
   useFragmentSync,
   useTimelineKeys,
+  useScientistContent,
 } from "../../hooks/index.js";
 import { epilogueAnchor, PaperAppendix, ScientistNeighbors } from "../index.js";
 
 import { useSingleColumn } from "./hooks.js";
 
 import "./Paper.scss";
-
-const { appendix } = scientistContent;
 
 type PaperProps = {
   scientist: Scientist;
@@ -45,7 +43,9 @@ function PaperHeader({
   scientist,
   bylineSuffix,
 }: PaperHeaderProps): ReactElement {
-  const byline = `${formatLifespan(scientist)} · ${fieldLabels[scientist.personal.field]}`;
+  const { appendix } = useScientistContent();
+  const field = useLocalized(fieldLabels)[scientist.personal.field];
+  const byline = `${formatLifespan(scientist)} · ${field}`;
   return (
     <>
       <img

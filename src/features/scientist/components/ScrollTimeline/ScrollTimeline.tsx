@@ -1,14 +1,12 @@
 import { type CSSProperties, type ReactElement, useRef } from "react";
 import { type HistoricalImage, type LifeEvent } from "@shared";
 
-import { scientistContent } from "../../data/index.js";
 import { eventFragments, TimelineCard } from "../index.js";
 
 import { useGlide, useRestingIndex } from "./hooks.js";
 
+import { useScientistContent } from "../../hooks/index.js";
 import "./ScrollTimeline.scss";
-
-const { timeline: timelineContent } = scientistContent;
 
 type ScrollTimelineProps = {
   events: LifeEvent[];
@@ -52,6 +50,7 @@ export function ScrollTimeline({
   events,
   imagesOf,
 }: ScrollTimelineProps): ReactElement {
+  const { timeline: timelineContent } = useScientistContent();
   const glide = useGlide(events.length);
   const timeline = useRef<HTMLElement>(null);
   const resting = useRestingIndex(timeline, events.length);

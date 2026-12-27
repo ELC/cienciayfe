@@ -1,5 +1,7 @@
 import { type RefObject, useEffect, useId, useState } from "react";
 
+import { Key } from "@shared";
+
 const PIN_EVENT = "note:pin";
 
 /**
@@ -29,7 +31,7 @@ export function usePinned(
       if (!note.current?.contains(event.target as Node)) unpin();
     };
     const onKey = (event: KeyboardEvent): void => {
-      if (event.key === "Escape") unpin();
+      if (event.key === Key.Escape) unpin();
     };
     addEventListener("click", onClick);
     addEventListener("keydown", onKey);

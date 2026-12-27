@@ -1,18 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactElement } from "react";
 
+import { useLanguage } from "@i18n";
 import {
   fieldColorStyle,
   formatLifespan,
   type Scientist,
-  scientists,
+  useScientists,
 } from "@shared";
 
-import { scientistContent } from "../../data/index.js";
-
+import { useScientistContent } from "../../hooks/index.js";
 import "./ScientistNeighbors.scss";
-
-const { neighbors } = scientistContent;
 
 type ScientistNeighborsProps = { scientist: Scientist };
 type NeighborLinkProps = { scientist: Scientist; direction: string };
@@ -21,10 +19,11 @@ function NeighborLink({
   scientist,
   direction,
 }: NeighborLinkProps): ReactElement {
+  const language = useLanguage();
   return (
     <Link
-      to="/catalogo/$slug/"
-      params={{ slug: scientist.slug }}
+      to="/$lang/catalog/$slug/"
+      params={{ lang: language, slug: scientist.slug }}
       className="scientist-neighbors__link"
       style={fieldColorStyle(scientist.personal.field)}
     >
@@ -52,10 +51,11 @@ function NeighborLink({
 export function ScientistNeighbors({
   scientist,
 }: ScientistNeighborsProps): ReactElement {
-  const { previous, next } = scientists.neighbors(scientist);
+  const { neighbors } = useScientistContent();
+  const { previous, next } = useScientists().neighbors(scientist);
   return (
-    <nav className="scientist-neighbors" aria-labelledby="otros-cientificos">
-      <h2 className="scientist-neighbors__title" id="otros-cientificos">
+    <nav className="scientist-neighbors" aria-labelledby="other-scientists">
+      <h2 className="scientist-neighbors__title" id="other-scientists">
         {neighbors.title}
       </h2>
       <div className="scientist-neighbors__links">

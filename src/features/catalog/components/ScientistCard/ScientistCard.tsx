@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
 import { Link } from "@tanstack/react-router";
 
+import { useLanguage, useLocalized } from "@i18n";
 import {
   fieldLabels,
   fieldColorStyle,
@@ -8,8 +9,7 @@ import {
   type Scientist,
 } from "@shared";
 
-import { catalogContent } from "../../data/index.js";
-
+import { useCatalogContent } from "../../hooks/index.js";
 import "./ScientistCard.scss";
 
 type ScientistCardProps = { scientist: Scientist };
@@ -17,11 +17,11 @@ type ScientistCardProps = { scientist: Scientist };
 type CardBackProps = { scientist: Scientist; years: string };
 
 function CardBack({ scientist, years }: CardBackProps): ReactElement {
+  const field = useLocalized(fieldLabels)[scientist.personal.field];
+  const { cardMore } = useCatalogContent();
   return (
     <div className="scientist-card__face scientist-card__face--back">
-      <p className="scientist-card__field">
-        {fieldLabels[scientist.personal.field]}
-      </p>
+      <p className="scientist-card__field">{field}</p>
       <div className="scientist-card__heading">
         <h2 className="scientist-card__name scientist-card__name--title">
           {scientist.personal.name}
@@ -30,12 +30,13 @@ function CardBack({ scientist, years }: CardBackProps): ReactElement {
       </div>
       <hr className="scientist-card__rule" />
       <p className="scientist-card__hook">{scientist.personal.hook}</p>
-      <span className="scientist-card__more">{catalogContent.cardMore}</span>
+      <span className="scientist-card__more">{cardMore}</span>
     </div>
   );
 }
 
 export function ScientistCard({ scientist }: ScientistCardProps): ReactElement {
+  const language = useLanguage();
   const unverifiedClass = scientist.editorial.verified
     ? ""
     : " scientist-card--unverified";
@@ -49,8 +50,8 @@ export function ScientistCard({ scientist }: ScientistCardProps): ReactElement {
 
   return (
     <Link
-      to="/catalogo/$slug/"
-      params={{ slug: scientist.slug }}
+      to="/$lang/catalog/$slug/"
+      params={{ lang: language, slug: scientist.slug }}
       className={cardClass}
       style={cardStyle}
     >

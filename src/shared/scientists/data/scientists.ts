@@ -1,18 +1,18 @@
+import { localize } from "../../i18n/index.js";
 import { ScientistCollection } from "../scientistCollection.js";
-import type { Scientist } from "../types.js";
-import { blaisePascal } from "./blaise-pascal.js";
-import { galileoGalilei } from "./galileo-galilei.js";
-import { georgesLemaitre } from "./georges-lemaitre.js";
-import { gregorMendel } from "./gregor-mendel.js";
-import { isaacNewton } from "./isaac-newton.js";
-import { jamesClerkMaxwell } from "./james-clerk-maxwell.js";
-import { johannesKepler } from "./johannes-kepler.js";
-import { michaelFaraday } from "./michael-faraday.js";
-import { nicolasCopernico } from "./nicolas-copernico.js";
-import { robertBoyle } from "./robert-boyle.js";
+import { blaisePascal } from "./blaise-pascal/index.js";
+import { galileoGalilei } from "./galileo-galilei/index.js";
+import { georgesLemaitre } from "./georges-lemaitre/index.js";
+import { gregorMendel } from "./gregor-mendel/index.js";
+import { isaacNewton } from "./isaac-newton/index.js";
+import { jamesClerkMaxwell } from "./james-clerk-maxwell/index.js";
+import { johannesKepler } from "./johannes-kepler/index.js";
+import { michaelFaraday } from "./michael-faraday/index.js";
+import { nicolausCopernicus } from "./nicolaus-copernicus/index.js";
+import { robertBoyle } from "./robert-boyle/index.js";
 
-const all: Scientist[] = [
-  nicolasCopernico,
+const all = [
+  nicolausCopernicus,
   johannesKepler,
   galileoGalilei,
   blaisePascal,
@@ -24,4 +24,8 @@ const all: Scientist[] = [
   georgesLemaitre,
 ];
 
-export const scientists = new ScientistCollection(all);
+/** Every scientist, once per language. */
+export const scientists = localize(
+  (language) =>
+    new ScientistCollection(all.map((scientist) => scientist[language])),
+);

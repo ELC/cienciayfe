@@ -1,17 +1,23 @@
 import type { ReactElement } from "react";
 import { Link } from "@tanstack/react-router";
 
-import { homeContent } from "../../data/index.js";
-import { FeaturedScientists } from "../index.js";
+import { useLanguage } from "@i18n";
 
-const { featured } = homeContent;
+import { FeaturedScientists } from "../index.js";
+import { useHomeContent } from "../../hooks/index.js";
 
 export function FeaturedSection(): ReactElement {
+  const { featured } = useHomeContent();
+  const language = useLanguage();
   return (
     <section className="home-page__section home-page__section--wide">
       <h2 className="home-page__heading">{featured.title}</h2>
       <FeaturedScientists />
-      <Link className="home-page__more" to="/catalogo/">
+      <Link
+        className="home-page__more"
+        to="/$lang/catalog/"
+        params={{ lang: language }}
+      >
         {featured.link}
       </Link>
     </section>

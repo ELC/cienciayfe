@@ -1,17 +1,18 @@
 import type { ReactElement } from "react";
 import { type Epilogue } from "@shared";
 
-import { scientistContent } from "../../data/index.js";
 import { RichText, SectionHeading } from "../index.js";
 
+import { useScientistContent } from "../../hooks/index.js";
 import "./Epilogue.scss";
 
-export const epilogueAnchor = "reflexion";
+export const epilogueAnchor = "reflection";
 
 type EpilogueProps = { epilogue: Epilogue };
 
 export function Epilogue({ epilogue }: EpilogueProps): ReactElement {
   const { reflection, verse } = epilogue;
+  const { epilogueTitle } = useScientistContent();
   const paragraphs = reflection.map((paragraph) => (
     <p key={paragraph} className="epilogue__paragraph">
       <RichText text={paragraph} />
@@ -30,7 +31,7 @@ export function Epilogue({ epilogue }: EpilogueProps): ReactElement {
         className="epilogue__title"
         id={`${epilogueAnchor}-titulo`}
       >
-        {scientistContent.epilogueTitle}
+        {epilogueTitle}
       </SectionHeading>
       {paragraphs}
       <blockquote className="epilogue__verse">

@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 
-import { churchEvents } from "@shared";
+import { useChurchEvents } from "@shared";
 import { END, type Frame, type Spine, timeAt } from "../../layout/index.js";
 import {
   Axis,
@@ -19,6 +19,7 @@ type ChartProps = { spine: Spine; frame: Frame; onSelect: Select };
 
 /** Church bands behind, then the axis, then every life. */
 export function Chart({ spine, frame, onSelect }: ChartProps): ReactElement {
+  const churchEvents = useChurchEvents();
   const length = timeAt(frame.scale, END) + TAIL;
   const size = frame.horizontal
     ? { width: length, height: spine.crossLength }

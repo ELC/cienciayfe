@@ -1,12 +1,7 @@
-import type { AppContent } from "./types.js";
+import { type Localized } from "@i18n";
 
-export const appContent: AppContent = {
-  navLabel: "Principal",
-  nav: {
-    home: "Inicio",
-    catalog: "Catálogo",
-    randomScientist: "Científico al azar",
-    chronology: "Cronología",
-    about: "Acerca de",
-  },
-};
+import { en } from "./en.js";
+import { es } from "./es.js";
+import type { AppDictionary } from "./types.js";
+
+export const dictionaries: Localized<AppDictionary> = { es, en };

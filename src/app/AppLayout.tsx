@@ -1,9 +1,11 @@
 import { Link, type LinkComponentProps, Outlet } from "@tanstack/react-router";
 import { type ReactElement, useRef, useState } from "react";
 
+import { LanguagePicker, LanguageSuggestion } from "@features";
+import { useLanguage } from "@i18n";
 import { usePageViewTracking } from "@shared";
 
-import { appContent, navEntries } from "./data/index.js";
+import { dictionaries, navEntries } from "./data/index.js";
 import { useCompactNav } from "./hooks.js";
 
 import "./AppLayout.scss";
@@ -19,16 +21,20 @@ const navLinkProps: NavLinkProps = {
   activeOptions: { exact: true },
 };
 
-type MenuButtonProps = { open: boolean; onToggle: () => void };
+type MenuButtonProps = {
+  label: string;
+  open: boolean;
+  onToggle: () => void;
+};
 
-function MenuButton({ open, onToggle }: MenuButtonProps): ReactElement {
+function MenuButton({ label, open, onToggle }: MenuButtonProps): ReactElement {
   return (
     <button
       type="button"
       className="app-layout__menu-button"
       aria-expanded={open}
       aria-controls="app-layout-links"
-      aria-label={appContent.navLabel}
+      aria-label={label}
       onClick={onToggle}
     >
       <span className="app-layout__menu-icon" aria-hidden="true" />
@@ -38,6 +44,8 @@ function MenuButton({ open, onToggle }: MenuButtonProps): ReactElement {
 
 export function AppLayout(): ReactElement {
   usePageViewTracking();
+  const language = useLanguage();
+  const { app } = dictionaries[language];
   const nav = useRef<HTMLElement>(null);
   const links = useRef<HTMLDivElement>(null);
   const compact = useCompactNav(nav, links);
@@ -52,10 +60,10 @@ export function AppLayout(): ReactElement {
     : "app-layout__nav";
   const linksClass = `app-layout__links ${compact ? menuClass : ""}`;
   const menuButton = compact ? (
-    <MenuButton open={open} onToggle={toggle} />
+    <MenuButton label={app.navLabel} open={open} onToggle={toggle} />
   ) : null;
 
-  const navLinks = navEntries.map(({ label, link }) => (
+  const navLinks = navEntries(app, language).map(({ label, link }) => (
     <Link key={label} {...navLinkProps} {...link} onClick={close}>
       {label}
     </Link>
@@ -63,7 +71,7 @@ export function AppLayout(): ReactElement {
 
   return (
     <div className="app-layout">
-      <nav ref={nav} className={navClass} aria-label={appContent.navLabel}>
+      <nav ref={nav} className={navClass} aria-label={app.navLabel}>
         {menuButton}
         <div
           ref={links}
@@ -73,11 +81,13 @@ export function AppLayout(): ReactElement {
           inert={compact && !open}
         >
           {navLinks}
+          <LanguagePicker onPick={close} />
         </div>
       </nav>
       <main className="app-layout__content">
         <Outlet />
       </main>
+      <LanguageSuggestion />
     </div>
   );
 }

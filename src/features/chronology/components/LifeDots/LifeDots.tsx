@@ -1,13 +1,11 @@
 import type { ReactElement } from "react";
 
-import { chronologyContent } from "../../data/index.js";
 import type { Placed, Track } from "../../layout/index.js";
 import { type Select, SelectionKind } from "../index.js";
 import { type Dot, dotsOf } from "./dots.js";
 
+import { useChronologyContent } from "../../hooks/index.js";
 import "./LifeDots.scss";
-
-const { life: content } = chronologyContent;
 
 type LifeDotsProps = { person: Placed; track: Track; onSelect: Select };
 
@@ -16,6 +14,7 @@ export function LifeDots({
   track,
   onSelect,
 }: LifeDotsProps): ReactElement {
+  const { life: content } = useChronologyContent();
   const borderColor = `var(--field-${person.field})`;
   const select =
     ({ cluster }: Dot) =>

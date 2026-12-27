@@ -1,26 +1,36 @@
 import { linkOptions } from "@tanstack/react-router";
 
-import { appContent } from "./content.js";
-import type { NavEntry } from "./types.js";
+import { type Language } from "@i18n";
 
-const { nav } = appContent;
+import type { AppContent, NavEntry } from "./types.js";
 
-export const navEntries: NavEntry[] = [
-  { label: nav.home, link: linkOptions({ to: "/" }) },
-  {
-    label: nav.catalog,
-    link: linkOptions({
-      to: "/catalogo/",
-      activeOptions: { exact: false },
-    }),
-  },
-  {
-    label: nav.randomScientist,
-    link: linkOptions({ to: "/catalogo/random/", preload: false }),
-  },
-  {
-    label: nav.chronology,
-    link: linkOptions({ to: "/cronologia/" }),
-  },
-  { label: nav.about, link: linkOptions({ to: "/acerca-de/" }) },
-];
+export function navEntries(
+  { nav }: AppContent,
+  language: Language,
+): NavEntry[] {
+  const params = { lang: language };
+  return [
+    { label: nav.home, link: linkOptions({ to: "/$lang/", params }) },
+    {
+      label: nav.catalog,
+      link: linkOptions({
+        to: "/$lang/catalog/",
+        params,
+        activeOptions: { exact: false },
+      }),
+    },
+    {
+      label: nav.randomScientist,
+      link: linkOptions({
+        to: "/$lang/catalog/random/",
+        params,
+        preload: false,
+      }),
+    },
+    {
+      label: nav.chronology,
+      link: linkOptions({ to: "/$lang/chronology/", params }),
+    },
+    { label: nav.about, link: linkOptions({ to: "/$lang/about/", params }) },
+  ];
+}

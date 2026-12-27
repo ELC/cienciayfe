@@ -1,8 +1,7 @@
+import { type Localized } from "@i18n";
+
+import { en } from "./en.js";
+import { es } from "./es.js";
 import type { CatalogContent } from "./types.js";
 
-export const catalogContent: CatalogContent = {
-  kicker: "«Los cielos cuentan la gloria de Dios» — Salmo 19",
-  title: "Científicos",
-  legendLabel: "Filtrar por campo",
-  cardMore: "Conocer su historia →",
-};
+export const catalogContent: Localized<CatalogContent> = { es, en };

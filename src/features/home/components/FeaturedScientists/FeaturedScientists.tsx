@@ -1,13 +1,15 @@
 import type { ReactElement } from "react";
 import { Link } from "@tanstack/react-router";
 
+import { useLanguage } from "@i18n";
 import {
   fieldColorStyle,
   formatLifespanAndField,
   type Scientist,
-  scientists,
+  useScientists,
 } from "@shared";
 
+import { useHomeContent } from "../../hooks/index.js";
 import "./FeaturedScientists.scss";
 
 type ExhibitProps = { scientist: Scientist };
@@ -17,7 +19,9 @@ function Exhibit({ scientist }: ExhibitProps): ReactElement {
     ? ""
     : " featured-scientists__exhibit--unverified";
   const exhibitClass = `featured-scientists__exhibit${unverifiedClass}`;
-  const meta = formatLifespanAndField(scientist);
+  const language = useLanguage();
+  const content = useHomeContent();
+  const meta = formatLifespanAndField(scientist, language);
 
   return (
     <article
@@ -34,11 +38,11 @@ function Exhibit({ scientist }: ExhibitProps): ReactElement {
         <p className="featured-scientists__meta">{meta}</p>
         <p className="featured-scientists__hook">«{scientist.personal.hook}»</p>
         <Link
-          to="/catalogo/$slug/"
-          params={{ slug: scientist.slug }}
+          to="/$lang/catalog/$slug/"
+          params={{ lang: language, slug: scientist.slug }}
           className="featured-scientists__more"
         >
-          Conocer su historia →
+          {content.featured.more}
         </Link>
       </div>
     </article>
@@ -46,6 +50,7 @@ function Exhibit({ scientist }: ExhibitProps): ReactElement {
 }
 
 export function FeaturedScientists(): ReactElement {
+  const scientists = useScientists();
   const exhibits = scientists.featured.map((s) => (
     <Exhibit key={s.slug} scientist={s} />
   ));

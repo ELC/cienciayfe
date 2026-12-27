@@ -1,5 +1,6 @@
 import { type ReactElement, useRef } from "react";
 
+import { useLocalized } from "@i18n";
 import { type LifeEvent, LifeEventKind, lifeEventKindLabels } from "@shared";
 
 import {
@@ -16,8 +17,9 @@ import "./Moments.scss";
 type ItemProps = { event: LifeEvent; added: boolean };
 
 function Item({ event, added }: ItemProps): ReactElement {
+  const kinds = useLocalized(lifeEventKindLabels);
   const heading = {
-    kicker: `${event.year} · ${lifeEventKindLabels[event.kind]}`,
+    kicker: `${event.year} · ${kinds[event.kind]}`,
     title: event.title,
     place: `📍 ${event.place}`,
   };

@@ -1,5 +1,7 @@
 import { type RefObject, useEffect } from "react";
 
+import { Key } from "@shared";
+
 const WHEEL_PX = 30;
 const COOLDOWN_MS = 800;
 
@@ -22,7 +24,11 @@ function stepOf(event: KeyboardEvent): number {
   if (blocked) {
     return 0;
   }
-  return event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+  return event.key === Key.ArrowRight
+    ? 1
+    : event.key === Key.ArrowLeft
+      ? -1
+      : 0;
 }
 
 /**

@@ -10,8 +10,7 @@ import {
   type StoryMoment,
 } from "@shared";
 
-import { scientistContent } from "../../data/index.js";
-import { animateScroll } from "../../hooks/index.js";
+import { animateScroll, useScientistContent } from "../../hooks/index.js";
 import { eventFragments, NoteSheet, RichText, TimelineCard } from "../index.js";
 
 import { dotLook, MAX_DOTS, windowStart } from "./dots.js";
@@ -20,7 +19,6 @@ import { useCarouselKeys } from "./keys.js";
 
 import "./TimelineCarousel.scss";
 
-const { timeline: timelineContent } = scientistContent;
 const LEAVE_MS = 700;
 /** How close to a slide, in slides, the swipe counts as resting on it. */
 const SETTLED = 0.02;
@@ -64,6 +62,7 @@ function CarouselDots({ count, progress }: CarouselDotsProps): ReactElement {
 /** Swipe through the life: each slide is an event card above its moment. */
 export function TimelineCarousel(props: TimelineCarouselProps): ReactElement {
   const { events, moments, noteOf } = props;
+  const { timeline } = useScientistContent();
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLOListElement>(null);
   const progress = useSlideProgress(track);
@@ -99,7 +98,7 @@ export function TimelineCarousel(props: TimelineCarouselProps): ReactElement {
     <section
       ref={section}
       className="timeline-carousel"
-      aria-label={timelineContent.label}
+      aria-label={timeline.label}
     >
       <ol ref={track} className="timeline-carousel__track">
         {slides}

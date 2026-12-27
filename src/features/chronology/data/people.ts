@@ -1,7 +1,9 @@
+import { localize } from "@i18n";
 import {
   type Field,
   type LifeEvent,
   mentionPattern,
+  type ScientistCollection,
   scientists,
 } from "@shared";
 
@@ -33,24 +35,29 @@ function link(person: Person, other: Person): void {
   if (!person.links.includes(other.slug)) person.links.push(other.slug);
 }
 
-export const people: Person[] = scientists.byBirthYear.map((scientist) => ({
-  slug: scientist.slug,
-  name: scientist.personal.name,
-  short: surname(scientist.personal.name),
-  born: scientist.personal.born,
-  died: scientist.personal.died ?? STILL_ALIVE,
-  portrait: scientist.personal.portrait.src,
-  field: scientist.personal.field,
-  events: scientist.life,
-  links: [],
-}));
-
-for (const person of people) {
-  for (const slug of mentionedSlugs(person)) {
-    const other = people.find((candidate) => candidate.slug === slug);
-    if (other && other !== person) {
-      link(person, other);
-      link(other, person);
+function peopleOf(collection: ScientistCollection): Person[] {
+  const people: Person[] = collection.byBirthYear.map((scientist) => ({
+    slug: scientist.slug,
+    name: scientist.personal.name,
+    short: surname(scientist.personal.name),
+    born: scientist.personal.born,
+    died: scientist.personal.died ?? STILL_ALIVE,
+    portrait: scientist.personal.portrait.src,
+    field: scientist.personal.field,
+    events: scientist.life,
+    links: [],
+  }));
+  for (const person of people) {
+    for (const slug of mentionedSlugs(person)) {
+      const other = people.find((candidate) => candidate.slug === slug);
+      if (other && other !== person) {
+        link(person, other);
+        link(other, person);
+      }
     }
   }
+  return people;
 }
+
+/** Every scientist as the timeline draws them, once per language. */
+export const people = localize((language) => peopleOf(scientists[language]));

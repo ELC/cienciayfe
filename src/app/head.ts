@@ -1,8 +1,15 @@
 import type { AnyRouteMatch } from "@tanstack/react-router";
 
+import {
+  defaultLanguage,
+  isLanguage,
+  type Language,
+  languageLocales,
+  languages,
+} from "@i18n";
 import { fieldLabels, type Scientist, siteUrl } from "@shared";
 
-import { type PageMeta, seoContent } from "./data/index.js";
+import { dictionaries, type PageMeta } from "./data/index.js";
 
 type Head = {
   meta: NonNullable<AnyRouteMatch["meta"]>;
@@ -11,22 +18,44 @@ type Head = {
 };
 
 type PageHeadOptions = {
-  /** Path from the site root, without a leading slash. */
+  language: Language;
+  /** Path after the language prefix, without a leading slash. */
   path: string;
   image?: string;
 };
+
+/** The `$lang` param as a language; the `$lang` route rejects others. */
+export function languageOf(param: string): Language {
+  return isLanguage(param) ? param : defaultLanguage;
+}
 
 function absolute(path: string): string {
   return new URL(path, siteUrl).href;
 }
 
+/** Every language's version of the page, for search engines. */
+function alternates(path: string): Head["links"] {
+  return [
+    ...languages.map((language) => ({
+      rel: "alternate",
+      hrefLang: language,
+      href: absolute(`${language}/${path}`),
+    })),
+    {
+      rel: "alternate",
+      hrefLang: "x-default",
+      href: absolute(path === "" ? "" : `${defaultLanguage}/${path}`),
+    },
+  ];
+}
+
 export function pageHead(
   { title, description }: PageMeta,
-  { path, image }: PageHeadOptions,
+  { language, path, image }: PageHeadOptions,
 ): Head {
-  const fullTitle =
-    title === seoContent.siteName ? title : `${title} | ${seoContent.siteName}`;
-  const url = absolute(path);
+  const { siteName } = dictionaries[language].seo;
+  const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
+  const url = absolute(`${language}/${path}`);
   const imageMeta = image
     ? [
         { property: "og:image", content: absolute(image) },
@@ -40,18 +69,19 @@ export function pageHead(
       { property: "og:title", content: fullTitle },
       { property: "og:description", content: description },
       { property: "og:url", content: url },
+      { property: "og:locale", content: languageLocales[language] },
       ...imageMeta,
     ],
-    links: [{ rel: "canonical", href: url }],
+    links: [{ rel: "canonical", href: url }, ...alternates(path)],
   };
 }
 
-export function scientistHead(scientist: Scientist): Head {
+export function scientistHead(scientist: Scientist, language: Language): Head {
   const { personal } = scientist;
-  const path = `catalogo/${scientist.slug}/`;
+  const path = `catalog/${scientist.slug}/`;
   const head = pageHead(
     { title: personal.name, description: personal.hook },
-    { path, image: personal.portrait.src },
+    { language, path, image: personal.portrait.src },
   );
   const death =
     personal.died === undefined ? {} : { deathDate: String(personal.died) };
@@ -63,8 +93,8 @@ export function scientistHead(scientist: Scientist): Head {
     ...death,
     description: personal.hook,
     image: absolute(personal.portrait.src),
-    url: absolute(path),
-    knowsAbout: fieldLabels[personal.field],
+    url: absolute(`${language}/${path}`),
+    knowsAbout: fieldLabels[language][personal.field],
   };
   return {
     ...head,

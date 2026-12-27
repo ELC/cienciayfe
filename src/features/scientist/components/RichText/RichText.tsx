@@ -1,5 +1,6 @@
 import type { ReactElement, ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { useLanguage } from "@i18n";
 import { mentionPattern } from "@shared";
 
 import "./RichText.scss";
@@ -21,6 +22,7 @@ function keywordParts(text: string, prefix: string): ReactNode[] {
 
 /** Renders `[Name](slug)` as scientist links, `*keywords*` in accent. */
 export function RichText({ text }: RichTextProps): ReactElement {
+  const language = useLanguage();
   const parts: ReactNode[] = [];
   let cursor = 0;
   for (const match of text.matchAll(mentionPattern)) {
@@ -30,8 +32,8 @@ export function RichText({ text }: RichTextProps): ReactElement {
       <Link
         key={`m${match.index}`}
         className="rich-text__mention"
-        to="/catalogo/$slug/"
-        params={{ slug }}
+        to="/$lang/catalog/$slug/"
+        params={{ lang: language, slug }}
       >
         {name}
       </Link>,

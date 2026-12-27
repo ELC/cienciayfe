@@ -1,4 +1,4 @@
-import { people } from "../data/index.js";
+import type { Person } from "../data/index.js";
 import type { LabelBox } from "./areas.js";
 import {
   AXIS_GAP,
@@ -30,7 +30,11 @@ const TICK_HALF = 18;
 const MAX_PASSES = 6;
 
 /** Lanes stretch to fill `fitHeight`, names sit along them. */
-export function horizontalSpine(packScale: number, fitHeight: number): Spine {
+export function horizontalSpine(
+  people: Person[],
+  packScale: number,
+  fitHeight: number,
+): Spine {
   const room = Math.max(NAME_ROOM, PORTRAIT + CLEARANCE_PX);
   const placed = packLanes(people, Math.ceil(room / packScale) + 1);
   const perSide = Math.ceil(laneCount(placed) / 2);
@@ -70,7 +74,11 @@ function labelBox(size: number, half: number, packScale: number): LabelBox {
 }
 
 /** Lanes shrink until every life fits the width, names drawn across them. */
-function packVertical(width: number, packScale: number): Packed {
+function packVertical(
+  people: Person[],
+  width: number,
+  packScale: number,
+): Packed {
   const half = width / 2;
   const sizeFor = (placed: Placed[]): number =>
     clamp((half - AXIS_GAP) / Math.ceil(laneCount(placed) / 2), 12, 48);
@@ -83,8 +91,12 @@ function packVertical(width: number, packScale: number): Packed {
   return { placed, laneSize: Math.min(size, sizeFor(placed)) };
 }
 
-export function verticalSpine(packScale: number, width: number): Spine {
-  const packed = packVertical(width, packScale);
+export function verticalSpine(
+  people: Person[],
+  packScale: number,
+  width: number,
+): Spine {
+  const packed = packVertical(people, width, packScale);
   const half = width / 2;
   return {
     ...packed,

@@ -3,16 +3,14 @@ import { type Detail } from "@shared";
 
 import type { Reference } from "@shared";
 
-import { scientistContent } from "../../data/index.js";
 import { SectionHeading } from "../index.js";
 
 import { paperSections } from "./sections.js";
 
+import { useScientistContent } from "../../hooks/index.js";
 import "./PaperAppendix.scss";
 
-const { appendix } = scientistContent;
-
-const detailsAnchor = "detalles";
+const detailsAnchor = "details";
 
 type PaperAppendixProps = { detail: Detail; storyReferences: Reference[] };
 
@@ -20,7 +18,8 @@ export function PaperAppendix({
   detail,
   storyReferences,
 }: PaperAppendixProps): ReactElement {
-  const sections = paperSections(detail, [...storyReferences]);
+  const { appendix } = useScientistContent();
+  const sections = paperSections(detail, [...storyReferences], appendix);
   const items = sections.map((section) => (
     <section
       key={section.id}

@@ -5,9 +5,11 @@ export {
   churchEvents,
   Denomination,
   denominationLabels,
+  useChurchEvents,
 } from "./church/index.js";
-export { citationUrl } from "./citation.js";
+export { citationUrl, useCitationUrl } from "./citation/index.js";
 export { routerBasename, siteUrl } from "./config.js";
+export { Key } from "./keys.js";
 export type {
   Claim,
   Controversy,
@@ -36,6 +38,7 @@ export {
   ScientistListSchema,
   ScientistSchema,
   scientists,
+  useScientists,
 } from "./scientists/index.js";
 export type { NonEmptyArray, Reference, References } from "./types.js";
 export { nonEmptyArray, ReferenceSchema, TextSchema } from "./types.js";

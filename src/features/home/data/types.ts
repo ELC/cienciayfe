@@ -18,6 +18,7 @@ export const HomeContentSchema = z.strictObject({
   featured: z.strictObject({
     title: text,
     link: text,
+    more: text,
   }),
   closing: z.strictObject({
     title: text,

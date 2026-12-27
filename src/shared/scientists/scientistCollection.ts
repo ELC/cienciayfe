@@ -1,4 +1,4 @@
-import type { Field } from "./disciplinaryField.js";
+import type { Field } from "./field/index.js";
 import { type Scientist, ScientistListSchema } from "./types.js";
 
 /** Wraps around at the ends of the list. */

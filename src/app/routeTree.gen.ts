@@ -10,102 +10,120 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AcercaDeRouteImport } from './routes/acerca-de'
-import { Route as CronologiaRouteImport } from './routes/cronologia'
-import { Route as CatalogoIndexRouteImport } from './routes/catalogo/index'
-import { Route as CatalogoSlugRouteImport } from './routes/catalogo/$slug'
-import { Route as CatalogoRandomRouteImport } from './routes/catalogo/random'
+import { Route as LangRouteRouteImport } from './routes/$lang/route'
+import { Route as LangIndexRouteImport } from './routes/$lang/index'
+import { Route as LangAboutRouteImport } from './routes/$lang/about'
+import { Route as LangChronologyRouteImport } from './routes/$lang/chronology'
+import { Route as LangCatalogIndexRouteImport } from './routes/$lang/catalog/index'
+import { Route as LangCatalogSlugRouteImport } from './routes/$lang/catalog/$slug'
+import { Route as LangCatalogRandomRouteImport } from './routes/$lang/catalog/random'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AcercaDeRoute = AcercaDeRouteImport.update({
-  id: '/acerca-de',
-  path: '/acerca-de',
+const LangRouteRoute = LangRouteRouteImport.update({
+  id: '/$lang',
+  path: '/$lang',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CronologiaRoute = CronologiaRouteImport.update({
-  id: '/cronologia',
-  path: '/cronologia',
-  getParentRoute: () => rootRouteImport,
+const LangIndexRoute = LangIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LangRouteRoute,
 } as any)
-const CatalogoIndexRoute = CatalogoIndexRouteImport.update({
-  id: '/catalogo/',
-  path: '/catalogo/',
-  getParentRoute: () => rootRouteImport,
+const LangAboutRoute = LangAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => LangRouteRoute,
 } as any)
-const CatalogoSlugRoute = CatalogoSlugRouteImport.update({
-  id: '/catalogo/$slug',
-  path: '/catalogo/$slug',
-  getParentRoute: () => rootRouteImport,
+const LangChronologyRoute = LangChronologyRouteImport.update({
+  id: '/chronology',
+  path: '/chronology',
+  getParentRoute: () => LangRouteRoute,
 } as any)
-const CatalogoRandomRoute = CatalogoRandomRouteImport.update({
-  id: '/catalogo/random',
-  path: '/catalogo/random',
-  getParentRoute: () => rootRouteImport,
+const LangCatalogIndexRoute = LangCatalogIndexRouteImport.update({
+  id: '/catalog/',
+  path: '/catalog/',
+  getParentRoute: () => LangRouteRoute,
+} as any)
+const LangCatalogSlugRoute = LangCatalogSlugRouteImport.update({
+  id: '/catalog/$slug',
+  path: '/catalog/$slug',
+  getParentRoute: () => LangRouteRoute,
+} as any)
+const LangCatalogRandomRoute = LangCatalogRandomRouteImport.update({
+  id: '/catalog/random',
+  path: '/catalog/random',
+  getParentRoute: () => LangRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/acerca-de': typeof AcercaDeRoute
-  '/cronologia': typeof CronologiaRoute
-  '/catalogo/$slug': typeof CatalogoSlugRoute
-  '/catalogo/random': typeof CatalogoRandomRoute
-  '/catalogo/': typeof CatalogoIndexRoute
+  '/$lang': typeof LangRouteRouteWithChildren
+  '/$lang/about': typeof LangAboutRoute
+  '/$lang/chronology': typeof LangChronologyRoute
+  '/$lang/': typeof LangIndexRoute
+  '/$lang/catalog/$slug': typeof LangCatalogSlugRoute
+  '/$lang/catalog/random': typeof LangCatalogRandomRoute
+  '/$lang/catalog/': typeof LangCatalogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/acerca-de': typeof AcercaDeRoute
-  '/cronologia': typeof CronologiaRoute
-  '/catalogo/$slug': typeof CatalogoSlugRoute
-  '/catalogo/random': typeof CatalogoRandomRoute
-  '/catalogo': typeof CatalogoIndexRoute
+  '/$lang/about': typeof LangAboutRoute
+  '/$lang/chronology': typeof LangChronologyRoute
+  '/$lang': typeof LangIndexRoute
+  '/$lang/catalog/$slug': typeof LangCatalogSlugRoute
+  '/$lang/catalog/random': typeof LangCatalogRandomRoute
+  '/$lang/catalog': typeof LangCatalogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/acerca-de': typeof AcercaDeRoute
-  '/cronologia': typeof CronologiaRoute
-  '/catalogo/$slug': typeof CatalogoSlugRoute
-  '/catalogo/random': typeof CatalogoRandomRoute
-  '/catalogo/': typeof CatalogoIndexRoute
+  '/$lang': typeof LangRouteRouteWithChildren
+  '/$lang/about': typeof LangAboutRoute
+  '/$lang/chronology': typeof LangChronologyRoute
+  '/$lang/': typeof LangIndexRoute
+  '/$lang/catalog/$slug': typeof LangCatalogSlugRoute
+  '/$lang/catalog/random': typeof LangCatalogRandomRoute
+  '/$lang/catalog/': typeof LangCatalogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/acerca-de'
-    | '/cronologia'
-    | '/catalogo/$slug'
-    | '/catalogo/random'
-    | '/catalogo/'
+    | '/$lang'
+    | '/$lang/about'
+    | '/$lang/chronology'
+    | '/$lang/'
+    | '/$lang/catalog/$slug'
+    | '/$lang/catalog/random'
+    | '/$lang/catalog/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/acerca-de'
-    | '/cronologia'
-    | '/catalogo/$slug'
-    | '/catalogo/random'
-    | '/catalogo'
+    | '/$lang/about'
+    | '/$lang/chronology'
+    | '/$lang'
+    | '/$lang/catalog/$slug'
+    | '/$lang/catalog/random'
+    | '/$lang/catalog'
   id:
     | '__root__'
     | '/'
-    | '/acerca-de'
-    | '/cronologia'
-    | '/catalogo/$slug'
-    | '/catalogo/random'
-    | '/catalogo/'
+    | '/$lang'
+    | '/$lang/about'
+    | '/$lang/chronology'
+    | '/$lang/'
+    | '/$lang/catalog/$slug'
+    | '/$lang/catalog/random'
+    | '/$lang/catalog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AcercaDeRoute: typeof AcercaDeRoute
-  CronologiaRoute: typeof CronologiaRoute
-  CatalogoSlugRoute: typeof CatalogoSlugRoute
-  CatalogoRandomRoute: typeof CatalogoRandomRoute
-  CatalogoIndexRoute: typeof CatalogoIndexRoute
+  LangRouteRoute: typeof LangRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -117,51 +135,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/acerca-de': {
-      id: '/acerca-de'
-      path: '/acerca-de'
-      fullPath: '/acerca-de'
-      preLoaderRoute: typeof AcercaDeRouteImport
+    '/$lang': {
+      id: '/$lang'
+      path: '/$lang'
+      fullPath: '/$lang'
+      preLoaderRoute: typeof LangRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cronologia': {
-      id: '/cronologia'
-      path: '/cronologia'
-      fullPath: '/cronologia'
-      preLoaderRoute: typeof CronologiaRouteImport
-      parentRoute: typeof rootRouteImport
+    '/$lang/': {
+      id: '/$lang/'
+      path: '/'
+      fullPath: '/$lang/'
+      preLoaderRoute: typeof LangIndexRouteImport
+      parentRoute: typeof LangRouteRoute
     }
-    '/catalogo/': {
-      id: '/catalogo/'
-      path: '/catalogo'
-      fullPath: '/catalogo/'
-      preLoaderRoute: typeof CatalogoIndexRouteImport
-      parentRoute: typeof rootRouteImport
+    '/$lang/about': {
+      id: '/$lang/about'
+      path: '/about'
+      fullPath: '/$lang/about'
+      preLoaderRoute: typeof LangAboutRouteImport
+      parentRoute: typeof LangRouteRoute
     }
-    '/catalogo/$slug': {
-      id: '/catalogo/$slug'
-      path: '/catalogo/$slug'
-      fullPath: '/catalogo/$slug'
-      preLoaderRoute: typeof CatalogoSlugRouteImport
-      parentRoute: typeof rootRouteImport
+    '/$lang/chronology': {
+      id: '/$lang/chronology'
+      path: '/chronology'
+      fullPath: '/$lang/chronology'
+      preLoaderRoute: typeof LangChronologyRouteImport
+      parentRoute: typeof LangRouteRoute
     }
-    '/catalogo/random': {
-      id: '/catalogo/random'
-      path: '/catalogo/random'
-      fullPath: '/catalogo/random'
-      preLoaderRoute: typeof CatalogoRandomRouteImport
-      parentRoute: typeof rootRouteImport
+    '/$lang/catalog/': {
+      id: '/$lang/catalog/'
+      path: '/catalog'
+      fullPath: '/$lang/catalog/'
+      preLoaderRoute: typeof LangCatalogIndexRouteImport
+      parentRoute: typeof LangRouteRoute
+    }
+    '/$lang/catalog/$slug': {
+      id: '/$lang/catalog/$slug'
+      path: '/catalog/$slug'
+      fullPath: '/$lang/catalog/$slug'
+      preLoaderRoute: typeof LangCatalogSlugRouteImport
+      parentRoute: typeof LangRouteRoute
+    }
+    '/$lang/catalog/random': {
+      id: '/$lang/catalog/random'
+      path: '/catalog/random'
+      fullPath: '/$lang/catalog/random'
+      preLoaderRoute: typeof LangCatalogRandomRouteImport
+      parentRoute: typeof LangRouteRoute
     }
   }
 }
 
+interface LangRouteRouteChildren {
+  LangAboutRoute: typeof LangAboutRoute
+  LangChronologyRoute: typeof LangChronologyRoute
+  LangIndexRoute: typeof LangIndexRoute
+  LangCatalogSlugRoute: typeof LangCatalogSlugRoute
+  LangCatalogRandomRoute: typeof LangCatalogRandomRoute
+  LangCatalogIndexRoute: typeof LangCatalogIndexRoute
+}
+
+const LangRouteRouteChildren: LangRouteRouteChildren = {
+  LangAboutRoute: LangAboutRoute,
+  LangChronologyRoute: LangChronologyRoute,
+  LangIndexRoute: LangIndexRoute,
+  LangCatalogSlugRoute: LangCatalogSlugRoute,
+  LangCatalogRandomRoute: LangCatalogRandomRoute,
+  LangCatalogIndexRoute: LangCatalogIndexRoute,
+}
+
+const LangRouteRouteWithChildren = LangRouteRoute._addFileChildren(
+  LangRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AcercaDeRoute: AcercaDeRoute,
-  CronologiaRoute: CronologiaRoute,
-  CatalogoSlugRoute: CatalogoSlugRoute,
-  CatalogoRandomRoute: CatalogoRandomRoute,
-  CatalogoIndexRoute: CatalogoIndexRoute,
+  LangRouteRoute: LangRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

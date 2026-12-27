@@ -1,16 +1,22 @@
 import type { ReactElement } from "react";
 import { Link } from "@tanstack/react-router";
 
-import { homeContent } from "../../data/index.js";
+import { useLanguage } from "@i18n";
 
-const { closing } = homeContent;
+import { useHomeContent } from "../../hooks/index.js";
 
 export function ClosingSection(): ReactElement {
+  const { closing } = useHomeContent();
+  const language = useLanguage();
   return (
     <section className="home-page__section home-page__section--closing">
       <h2 className="home-page__heading">{closing.title}</h2>
       <p className="home-page__text">{closing.text}</p>
-      <Link to="/catalogo/" className="home-page__cta">
+      <Link
+        to="/$lang/catalog/"
+        params={{ lang: language }}
+        className="home-page__cta"
+      >
         {closing.cta}
       </Link>
     </section>

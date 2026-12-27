@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { useLocalized } from "@i18n";
 import {
   type HistoricalImage,
   type LifeEvent,
@@ -29,10 +30,11 @@ export function TimelineCard({
   images,
   sheet,
 }: TimelineCardProps): ReactElement {
+  const kinds = useLocalized(lifeEventKindLabels);
   const className = cardClass(event, images.length > 0);
   const content = (
     <>
-      <p className="timeline-card__kind">{lifeEventKindLabels[event.kind]}</p>
+      <p className="timeline-card__kind">{kinds[event.kind]}</p>
       <p className="timeline-card__title">{event.title}</p>
       <p className="timeline-card__place">📍 {event.place}</p>
     </>
