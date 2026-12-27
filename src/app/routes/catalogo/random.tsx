@@ -13,7 +13,7 @@ export const Route = createFileRoute("/catalogo/random")({
   head: () => ({
     meta: [
       { title: `${appContent.nav.randomScientist} | ${seoContent.siteName}` },
-      { name: "robots", content: "noindex" },
+      { name: "robots", content: "noindex, noai, noimageai" },
     ],
   }),
   beforeLoad: () => {
