@@ -10,7 +10,9 @@
     "lint:css": "stylelint \"src/**/*.scss\"",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "quotes:translate": "node scripts/quotes/translate.mjs",
+    "quotes:check": "node scripts/quotes/check.mjs"
   },
   "dependencies": {
     "@tanstack/react-router": "1.172.1",
