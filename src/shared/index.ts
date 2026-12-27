@@ -1,4 +1,11 @@
 export { usePageViewTracking } from "./analytics.js";
+export {
+  type ChurchEvent,
+  ChurchEventSchema,
+  churchEvents,
+  Denomination,
+  denominationLabels,
+} from "./church/index.js";
 export { citationUrl } from "./citation.js";
 export { routerBasename } from "./config.js";
 export type {
