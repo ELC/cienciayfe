@@ -10,17 +10,17 @@ export const navEntries: NavEntry[] = [
   {
     label: nav.catalog,
     link: linkOptions({
-      to: "/catalogo",
+      to: "/catalogo/",
       activeOptions: { exact: false },
     }),
   },
   {
     label: nav.randomScientist,
-    link: linkOptions({ to: "/catalogo/random", preload: false }),
+    link: linkOptions({ to: "/catalogo/random/", preload: false }),
   },
   {
     label: nav.chronology,
-    link: linkOptions({ to: "/cronologia" }),
+    link: linkOptions({ to: "/cronologia/" }),
   },
-  { label: nav.about, link: linkOptions({ to: "/acerca-de" }) },
+  { label: nav.about, link: linkOptions({ to: "/acerca-de/" }) },
 ];

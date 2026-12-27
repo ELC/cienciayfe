@@ -19,7 +19,7 @@ export function SectionHeading({
   const select = (event: MouseEvent<HTMLAnchorElement>): void => {
     event.preventDefault();
     void navigate({
-      to: ".",
+      to: "./",
       hash: fragment,
       resetScroll: false,
       hashScrollIntoView: false,

@@ -34,7 +34,7 @@ function Exhibit({ scientist }: ExhibitProps): ReactElement {
         <p className="featured-scientists__meta">{meta}</p>
         <p className="featured-scientists__hook">«{scientist.personal.hook}»</p>
         <Link
-          to="/catalogo/$slug"
+          to="/catalogo/$slug/"
           params={{ slug: scientist.slug }}
           className="featured-scientists__more"
         >

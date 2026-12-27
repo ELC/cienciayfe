@@ -77,7 +77,7 @@ export function LifeDetail({
           <p className="life-detail__title">
             <Link
               className="life-detail__name"
-              to="/catalogo/$slug"
+              to="/catalogo/$slug/"
               params={params}
             >
               {person.name}
@@ -92,7 +92,7 @@ export function LifeDetail({
       <div className="life-detail__moments" style={field}>
         <Moments list={list} carousel={carousel} onClose={onClose} />
       </div>
-      <Link className="life-detail__link" to="/catalogo/$slug" params={params}>
+      <Link className="life-detail__link" to="/catalogo/$slug/" params={params}>
         {content.fullStory}
       </Link>
     </>

@@ -23,7 +23,7 @@ function NeighborLink({
 }: NeighborLinkProps): ReactElement {
   return (
     <Link
-      to="/catalogo/$slug"
+      to="/catalogo/$slug/"
       params={{ slug: scientist.slug }}
       className="scientist-neighbors__link"
       style={fieldColorStyle(scientist.personal.field)}

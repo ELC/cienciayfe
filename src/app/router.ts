@@ -34,6 +34,9 @@ function pageTurn({
 export const router = createRouter({
   routeTree,
   basepath: routerBasename,
+  // Pages are served as folder/index.html, which GitHub Pages redirects to
+  // from the slashless URL.
+  trailingSlash: "always",
   defaultPreload: "intent",
   defaultViewTransition: { types: pageTurn },
 });

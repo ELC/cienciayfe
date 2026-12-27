@@ -9,7 +9,7 @@ export function ScientistNotFound(): ReactElement {
   return (
     <section className="page scientist-page">
       <h1 className="page__title">{scientistContent.notFound}</h1>
-      <Link to="/catalogo" className="scientist-page__back">
+      <Link to="/catalogo/" className="scientist-page__back">
         {scientistContent.back}
       </Link>
     </section>

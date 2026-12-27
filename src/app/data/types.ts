@@ -1,4 +1,4 @@
-import type { LinkOptions } from "@tanstack/react-router";
+import type { LinkOptions, RegisteredRouter } from "@tanstack/react-router";
 import { z } from "zod";
 
 import { TextSchema as text } from "@shared";
@@ -18,7 +18,7 @@ export type AppContent = z.infer<typeof AppContentSchema>;
 
 export const NavEntrySchema = z.strictObject({
   label: text,
-  link: z.custom<LinkOptions>(),
+  link: z.custom<LinkOptions<RegisteredRouter, string, "/">>(),
 });
 
 export type NavEntry = z.infer<typeof NavEntrySchema>;

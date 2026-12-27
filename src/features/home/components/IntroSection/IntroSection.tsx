@@ -10,7 +10,7 @@ export function IntroSection(): ReactElement {
     <section className="home-page__section">
       <h2 className="home-page__heading">{intro.title}</h2>
       <p className="home-page__text">{intro.text}</p>
-      <Link to="/acerca-de">{intro.link}</Link>
+      <Link to="/acerca-de/">{intro.link}</Link>
     </section>
   );
 }

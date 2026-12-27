@@ -14,7 +14,7 @@ function storyParts(text: string): ReactNode[] {
     parts.push(text.slice(last, match.index));
     parts.push(
       slug ? (
-        <Link key={match.index} to="/catalogo/$slug" params={{ slug }}>
+        <Link key={match.index} to="/catalogo/$slug/" params={{ slug }}>
           {name}
         </Link>
       ) : (

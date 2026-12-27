@@ -30,7 +30,7 @@ export function RichText({ text }: RichTextProps): ReactElement {
       <Link
         key={`m${match.index}`}
         className="rich-text__mention"
-        to="/catalogo/$slug"
+        to="/catalogo/$slug/"
         params={{ slug }}
       >
         {name}

@@ -68,7 +68,7 @@ function syncFragment(navigate: Navigate): void {
     return;
   }
   void navigate({
-    to: ".",
+    to: "./",
     hash: id,
     replace: true,
     resetScroll: false,

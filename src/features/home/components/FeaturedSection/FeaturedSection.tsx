@@ -11,7 +11,7 @@ export function FeaturedSection(): ReactElement {
     <section className="home-page__section home-page__section--wide">
       <h2 className="home-page__heading">{featured.title}</h2>
       <FeaturedScientists />
-      <Link className="home-page__more" to="/catalogo">
+      <Link className="home-page__more" to="/catalogo/">
         {featured.link}
       </Link>
     </section>

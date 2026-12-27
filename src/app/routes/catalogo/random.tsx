@@ -6,7 +6,7 @@ import { scientists } from "@shared";
 export const Route = createFileRoute("/catalogo/random")({
   beforeLoad: () => {
     throw redirect({
-      to: "/catalogo/$slug",
+      to: "/catalogo/$slug/",
       params: { slug: scientists.random().slug },
       replace: true,
     });

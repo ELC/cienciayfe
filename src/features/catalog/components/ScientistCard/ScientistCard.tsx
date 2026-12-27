@@ -49,7 +49,7 @@ export function ScientistCard({ scientist }: ScientistCardProps): ReactElement {
 
   return (
     <Link
-      to="/catalogo/$slug"
+      to="/catalogo/$slug/"
       params={{ slug: scientist.slug }}
       className={cardClass}
       style={cardStyle}
