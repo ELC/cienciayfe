@@ -1,7 +1,7 @@
-import type { router } from "./app/index.js";
+import type { getRouter } from "./app/index.js";
 
 declare module "@tanstack/react-router" {
   interface Register {
-    router: typeof router;
+    router: ReturnType<typeof getRouter>;
   }
 }

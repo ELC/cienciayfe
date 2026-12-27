@@ -2,8 +2,13 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 
 import { scientists } from "@shared";
 
-/** Replaces this URL with the drawn scientist's, so back skips the draw. */
+/**
+ * Replaces this URL with the drawn scientist's, so back skips the draw. Drawn
+ * in the browser: a prerendered draw would be the same for every visitor.
+ */
 export const Route = createFileRoute("/catalogo/random")({
+  ssr: false,
+  head: () => ({ meta: [{ name: "robots", content: "noindex" }] }),
   beforeLoad: () => {
     throw redirect({
       to: "/catalogo/$slug/",

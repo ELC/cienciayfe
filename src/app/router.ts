@@ -31,12 +31,15 @@ function pageTurn({
   return [back ? "page-turn-back" : "page-turn"];
 }
 
-export const router = createRouter({
-  routeTree,
-  basepath: routerBasename,
-  // Pages are served as folder/index.html, which GitHub Pages redirects to
-  // from the slashless URL.
-  trailingSlash: "always",
-  defaultPreload: "intent",
-  defaultViewTransition: { types: pageTurn },
-});
+/** A fresh router per render: the prerenderer renders pages concurrently. */
+export function getRouter() {
+  return createRouter({
+    routeTree,
+    basepath: routerBasename,
+    // Pages are served as folder/index.html, which GitHub Pages redirects to
+    // from the slashless URL.
+    trailingSlash: "always",
+    defaultPreload: "intent",
+    defaultViewTransition: { types: pageTurn },
+  });
+}

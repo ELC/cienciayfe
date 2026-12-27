@@ -20,7 +20,6 @@ export const architectureBoundaries = {
       { type: "styles", pattern: "src/styles", partialMatch: false },
     ],
     "boundaries/files": [
-      { pattern: "src/main.tsx", category: "entry" },
       { pattern: "src/features/index.ts", category: "registry" },
       { pattern: "src/*.d.ts", category: "ambient" },
       { pattern: "src/**/types.ts", category: "schema" },
@@ -37,10 +36,6 @@ export const architectureBoundaries = {
         checkAllOrigins: true,
         policies: [
           {
-            from: { file: { categories: "entry" } },
-            allow: { to: { element: { types: ["app", "styles"] } } },
-          },
-          {
             from: { file: { categories: "ambient" } },
             allow: { to: { element: { type: "app" } } },
           },
@@ -49,6 +44,7 @@ export const architectureBoundaries = {
             allow: [
               { to: { file: { categories: "registry" } } },
               { to: { element: { type: "shared" } } },
+              { to: { element: { type: "styles" } } },
             ],
           },
           {

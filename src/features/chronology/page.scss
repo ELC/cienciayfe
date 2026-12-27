@@ -17,6 +17,10 @@
     font-size: var(--font-size-title);
   }
 
+  &__placeholder {
+    min-height: 100svh;
+  }
+
   &__lead {
     margin: 0;
     color: var(--color-text-muted);

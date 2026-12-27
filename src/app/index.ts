@@ -1,1 +1,1 @@
-export { router } from "./router.js";
+export { getRouter } from "./router.js";
