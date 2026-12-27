@@ -10,6 +10,7 @@ import { noAny } from "./no-any.js";
 import { nodeGlobals } from "./node-globals.js";
 import { reactComponents } from "./react-components.js";
 import { restrictedSyntax } from "./restricted-syntax.js";
+import { translations } from "./translations.js";
 import { typeDefinitions } from "./type-definitions.js";
 
 /** Order matters: featureBarrels overrides barrelImports for barrels. */
@@ -27,4 +28,5 @@ export const rules = [
   architectureBoundaries,
   barrelImports,
   featureBarrels,
+  translations,
 ];

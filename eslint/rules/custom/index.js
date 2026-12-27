@@ -1,3 +1,4 @@
+import completeTranslations from "./complete-translations.js";
 import requireBarrel from "./require-barrel.js";
 import requireFiles from "./require-files.js";
 import singleComponentExport from "./single-component-export.js";
@@ -8,6 +9,7 @@ export const customRules = {
     local: {
       meta: { name: "local" },
       rules: {
+        "complete-translations": completeTranslations,
         "require-barrel": requireBarrel,
         "require-files": requireFiles,
         "single-component-export": singleComponentExport,
