@@ -2,4 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { CatalogPage } from "@features";
 
-export const Route = createFileRoute("/catalogo/")({ component: CatalogPage });
+import { seoContent } from "../../data/index.js";
+import { pageHead } from "../../head.js";
+
+export const Route = createFileRoute("/catalogo/")({
+  head: () => pageHead(seoContent.catalog, { path: "catalogo/" }),
+  component: CatalogPage,
+});

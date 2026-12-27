@@ -7,6 +7,7 @@ import {
 import type { ReactElement, ReactNode } from "react";
 
 import { AppLayout } from "../AppLayout.js";
+import { seoContent } from "../data/index.js";
 
 import "@styles/index.scss";
 
@@ -35,7 +36,10 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "UTF-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
-      { title: "Ciencia y Fe" },
+      { title: seoContent.siteName },
+      { property: "og:site_name", content: seoContent.siteName },
+      { property: "og:locale", content: "es_ES" },
+      { property: "og:type", content: "website" },
     ],
   }),
   shellComponent: Document,

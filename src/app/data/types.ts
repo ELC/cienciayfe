@@ -16,6 +16,23 @@ export const AppContentSchema = z.strictObject({
 
 export type AppContent = z.infer<typeof AppContentSchema>;
 
+export const PageMetaSchema = z.strictObject({
+  title: text,
+  description: text,
+});
+
+export type PageMeta = z.infer<typeof PageMetaSchema>;
+
+export const SeoContentSchema = z.strictObject({
+  siteName: text,
+  home: PageMetaSchema,
+  catalog: PageMetaSchema,
+  chronology: PageMetaSchema,
+  about: PageMetaSchema,
+});
+
+export type SeoContent = z.infer<typeof SeoContentSchema>;
+
 export const NavEntrySchema = z.strictObject({
   label: text,
   link: z.custom<LinkOptions<RegisteredRouter, string, "/">>(),

@@ -7,7 +7,7 @@ export {
   denominationLabels,
 } from "./church/index.js";
 export { citationUrl } from "./citation.js";
-export { routerBasename } from "./config.js";
+export { routerBasename, siteUrl } from "./config.js";
 export type {
   Claim,
   Controversy,
