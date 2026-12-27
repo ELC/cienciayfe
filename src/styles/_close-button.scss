@@ -1,0 +1,25 @@
+/* The round × that closes sheets, drawers and dialogs everywhere. */
+@mixin close-button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  padding: 0;
+  font: inherit;
+  font-size: var(--font-size-large);
+  line-height: 1;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  transition:
+    background 200ms ease-in-out,
+    color 200ms ease-in-out;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+}

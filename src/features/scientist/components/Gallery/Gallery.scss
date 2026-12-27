@@ -1,3 +1,5 @@
+@use "@styles/close-button" as *;
+
 .gallery {
   pointer-events: auto;
 
@@ -78,19 +80,10 @@
 
   // Its own row above the photos, so it never sits on an image.
   &__close {
-    display: grid;
     justify-self: end;
     margin: var(--space-2) var(--space-2) 0 0;
-    place-items: center;
-    width: 2.5rem;
-    aspect-ratio: 1;
-    font: inherit;
-    font-size: var(--font-size-large);
-    line-height: 1;
-    color: var(--color-accent);
-    cursor: pointer;
-    background: none;
-    border: 0;
+
+    @include close-button;
   }
 
   &__figure {

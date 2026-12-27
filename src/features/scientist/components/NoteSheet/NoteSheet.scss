@@ -1,3 +1,5 @@
+@use "@styles/close-button" as *;
+
 .note-sheet {
   // In the top layer, sizes are of the viewport.
   inset: auto 0 0;
@@ -71,17 +73,8 @@
     top: var(--space-4);
     right: var(--space-4);
     z-index: 1;
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    aspect-ratio: 1;
-    font: inherit;
-    font-size: var(--font-size-large);
-    line-height: 1;
-    color: var(--color-accent);
-    cursor: pointer;
-    background: none;
-    border: 0;
+
+    @include close-button;
   }
 
   &__title {
