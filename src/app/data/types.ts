@@ -9,6 +9,7 @@ export const AppContentSchema = z.strictObject({
     home: text,
     catalog: text,
     randomScientist: text,
+    chronology: text,
     about: text,
   }),
 });

@@ -1,0 +1,13 @@
+/* The sheet resizes it through --story-size and --story-line-height. */
+.story {
+  margin: 0;
+  font-family: var(--font-family-serif);
+  font-size: var(--story-size, var(--font-size-medium));
+  line-height: var(--story-line-height, 1.5);
+  text-wrap: pretty;
+
+  &__accent {
+    font-style: normal;
+    color: var(--color-accent);
+  }
+}

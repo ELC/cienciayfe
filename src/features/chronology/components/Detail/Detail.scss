@@ -1,0 +1,90 @@
+.detail {
+  position: fixed;
+  z-index: 40;
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--font-size-small);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+
+  &--sheet {
+    --moment-gap: var(--space-2);
+    --moment-padding: clamp(var(--space-2), 2dvh, var(--space-4)) var(--space-4);
+    --story-size: clamp(
+      var(--font-size-medium),
+      2.6dvh,
+      var(--font-size-large)
+    );
+    --story-line-height: 1.45;
+    --life-detail-heading-display: flex;
+    --life-detail-link-gap: var(--space-2);
+
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(var(--space-1), 1.5dvh, var(--space-2));
+    max-height: 90dvh;
+    padding: var(--space-4) var(--space-4) var(--space-6);
+    overflow: hidden;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    animation: detail-sheet-in 280ms ease-in-out both;
+  }
+
+  &--drawer {
+    --detail-header-position: sticky;
+    --detail-header-margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6))
+      0;
+    --detail-header-padding: var(--space-4) var(--space-6);
+    --detail-header-background: var(--color-bg);
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-content: start;
+    width: min(32rem, 100%);
+    padding: var(--space-6);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: var(--radius-card) 0 0 var(--radius-card);
+    animation: detail-drawer-in 300ms ease-in-out both;
+  }
+
+  &--sheet.detail--closing {
+    animation: detail-sheet-out 220ms ease-in-out both;
+  }
+
+  &--drawer.detail--closing {
+    animation: detail-drawer-out 240ms ease-in-out both;
+  }
+
+  &--still {
+    animation: none;
+  }
+}
+
+@keyframes detail-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes detail-sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes detail-drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes detail-drawer-out {
+  to {
+    transform: translateX(100%);
+  }
+}

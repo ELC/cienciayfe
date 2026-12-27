@@ -18,5 +18,9 @@ export const navEntries: NavEntry[] = [
     label: nav.randomScientist,
     link: linkOptions({ to: "/catalogo/random", preload: false }),
   },
+  {
+    label: nav.chronology,
+    link: linkOptions({ to: "/cronologia" }),
+  },
   { label: nav.about, link: linkOptions({ to: "/acerca-de" }) },
 ];

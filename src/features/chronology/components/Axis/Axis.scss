@@ -1,0 +1,26 @@
+.axis {
+  &__line {
+    position: absolute;
+    background: var(--color-border);
+  }
+
+  &__tick {
+    position: absolute;
+    z-index: 2;
+    padding-top: 1px;
+    font-family: var(--font-family-numeric);
+    font-size: var(--font-size-xsmall);
+    color: var(--color-text-muted);
+    text-align: center;
+    background: var(--color-bg);
+    transform: translateY(-50%);
+
+    &--horizontal {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      padding: 0;
+      transform: translateX(-50%);
+    }
+  }
+}

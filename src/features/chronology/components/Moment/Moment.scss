@@ -1,0 +1,55 @@
+/* The sheet tightens it through --moment-gap and --moment-padding. */
+.moment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--moment-gap, var(--space-4));
+  align-content: start;
+  align-items: start;
+
+  &__card {
+    display: grid;
+    gap: var(--space-1);
+    align-content: start;
+    padding: var(--moment-padding, var(--space-6));
+    background: var(--color-surface);
+    border-left: 4px solid var(--field, var(--color-border));
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+  }
+
+  &--accent &__card {
+    border-left-color: var(--color-accent);
+  }
+
+  &__kind {
+    margin: 0;
+    font-size: var(--font-size-xsmall);
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+
+  &__head {
+    margin: 0;
+    font-family: var(--font-family-serif);
+    font-size: clamp(var(--font-size-medium), 3.2dvh, var(--font-size-large));
+    line-height: 1.3;
+  }
+
+  &__place {
+    margin: 0;
+    font-size: var(--font-size-small);
+    color: var(--color-text-muted);
+  }
+
+  &--added {
+    animation: moment-in 450ms ease-in-out both;
+  }
+}
+
+@keyframes moment-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-2);
+  }
+}

@@ -1,0 +1,47 @@
+/* --cross is the property lives move along when their lane changes. */
+.timeline {
+  position: relative;
+  min-width: 0;
+  overflow-anchor: none;
+
+  &--horizontal {
+    --cross: top;
+
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  &--vertical {
+    --cross: left;
+
+    padding-bottom: calc(65vh - var(--space-32));
+    overflow-x: clip;
+  }
+
+  &__scroller {
+    position: relative;
+  }
+
+  &--horizontal &__scroller {
+    max-height: 100%;
+    padding-inline-end: 50%;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+/* Set on the root element while the timeline is shown. */
+.timeline-page {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

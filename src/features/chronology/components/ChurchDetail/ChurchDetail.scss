@@ -1,0 +1,32 @@
+.church-detail {
+  &__emblem {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    aspect-ratio: 1;
+
+    &::before {
+      width: 60%;
+      aspect-ratio: 1;
+      content: "";
+      background: var(--color-accent);
+      rotate: 45deg;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-family-serif);
+    font-size: var(--font-size-medium);
+  }
+
+  &__note {
+    margin: 0;
+    font-style: italic;
+    color: var(--color-text-muted);
+  }
+
+  &__source {
+    color: var(--color-accent);
+  }
+}

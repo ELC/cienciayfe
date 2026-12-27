@@ -1,0 +1,71 @@
+.church-mark {
+  position: absolute;
+  z-index: 1;
+  padding: 0;
+  cursor: pointer;
+  border: 0;
+
+  &::before,
+  &::after {
+    position: absolute;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    content: "";
+    background: var(--color-accent);
+    translate: -50% -50%;
+    rotate: 45deg;
+  }
+
+  &::before {
+    left: 8px;
+  }
+
+  &::after {
+    left: calc(100% - 8px);
+  }
+
+  &--horizontal {
+    &::before,
+    &::after {
+      left: 50%;
+    }
+
+    &::before {
+      top: 8px;
+    }
+
+    &::after {
+      top: calc(100% - 8px);
+    }
+  }
+
+  &--line {
+    background: linear-gradient(var(--color-accent), var(--color-accent))
+      center / 100% 3px no-repeat;
+    opacity: 0.55;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.9;
+    }
+  }
+
+  &--line.church-mark--horizontal {
+    background-size: 3px 100%;
+  }
+
+  &--band {
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+
+    &::before,
+    &::after {
+      opacity: 0.55;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+    }
+  }
+}

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AcercaDeRouteImport } from './routes/acerca-de'
+import { Route as CronologiaRouteImport } from './routes/cronologia'
 import { Route as CatalogoIndexRouteImport } from './routes/catalogo/index'
 import { Route as CatalogoSlugRouteImport } from './routes/catalogo/$slug'
 import { Route as CatalogoRandomRouteImport } from './routes/catalogo/random'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const AcercaDeRoute = AcercaDeRouteImport.update({
   id: '/acerca-de',
   path: '/acerca-de',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CronologiaRoute = CronologiaRouteImport.update({
+  id: '/cronologia',
+  path: '/cronologia',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CatalogoIndexRoute = CatalogoIndexRouteImport.update({
@@ -44,6 +50,7 @@ const CatalogoRandomRoute = CatalogoRandomRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/acerca-de': typeof AcercaDeRoute
+  '/cronologia': typeof CronologiaRoute
   '/catalogo/$slug': typeof CatalogoSlugRoute
   '/catalogo/random': typeof CatalogoRandomRoute
   '/catalogo/': typeof CatalogoIndexRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/acerca-de': typeof AcercaDeRoute
+  '/cronologia': typeof CronologiaRoute
   '/catalogo/$slug': typeof CatalogoSlugRoute
   '/catalogo/random': typeof CatalogoRandomRoute
   '/catalogo': typeof CatalogoIndexRoute
@@ -59,6 +67,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/acerca-de': typeof AcercaDeRoute
+  '/cronologia': typeof CronologiaRoute
   '/catalogo/$slug': typeof CatalogoSlugRoute
   '/catalogo/random': typeof CatalogoRandomRoute
   '/catalogo/': typeof CatalogoIndexRoute
@@ -66,13 +75,25 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/acerca-de' | '/catalogo/$slug' | '/catalogo/random' | '/catalogo/'
+    | '/'
+    | '/acerca-de'
+    | '/cronologia'
+    | '/catalogo/$slug'
+    | '/catalogo/random'
+    | '/catalogo/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/acerca-de' | '/catalogo/$slug' | '/catalogo/random' | '/catalogo'
+  to:
+    | '/'
+    | '/acerca-de'
+    | '/cronologia'
+    | '/catalogo/$slug'
+    | '/catalogo/random'
+    | '/catalogo'
   id:
     | '__root__'
     | '/'
     | '/acerca-de'
+    | '/cronologia'
     | '/catalogo/$slug'
     | '/catalogo/random'
     | '/catalogo/'
@@ -81,6 +102,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AcercaDeRoute: typeof AcercaDeRoute
+  CronologiaRoute: typeof CronologiaRoute
   CatalogoSlugRoute: typeof CatalogoSlugRoute
   CatalogoRandomRoute: typeof CatalogoRandomRoute
   CatalogoIndexRoute: typeof CatalogoIndexRoute
@@ -100,6 +122,13 @@ declare module '@tanstack/react-router' {
       path: '/acerca-de'
       fullPath: '/acerca-de'
       preLoaderRoute: typeof AcercaDeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cronologia': {
+      id: '/cronologia'
+      path: '/cronologia'
+      fullPath: '/cronologia'
+      preLoaderRoute: typeof CronologiaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/catalogo/': {
@@ -129,6 +158,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AcercaDeRoute: AcercaDeRoute,
+  CronologiaRoute: CronologiaRoute,
   CatalogoSlugRoute: CatalogoSlugRoute,
   CatalogoRandomRoute: CatalogoRandomRoute,
   CatalogoIndexRoute: CatalogoIndexRoute,

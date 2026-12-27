@@ -1,0 +1,18 @@
+/* --cross (top or left, set by the timeline) animates lane changes on zoom. */
+.life-dot {
+  position: absolute;
+  z-index: 3;
+  padding: 0;
+  cursor: pointer;
+  background: var(--color-bg);
+  border: 2px solid;
+  border-radius: 50%;
+  transition-timing-function: ease-in-out;
+  transition-duration: 400ms;
+  transition-property: var(--cross), translate, width, height, opacity;
+
+  &--merged {
+    pointer-events: none;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,61 @@
+/* --cross (top or left, set by the timeline) animates lane changes on zoom. */
+.life {
+  &__bar,
+  &__tail,
+  &__label {
+    position: absolute;
+    transition: var(--cross) 400ms ease-in-out;
+  }
+
+  &__bar {
+    border-radius: 3px;
+    opacity: 0.75;
+  }
+
+  &__tail {
+    opacity: 0.6;
+
+    &--vertical {
+      border-left: 2px dashed currentcolor;
+    }
+
+    &--horizontal {
+      border-top: 2px dashed currentcolor;
+    }
+  }
+
+  &__label {
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  &__portrait {
+    width: var(--portrait);
+    height: var(--portrait);
+    object-fit: cover;
+    background: var(--color-surface);
+    border: 3px solid var(--field);
+    border-radius: 50%;
+  }
+
+  &__name {
+    position: absolute;
+    bottom: calc(100% + 1px);
+    left: 0;
+    font-size: var(--font-size-small);
+    color: var(--color-text);
+    white-space: nowrap;
+    text-shadow: 0 0 3px var(--color-bg);
+  }
+
+  &__label--vertical &__name {
+    bottom: calc(100% + 1px + var(--name-row) * 17px);
+    left: 50%;
+    z-index: 6;
+    padding-inline: 2px;
+    line-height: 17px;
+    background: var(--color-bg);
+    border-radius: 3px;
+    transform: translateX(calc(-50% + var(--name-shift)));
+  }
+}

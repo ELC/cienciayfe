@@ -6,6 +6,7 @@ export const appContent: AppContent = {
     home: "Inicio",
     catalog: "Catálogo",
     randomScientist: "Científico al azar",
+    chronology: "Cronología",
     about: "Acerca de",
   },
 };
