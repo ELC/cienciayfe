@@ -89,7 +89,7 @@ export function Paper({ scientist, detail, slots }: PaperProps): ReactElement {
   );
   return (
     <article
-      className="page paper"
+      className="page page--wide paper"
       style={fieldColorStyle(scientist.personal.field)}
     >
       <PaperHeader scientist={scientist} bylineSuffix={slots.bylineSuffix} />
