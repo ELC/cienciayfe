@@ -220,4 +220,33 @@ export const es: ScientistText = {
       },
     ],
   },
+  quotes: [
+    {
+      quote: "it remained unread or poorly appreciated until 1930",
+      from: "en",
+      wording: "permaneció desconocida o poco valorada hasta 1930",
+    },
+    {
+      quote:
+        "physical point of view that appeared completely abominable to him",
+      from: "en",
+      wording:
+        "punto de vista físico, aquello le parecía completamente abominable",
+    },
+    {
+      quote: "most beautiful and satisfactory explanation of creation",
+      from: "en",
+      wording: "la explicación más bella y satisfactoria de la creación",
+    },
+    {
+      quote: "sia riuscita a farsi testimone di quel primordiale",
+      from: "it",
+      wording: "ha logrado dar testimonio de aquel",
+    },
+    {
+      quote: "plagiarized by Hubble, is not founded",
+      from: "en",
+      wording: "plagiado por Hubble, carece de fundamento",
+    },
+  ],
 };

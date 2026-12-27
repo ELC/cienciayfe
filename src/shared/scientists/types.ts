@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import {
   nonEmptyArray,
+  QuotesSchema,
   ReferenceSchema,
   TextSchema as text,
 } from "../types.js";
@@ -117,6 +118,7 @@ export const ScientistSchema = z.strictObject({
   gallery: GallerySchema,
   epilogue: EpilogueSchema,
   detail: DetailSchema,
+  quotes: QuotesSchema,
 });
 
 export type Scientist = z.infer<typeof ScientistSchema>;

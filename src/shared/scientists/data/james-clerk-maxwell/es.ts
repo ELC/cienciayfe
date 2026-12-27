@@ -222,4 +222,118 @@ export const es: ScientistText = {
     ],
     controversies: [],
   },
+  quotes: [
+    {
+      quote: "Maxwell wrote a paper on ovals",
+      from: "en",
+      wording: "Maxwell escribió un artículo sobre óvalos",
+    },
+    {
+      quote:
+        "being admitted to the free use of the class apparatus for original experiments",
+      from: "en",
+      wording:
+        "se le permitía usar libremente el material de clase para realizar experimentos originales",
+    },
+    {
+      quote: "he obtained the position of Second Wrangler",
+      from: "en",
+      wording: "obtuvo el puesto de Segundo",
+    },
+    {
+      quote:
+        "father became ill and Maxwell wanted to be able to spend more time with him",
+      from: "en",
+      wording:
+        "el padre de Maxwell enfermó y Maxwell deseaba poder pasar más tiempo con",
+    },
+    {
+      quote: "won the Adams Prize, University of Cambridge",
+      from: "en",
+      wording: "ganó el Premio Adams de la Universidad",
+    },
+    {
+      quote: "He will have the more room to work His work in us",
+      from: "en",
+      wording: "obra de Cristo, más espacio tendrá Él para obrar en nosotros",
+    },
+    {
+      quote: "as the junior of the department, had to seek another post",
+      from: "en",
+      wording: "del departamento, tuvo que buscar otro puesto",
+    },
+    {
+      quote: "first demonstration on colour reproduction",
+      from: "en",
+      wording: "primera demostración sobre reproducción en color",
+    },
+    {
+      quote: "strong reason to conclude that light itself",
+      from: "en",
+      wording: "razones de peso para concluir que la luz misma",
+    },
+    {
+      quote: "rather reluctantly, accepted an offer from Cambridge",
+      from: "en",
+      wording: "aceptó una oferta de Cambridge",
+    },
+    {
+      quote: "before I began the study of electricity I resolved to read no",
+      from: "en",
+      wording: "antes de que yo empezara El estudio de la electricidad",
+    },
+    {
+      quote: "pondered by all who delight in them",
+      from: "en",
+      wording: "en ellas meditan todos los que se deleitan",
+    },
+    {
+      quote: "a boy with a Presbyterian father",
+      from: "en",
+      wording: "un niño con un padre presbiteriano",
+    },
+    {
+      quote: "an electromagnetic disturbance in the form of waves",
+      from: "en",
+      wording: "una perturbación electromagnética en forma de ondas",
+    },
+    {
+      quote:
+        "first appeared in fully developed form in Electricity and Magnetism",
+      from: "en",
+      wording:
+        "aparecieron por primera vez en su forma completamente desarrollada en Electricity and Magnetism",
+    },
+    {
+      quote: "he formulated, independently of Ludwig",
+      from: "en",
+      wording: "formuló, independientemente de Ludwig",
+    },
+    {
+      quote: "won the Adams Prize",
+      from: "en",
+      wording: "ganó el Premio Adams",
+    },
+    {
+      quote: "the study of electricity I resolved to read no",
+      from: "en",
+      wording: "El estudio de la electricidad me impulsó a no leer",
+    },
+    {
+      quote: "became an Elder in the congregation in 1863",
+      from: "en",
+      wording: "se convirtió en anciano de la congregación en 1863",
+    },
+    {
+      quote: "have inscribed on the main doors the words of Psalm 111",
+      from: "en",
+      wording: "en las puertas principales las palabras del Salmo 111",
+    },
+    {
+      quote: "bound to study science that their view of the glory of God",
+      from: "en",
+      wording:
+        "obligados a estudiar ciencia para que su visión de la gloria de Dios",
+    },
+  ],
 };

@@ -1,4 +1,4 @@
-export { churchEvents } from "./data/index.js";
+export { churchEvents, churchQuotes } from "./data/index.js";
 export { Denomination, denominationLabels } from "./denomination/index.js";
 export { useChurchEvents } from "./hooks.js";
 export { localizeChurchEvents } from "./localize.js";

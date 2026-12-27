@@ -268,4 +268,147 @@ export const es: ScientistText = {
       },
     ],
   },
+  quotes: [
+    {
+      quote: "Avus  Sebaldus,  consul  oppidi  imperialis  Wilae",
+      from: "la",
+      wording: "abuelo Sebaldo, cónsul de la ciudad imperial de Wila",
+    },
+    {
+      quote: "Variolis  pene  enecatus  fui;  dein  duriter  habitus",
+      from: "la",
+      wording: "Casi muero de viruela; luego fui terco",
+    },
+    {
+      quote: "etiam  sum  in  locum  altum  a  matre",
+      from: "la",
+      wording: "también me llevó mi madre a un lugar alto",
+    },
+    {
+      quote: "select pupils to whom he chose to teach more advanced astronomy",
+      from: "en",
+      wording:
+        "alumnos selectos a quienes eligió para enseñar astronomía más avanzada",
+    },
+    {
+      quote: "Before concluding his theology studies at Tübingen",
+      from: "en",
+      wording: "Antes de concluir sus estudios de teología en Tubinga",
+    },
+    {
+      quote: "Now, behold, God is praised by my work even in astronomy",
+      from: "en",
+      wording:
+        "Ahora, he aquí que Dios es alabado por mi trabajo incluso en astronomía",
+    },
+    {
+      quote: "the book was seen through the press in Tübingen by",
+      from: "en",
+      wording: "el libro fue visto a través de la imprenta en Tubinga por",
+    },
+    {
+      quote:
+        "among the sixty-one men banished from Graz for refusing to change their faith",
+      from: "en",
+      wording:
+        "entre los sesenta y un hombres desterrados de Graz por negarse a cambiar de fe",
+    },
+    {
+      quote: "succeeded him as Imperial Mathematician",
+      from: "en",
+      wording: "sucedió como matemático imperial",
+    },
+    {
+      quote: "the orbit of Mars was an ellipse with the Sun in one of its foci",
+      from: "en",
+      wording:
+        "la órbita de Marte era una elipse con el Sol en uno de sus focos",
+    },
+    {
+      quote: "Geometry is one and eternal shining in the mind of God",
+      from: "en",
+      wording: "La geometría es una y eterna brillando en la mente de Dios",
+    },
+    {
+      quote: "Barbara Müller, died",
+      from: "en",
+      wording: "Barbara Müller",
+    },
+    {
+      quote: "with whom he had six children",
+      from: "en",
+      wording: "con quien tuvo seis hijos",
+    },
+    {
+      quote: "his mother was charged with witchcraft",
+      from: "en",
+      wording: "su madre fue acusada de brujería",
+    },
+    {
+      quote: "build a tabernacle to my God",
+      from: "en",
+      wording: "construirles un tabernáculo a mi Dios",
+    },
+    {
+      quote: "In pursuit of an accurate printer for the Tabulae Rudolphinae",
+      from: "en",
+      wording: "En busca de un impresor fiable para las Tabulae Rudolphinae",
+    },
+    {
+      quote:
+        "third law of planetary motion, Newton deduced the inverse-square law",
+      from: "en",
+      wording:
+        "tercera ley del movimiento planetario de Kepler , Newton dedujo la ley del inverso",
+    },
+    {
+      quote: "not entirely in accord with the orthodox Lutheranism",
+      from: "en",
+      wording: "no estaban del todo de acuerdo con el luteranismo ortodoxo",
+    },
+    {
+      quote:
+        "Kepler saw his cosmological theory as providing evidence for the Copernican theory",
+      from: "en",
+      wording:
+        "su teoría cosmológica proporcionaba evidencia para la teoría copernicana. Antes de",
+    },
+    {
+      quote: "The Harmony of the World also contains what is now known as",
+      from: "en",
+      wording:
+        "La Armonía del Mundo también contiene lo que hoy se conoce como",
+    },
+    {
+      quote: "the first correct explanation of the working of the human eye",
+      from: "en",
+      wording:
+        "la primera explicación correcta del funcionamiento del ojo humano",
+    },
+    {
+      quote: "they proved to be accurate over decades",
+      from: "en",
+      wording: "demostraron ser precisas durante décadas",
+    },
+    {
+      quote: "I wanted to be a theologian; for a long time I was unhappy",
+      from: "en",
+      wording: "Quería ser teólogo; durante mucho tiempo fui infeliz",
+    },
+    {
+      quote: "This caused him much pain",
+      from: "en",
+      wording: "Esto le causó mucho dolor",
+    },
+    {
+      quote: "That share in it accorded to men is one of the reasons",
+      from: "en",
+      wording: "concedida a los hombres es una de las razones por las que",
+    },
+    {
+      quote: "portraying him as the assassin of Tycho Brahe",
+      from: "en",
+      wording: "retratándolo como el asesino de Tycho Brahe",
+    },
+  ],
 };

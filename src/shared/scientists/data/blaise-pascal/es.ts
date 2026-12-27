@@ -231,4 +231,151 @@ export const es: ScientistText = {
       },
     ],
   },
+  quotes: [
+    {
+      quote: "Following his mother's death when he was three years old",
+      from: "en",
+      wording: "Tras la muerte de su madre cuando tenía tres años",
+    },
+    {
+      quote: "At the age of 14 Blaise Pascal started to accompany his father",
+      from: "en",
+      wording: "A los 14 años , Blaise Pascal comenzó a acompañar a su padre",
+    },
+    {
+      quote: "he never passed a day without pain",
+      from: "en",
+      wording: "un solo día sin dolor",
+    },
+    {
+      quote: "his work collecting taxes",
+      from: "en",
+      wording: "su trabajo de recaudación",
+    },
+    {
+      quote: "looked after by two young brothers from a religious movement",
+      from: "en",
+      wording: "por dos jóvenes hermanos de un movimiento religioso",
+    },
+    {
+      quote: "has too much vacuum in his head",
+      from: "en",
+      wording: "tiene demasiado vacío en la cabeza",
+    },
+    {
+      quote: "one of the most famous experiments of the scientific revolution",
+      from: "en",
+      wording:
+        "uno de los experimentos más famosos de la revolución científica",
+    },
+    {
+      quote: "giving a deeply Christian meaning to death",
+      from: "en",
+      wording: "dando un profundo significado cristiano a la muerte",
+    },
+    {
+      quote:
+        "despite her brother's opposition, Jacqueline Pascal joined Port-Royal",
+      from: "en",
+      wording:
+        "a pesar de la oposición de su hermano, Jacqueline Pascal se unió a Port-Royal",
+    },
+    {
+      quote: "he laid the foundation for the theory of probability",
+      from: "en",
+      wording: "sentó las bases de la teoría de la probabilidad",
+    },
+    {
+      quote:
+        "which he sewed into his coat and carried with him until his death",
+      from: "en",
+      wording: "que cosió a su abrigo y llevó consigo hasta su muerte",
+    },
+    {
+      quote: "The Letters rely on satire and ridicule",
+      from: "en",
+      wording: "Las Cartas se basan tanto en la sátira y el ridículo",
+    },
+    {
+      quote: "aimer les pauvres avec tant de tendresse",
+      from: "fr",
+      wording: "amar a los pobres con tal ternura",
+    },
+    {
+      quote:
+        "was to lead Newton to his discovery of the general binomial theorem",
+      from: "en",
+      wording:
+        "binomiales condujo a Newton al descubrimiento del teorema general del binomio",
+    },
+    {
+      quote: "a book in defence of the Catholic faith",
+      from: "en",
+      wording: "un libro en defensa de la fe católica",
+    },
+    {
+      quote: "It contained a number of projective geometry theorems",
+      from: "en",
+      wording: "de 1639. Contenía varios teoremas de geometría proyectiva",
+    },
+    {
+      quote: "He worked on it for three years between 1642 and 1645",
+      from: "en",
+      wording: "Trabajó en ella durante tres años, entre 1642 y 1645. El",
+    },
+    {
+      quote:
+        "in correspondence with Fermat he laid the foundations for the theory of probability",
+      from: "en",
+      wording:
+        "en su correspondencia con Fermat sentó las bases de la teoría de la probabilidad",
+    },
+    {
+      quote: "the pressure of the atmosphere decreases with height",
+      from: "en",
+      wording: "la presión atmosférica disminuye con la altura",
+    },
+    {
+      quote: "which was under the spiritual supervision of Jansenists",
+      from: "en",
+      wording: "que estaba bajo la supervisión espiritual de los jansenistas",
+    },
+    {
+      quote: "Certitude. Certitude. Sentiment. Joie. Paix",
+      from: "fr",
+      wording: "Certeza. Certeza. Sentimiento. Alegría. Paz",
+    },
+    {
+      quote: "The heart has its reasons, which reason does not know",
+      from: "en",
+      wording: "El corazón tiene sus razones, que la razón",
+    },
+    {
+      quote: "Ce qui fut comme ses dernières paroles",
+      from: "fr",
+      wording: "fueron como sus últimas palabras",
+    },
+    {
+      quote: "This provoked Pascal to write a series of open letters",
+      from: "en",
+      wording: "Esto impulsó a Pascal a escribir una serie de cartas abiertas",
+    },
+    {
+      quote: "These were written in defence of his friend Antoine Arnauld",
+      from: "en",
+      wording: "fueron escritas en defensa de su amigo Antoine Arnauld",
+    },
+    {
+      quote:
+        "does it presuppose a philosophical argument in favour of God's existence",
+      from: "en",
+      wording:
+        "presupone un argumento filosófico a favor de la existencia de Dios",
+    },
+    {
+      quote: "Let us weigh the gain and the loss in wagering that God is",
+      from: "en",
+      wording: "Sopesemos la ganancia y la pérdida al apostar que Dios",
+    },
+  ],
 };

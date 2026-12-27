@@ -264,4 +264,85 @@ export const es: ScientistText = {
       },
     ],
   },
+  quotes: [
+    {
+      quote: "was the daughter of a farmer",
+      from: "en",
+      wording: "era hija de un",
+    },
+    {
+      quote: "Whilst an apprentice I loved to read the scientific books",
+      from: "en",
+      wording: "era aprendiz, me encantaba leer los libros científicos",
+    },
+    {
+      quote: "Faraday met Ampère and other scientists in Paris",
+      from: "en",
+      wording: "Faraday conoció a Ampère y a otros científicos en París",
+    },
+    {
+      quote: "contributed to his earthly happiness",
+      from: "en",
+      wording: "contribuyó a su felicidad terrenal",
+    },
+    {
+      quote: "That is between me and my God",
+      from: "en",
+      wording: "Eso es asunto mío y de Dios",
+    },
+    {
+      quote: "It may be a weed instead of a fish",
+      from: "en",
+      wording: "Puede que sea una maleza en lugar de un pez",
+    },
+    {
+      quote: "declined the offer of the Presidency of the Royal Society",
+      from: "en",
+      wording: "la oferta de la Presidencia de la Royal Society",
+    },
+    {
+      quote: "In 1858 the Queen offered him a house at Hampton Court",
+      from: "en",
+      wording: "En 1858, la Reina le ofreció una casa en Hampton Court",
+    },
+    {
+      quote: "Maxwell was building on the foundations Faraday had created",
+      from: "en",
+      wording: "Maxwell se basaba en los cimientos que Faraday había creado",
+    },
+    {
+      quote:
+        "collect in One Volume the Fourteen Series of Experimental Researches",
+      from: "en",
+      wording:
+        "en un solo volumen las catorce series de investigaciones experimentales",
+    },
+    {
+      quote: "There is no philosophy in my religion",
+      from: "en",
+      wording: "No hay filosofía en mi religión",
+    },
+    {
+      quote: "unknown except to the parties immediately concerned",
+      from: "en",
+      wording: "desconocida excepto para las partes",
+    },
+    {
+      quote:
+        "had nothing to do with any conflict in his mind between his faith",
+      from: "en",
+      wording:
+        "no tuvieron nada que ver con ningún conflicto interno entre su fe en",
+    },
+    {
+      quote: "gave utterance to some hasty expressions",
+      from: "en",
+      wording: "algunas expresiones apresuradas",
+    },
+    {
+      quote: "was incautiously employed by his Lordship",
+      from: "en",
+      wording: "Su Señoría empleó imprudentemente",
+    },
+  ],
 };

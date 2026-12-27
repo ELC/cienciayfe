@@ -3,11 +3,17 @@ export {
   type ChurchEvent,
   ChurchEventSchema,
   churchEvents,
+  churchQuotes,
   Denomination,
   denominationLabels,
   useChurchEvents,
 } from "./church/index.js";
-export { citationUrl, useCitationUrl } from "./citation/index.js";
+export {
+  citationUrl,
+  isTranslatable,
+  translatedPageUrl,
+  useCitationUrl,
+} from "./citation/index.js";
 export { routerBasename, siteUrl } from "./config.js";
 export { Key } from "./keys.js";
 export type {

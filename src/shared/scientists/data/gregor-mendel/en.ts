@@ -238,4 +238,5 @@ export const en: ScientistText = {
       },
     ],
   },
+  quotes: [],
 };

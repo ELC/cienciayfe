@@ -221,4 +221,11 @@ export const en: ScientistText = {
       },
     ],
   },
+  quotes: [
+    {
+      quote: "sia riuscita a farsi testimone di quel primordiale",
+      from: "it",
+      wording: "witness to that primordial",
+    },
+  ],
 };

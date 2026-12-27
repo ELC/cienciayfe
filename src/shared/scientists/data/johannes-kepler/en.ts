@@ -268,4 +268,21 @@ export const en: ScientistText = {
       },
     ],
   },
+  quotes: [
+    {
+      quote: "Avus  Sebaldus,  consul  oppidi  imperialis  Wilae",
+      from: "la",
+      wording: "Grandfather Sebaldus, consul of the imperial town of Wila",
+    },
+    {
+      quote: "Variolis  pene  enecatus  fui;  dein  duriter  habitus",
+      from: "la",
+      wording: "was almost killed by smallpox; then I was roughly treated",
+    },
+    {
+      quote: "etiam  sum  in  locum  altum  a  matre",
+      from: "la",
+      wording: "I was also led to a high place by my mother",
+    },
+  ],
 };

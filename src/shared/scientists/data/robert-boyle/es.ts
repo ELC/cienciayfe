@@ -206,4 +206,124 @@ export const es: ScientistText = {
     ],
     controversies: [],
   },
+  quotes: [
+    {
+      quote: "of his parents fifteen children",
+      from: "en",
+      wording: "quince hijos de sus padres",
+    },
+    {
+      quote: "was by a ftorm beaten back again",
+      from: "en",
+      wording: "fue rechazado de nuevo por una tormenta",
+    },
+    {
+      quote: "more religioufly and watchfully employed",
+      from: "en",
+      wording: "más religiosa y vigilante",
+    },
+    {
+      quote: "lived at Florence, this famous Galileo died",
+      from: "en",
+      wording: "Este famoso Galileo vivió en Florencia y murió",
+    },
+    {
+      quote: "but the money never reached him",
+      from: "en",
+      wording: "pero el dinero nunca le llegó",
+    },
+    {
+      quote: "with the help of Hooke whom he employed as his assistant",
+      from: "en",
+      wording: "con la ayuda de Hooke , a quien empleó como asistente",
+    },
+    {
+      quote: "Boyle is second only to the President",
+      from: "en",
+      wording: "Boyle ocupa el segundo lugar",
+    },
+    {
+      quote: "great Lover of Chymical Experiments",
+      from: "en",
+      wording: "gran amante de los experimentos químicos",
+    },
+    {
+      quote: "appears in an appendix written in 1662",
+      from: "en",
+      wording: "aparece en un apéndice escrito en 1662",
+    },
+    {
+      quote: "the house of his sister Lady Ranelagh in Pall Mall",
+      from: "en",
+      wording: "la casa de su hermana, Lady Ranelagh, en Pall Mall",
+    },
+    {
+      quote: "he could not swear to necessary oaths",
+      from: "en",
+      wording: "no podía prestar los juramentos necesarios",
+    },
+    {
+      quote: "a heedful inspection into the works of God",
+      from: "en",
+      wording: "una inspección atenta de las obras de Dios",
+    },
+    {
+      quote: "and alfo to preach eight fermons in the year",
+      from: "en",
+      wording: "en el año 102, y",
+    },
+    {
+      quote: "He did not furvive her above a",
+      from: "en",
+      wording: "por encima del doble de un mutket-fhot. El",
+    },
+    {
+      quote: "difcipline of the church of England, yet without that",
+      from: "en",
+      wording: "de la Iglesia, más lejos de Dios, pero",
+    },
+    {
+      quote: "he had proved that flame required air as did life",
+      from: "en",
+      wording: "que la llama requiere aire, al igual que la vida",
+    },
+    {
+      quote: "which relates volume and pressure in a gas",
+      from: "en",
+      wording: "que relaciona el volumen y la presión en un gas",
+    },
+    {
+      quote: "actually divided into little Particles of several sizes",
+      from: "en",
+      wording: "dividida en pequeñas Partículas de varios tamaños",
+    },
+    {
+      quote: "often called the father of experimental philosophy",
+      from: "en",
+      wording: "a menudo se le llamaba el padre de la filosofía experimental",
+    },
+    {
+      quote: "that from that day he dated his converfion",
+      from: "en",
+      wording: "que desde ese día él data su conversión",
+    },
+    {
+      quote: "a great Esteem of Experience, and a high Veneration for Religion",
+      from: "en",
+      wording:
+        "una gran estima por la experiencia y una profunda veneración por la religión",
+    },
+    {
+      quote: "the more auxiliary proofs he meets with to eftablifh",
+      from: "en",
+      wording: "cuanto más pruebas auxiliares encuentre, eftablifh",
+    },
+    {
+      quote:
+        "not defcending lower to any controverfies, that are among Christians",
+      from: "en",
+      wording:
+        "ante ninguna controversia, que se encuentran entre los cristianos",
+    },
+  ],
 };

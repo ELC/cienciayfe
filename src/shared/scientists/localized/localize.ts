@@ -94,6 +94,7 @@ function scientistIn(
       },
     },
     detail: detailOf(facts, text, need),
+    quotes: text.quotes,
   };
 }
 

@@ -238,4 +238,112 @@ export const es: ScientistText = {
       },
     ],
   },
+  quotes: [
+    {
+      quote: "grafting of fruit trees, in all of which Johann excelled",
+      from: "en",
+      wording:
+        "injerto de árboles frutales, actividades en las que Johann destacó",
+    },
+    {
+      quote: "a huge log had rolled over him and crushed part of his chest",
+      from: "en",
+      wording: "un enorme tronco le cayó encima y le aplastó parte del pecho",
+    },
+    {
+      quote: "a severe but unspecified illness",
+      from: "en",
+      wording: "una enfermedad grave pero no especificada",
+    },
+    {
+      quote: "his father sold the farmstead to Alois Sturm",
+      from: "en",
+      wording: "su padre vendió la granja a Alois Sturm",
+    },
+    {
+      quote: "In my own branch he is almost the best",
+      from: "en",
+      wording: "En mi rama es casi el mejor",
+    },
+    {
+      quote: "awkwardly uninformed answers in natural history",
+      from: "en",
+      wording: "respuestas torpes y poco informadas en historia natural",
+    },
+    {
+      quote:
+        "he attended lectures in experimental physics from Christian Andreas Doppler",
+      from: "en",
+      wording:
+        "asistió a clases de física experimental impartidas por Christian Andreas Doppler",
+    },
+    {
+      quote: "preliminary experiments with the commercial pea varieties",
+      from: "en",
+      wording:
+        "experimentos preliminares esenciales con las variedades comerciales de guisantes",
+    },
+    {
+      quote: "he fell ill during the written examination",
+      from: "en",
+      wording: "enfermó durante el examen escrito",
+    },
+    {
+      quote: "having to neglect my plants and my bees so completely",
+      from: "en",
+      wording: "tener que descuidar por completo mis plantas y mis abejas",
+    },
+    {
+      quote: "the beautiful and good prevailed",
+      from: "en",
+      wording: "lo bello y lo bueno prevalecieron",
+    },
+    {
+      quote: "remember him as a human being and a Catholic priest as well",
+      from: "en",
+      wording: "recordarlo como ser humano y también como sacerdote católico",
+    },
+    {
+      quote: "from each other again when reproductive cells are formed",
+      from: "en",
+      wording: "nuevamente cuando se forman las células reproductivas",
+    },
+    {
+      quote: "From fertilization with single pollen grains",
+      from: "en",
+      wording: "De la fecundación con granos de polen individuales",
+    },
+    {
+      quote: "provided the basis of modern genetics",
+      from: "en",
+      wording: "de la genética moderna",
+    },
+    {
+      quote: "not become estranged from his profession",
+      from: "en",
+      wording: "no se alejara de su profesión",
+    },
+    {
+      quote: "overcome by the eternal glory and omnipotence of God",
+      from: "en",
+      wording: "vencida por la gloria eterna y la omnipotencia de Dios",
+    },
+    {
+      quote:
+        "I must admit with gratitude that the beautiful and good prevailed",
+      from: "en",
+      wording:
+        "debo admitir con gratitud que lo bello y lo bueno prevalecieron",
+    },
+    {
+      quote: "can be explained without any fraud",
+      from: "en",
+      wording: "pueden explicarse sin ningún fraude",
+    },
+    {
+      quote: "the exasperated authorities sequestered the monasterial estates",
+      from: "en",
+      wording: "las exasperadas autoridades confiscaron los bienes monásticos",
+    },
+  ],
 };

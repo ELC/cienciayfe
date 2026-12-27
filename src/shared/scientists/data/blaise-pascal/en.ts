@@ -231,4 +231,26 @@ export const en: ScientistText = {
       },
     ],
   },
+  quotes: [
+    {
+      quote: "ma mère, Antoinette Begon",
+      from: "fr",
+      wording: "my mother's was Antoinette Begon",
+    },
+    {
+      quote: "aimer les pauvres avec tant de tendresse",
+      from: "fr",
+      wording: "love the poor with such tenderness",
+    },
+    {
+      quote: "Certitude. Certitude. Sentiment. Joie. Paix",
+      from: "fr",
+      wording: "Certainty. Certainty. Feeling. Joy. Peace",
+    },
+    {
+      quote: "Ce qui fut comme ses dernières paroles",
+      from: "fr",
+      wording: "like his last words",
+    },
+  ],
 };

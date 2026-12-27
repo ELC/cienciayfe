@@ -8,7 +8,7 @@ import {
 
 function eventsIn(facts: ChurchEventFacts[], text: ChurchText): ChurchEvent[] {
   return facts.map(({ id, ...event }) => {
-    const words = text[id];
+    const words = text.events[id];
     if (words === undefined) {
       throw new Error(`Church event "${id}" is missing a translation`);
     }

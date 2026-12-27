@@ -234,4 +234,149 @@ export const es: ScientistText = {
       },
     ],
   },
+  quotes: [
+    {
+      quote: "the youngest of four children of Nicolaus Copernicus",
+      from: "en",
+      wording: "el menor de cuatro hijos de Nicolás Copérnico",
+    },
+    {
+      quote: "When young Nicolaus was ten years old his father died",
+      from: "en",
+      wording: "Cuando el joven Nicolás tenía diez años, su padre",
+    },
+    {
+      quote: "where he received a good standard humanist education",
+      from: "en",
+      wording: "de Włocławek, donde recibió una buena formación humanista",
+    },
+    {
+      quote: "Copernicus purchased a copy of the Latin translation of Euclid",
+      from: "en",
+      wording: "la traducción latina de los Elementos de Euclides",
+    },
+    {
+      quote: "a mind that dared to challenge the authority of",
+      from: "en",
+      wording: "una mente que se atrevía a desafiar la autoridad de",
+    },
+    {
+      quote: "he observed the Moon eclipse the star Aldebaran",
+      from: "en",
+      wording: "Observó el eclipse lunar de la estrella Aldebarán",
+    },
+    {
+      quote: "Copernicus also gave a lecture on mathematics in Rome",
+      from: "en",
+      wording:
+        "Copérnico también impartió una conferencia sobre matemáticas en Roma",
+    },
+    {
+      quote: "he decided formally to obtain his doctorate in Canon Law",
+      from: "en",
+      wording: "decidió obtener formalmente su doctorado en Derecho Canónico",
+    },
+    {
+      quote: "theory of a universe with the sun at its centre",
+      from: "en",
+      wording: "de un universo con el sol en su centro",
+    },
+    {
+      quote: "the Pope appealed to experts for advice in 1514",
+      from: "en",
+      wording: "el Papa solicitó consejo a expertos en 1514",
+    },
+    {
+      quote: "He was responsible for the administration of various holdings",
+      from: "en",
+      wording: "responsable de la administración de diversas",
+    },
+    {
+      quote: "Although Copernicus was a canon, he had never become a priest",
+      from: "en",
+      wording: "Aunque Copérnico era canónigo, nunca se ordenó sacerdote",
+    },
+    {
+      quote:
+        "Rheticus arrived at Frauenburg where he spent about two years with Copernicus",
+      from: "en",
+      wording:
+        "Rheticus llegó a Frauenburg, donde pasó cerca de dos años con Copérnico",
+    },
+    {
+      quote: "Most importantly, he convinced Copernicus to publish",
+      from: "en",
+      wording: "lo que es más importante, convenció a Copérnico de publicar",
+    },
+    {
+      quote: "He added a dedication to Pope Paul III",
+      from: "en",
+      wording: "Añadió una dedicatoria al papa Pablo III",
+    },
+    {
+      quote: "for the first time on his deathbed",
+      from: "en",
+      wording: "por primera vez en su lecho de muerte",
+    },
+    {
+      quote: "officially installed as a canon of the Ermland Chapter",
+      from: "en",
+      wording: "instalado oficialmente como canónigo del Capítulo de Ermland",
+    },
+    {
+      quote: "It contains seven axioms which Copernicus gives",
+      from: "en",
+      wording: "Contiene siete axiomas que Copérnico da",
+    },
+    {
+      quote: "he admired the elimination of the equant",
+      from: "en",
+      wording: "admiraba la eliminación del ecuante",
+    },
+    {
+      quote: "Fifth Lateran Council decided to improve the calendar",
+      from: "en",
+      wording: "el Quinto Concilio de Letrán decidió mejorar el calendario",
+    },
+    {
+      quote: "the first completely Copernican work by an adherent",
+      from: "en",
+      wording: "la primera obra completamente copernicana de un",
+    },
+    {
+      quote: "his bishop threatened to take away his income",
+      from: "en",
+      wording: "su obispo amenazó con retirarle sus ingresos",
+    },
+    {
+      quote:
+        "He gave credit to Schönberg and Giese for encouraging him to publish",
+      from: "en",
+      wording: "Schönberg y Giese por haberlo animado a publicar",
+    },
+    {
+      quote: "badly distorting some passages of Scripture to their purpose",
+      from: "en",
+      wording: "distorsionando groseramente algunos pasajes de las Escrituras",
+    },
+    {
+      quote: "Osiander appended an anonymous preface to the work",
+      from: "en",
+      wording: "añadió un prefacio anónimo a la obra",
+    },
+    {
+      quote:
+        "the true author of the letter was not revealed publicly until Kepler did so",
+      from: "en",
+      wording:
+        "La carta no estaba firmada y su verdadero autor no se reveló públicamente hasta que Kepler lo hizo",
+    },
+    {
+      quote:
+        "in 1600 there was no official Catholic position on the Copernican system",
+      from: "en",
+      wording:
+        "en 1600 no existía una postura oficial católica sobre el sistema copernicano",
+    },
+  ],
 };

@@ -281,4 +281,122 @@ export const es: ScientistText = {
       },
     ],
   },
+  quotes: [
+    {
+      quote:
+        "his mother, Giulia Ammannati, descended from Pisan cloth merchants",
+      from: "en",
+      wording:
+        "su madre, Giulia Ammannati, descendía de comerciantes de telas pisanos",
+    },
+    {
+      quote: "lived for two years with Muzio Tedaldi",
+      from: "en",
+      wording: "vivió dos años con Muzio Tedaldi",
+    },
+    {
+      quote: "Ostilio Ricci, who was the mathematician of the Tuscan Court",
+      from: "en",
+      wording: "Ostilio Ricci, matemático de la corte toscana",
+    },
+    {
+      quote: "years which he later described as the happiest of his life",
+      from: "en",
+      wording: "años que más tarde describiría como los más felices de su vida",
+    },
+    {
+      quote: "learned how to grind and polish his own lenses",
+      from: "en",
+      wording: "aprendió a pulir sus propias lentes y",
+    },
+    {
+      quote: "Galileo moved back to Florence as",
+      from: "en",
+      wording: "Galileo regresó a Florencia como",
+    },
+    {
+      quote: "two truths can never contradict each other",
+      from: "en",
+      wording: "dos verdades nunca pueden contradecirse",
+    },
+    {
+      quote: "admonished not to teach or defend Copernican",
+      from: "en",
+      wording: "no enseñara ni defendiera la teoría copernicana",
+    },
+    {
+      quote: "was elected Pope Urban VIII",
+      from: "en",
+      wording: "fue elegido Papa Urbano VIII",
+    },
+    {
+      quote: "Galileo's theory of the tides was entirely false",
+      from: "en",
+      wording: "la teoría de las mareas de Galileo. Esta teoría era",
+    },
+    {
+      quote: "Galileo was shattered and could not work",
+      from: "en",
+      wording: "Galileo quedó devastado y no pudo trabajar",
+    },
+    {
+      quote: "admitted that errors had been made",
+      from: "en",
+      wording: "admitió que los teólogos habían cometido errores",
+    },
+    {
+      quote: "where he considered a religious vocation",
+      from: "en",
+      wording: "donde consideró la vocación religiosa",
+    },
+    {
+      quote: "the planet Venus showed phases like those of the Moon",
+      from: "en",
+      wording: "el planeta Venus mostraba fases similares a las de la Luna",
+    },
+    {
+      quote: "determined the parabolic trajectory of projectiles",
+      from: "en",
+      wording: "determinó la trayectoria parabólica de los proyectiles",
+    },
+    {
+      quote: "by the Camaldolese monks at Vallombrosa",
+      from: "en",
+      wording: "los monjes camaldulenses de Vallombrosa",
+    },
+    {
+      quote: "two truths cannot contradict one another",
+      from: "en",
+      wording: "dos verdades no pueden contradecirse",
+    },
+    {
+      quote: "how one goes to heaven, not how heaven goes",
+      from: "en",
+      wording: "cómo se va al cielo, no cómo se va al cielo",
+    },
+    {
+      quote: "admonished not to teach or defend Copernican theory",
+      from: "en",
+      wording: "no enseñara ni defendiera la teoría copernicana",
+    },
+    {
+      quote:
+        "in the subsequent history of a supposed “warfare” between science and religion",
+      from: "en",
+      wording:
+        "en la historia posterior de una supuesta «guerra» entre ciencia y religión",
+    },
+    {
+      quote: "in which he admitted that errors had been made",
+      from: "en",
+      wording: "en el que admitió que los teólogos habían cometido errores",
+    },
+    {
+      quote:
+        "Apocryphal words to himself after making his abjuration of heliocentricity",
+      from: "en",
+      wording:
+        "Palabras apócrifas que se dijo a sí mismo tras renunciar al heliocentrismo",
+    },
+  ],
 };

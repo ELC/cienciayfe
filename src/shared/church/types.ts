@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { ReferenceSchema, TextSchema as text } from "../types.js";
+import { QuotesSchema, ReferenceSchema, TextSchema as text } from "../types.js";
 import { Denomination } from "./denomination/index.js";
 
 /** A church milestone; `end` makes it a span (e.g. a council). */
@@ -33,7 +33,11 @@ export const ChurchEventTextSchema = z.strictObject({
   summary: text,
 });
 
-/** One language's words for the church events, by event `id`. */
-export const ChurchTextSchema = z.record(z.string(), ChurchEventTextSchema);
+/** One language's words for the church events. */
+export const ChurchTextSchema = z.strictObject({
+  /** By event `id`. */
+  events: z.record(z.string(), ChurchEventTextSchema),
+  quotes: QuotesSchema,
+});
 
 export type ChurchText = z.infer<typeof ChurchTextSchema>;

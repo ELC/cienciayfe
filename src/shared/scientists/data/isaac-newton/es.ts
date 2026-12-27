@@ -248,4 +248,163 @@ export const es: ScientistText = {
       },
     ],
   },
+  quotes: [
+    {
+      quote: "he was so little they could haue put him into a quart pot",
+      from: "en",
+      wording: "tan poco que podían tenermételo en una olla de un cuarto",
+    },
+    {
+      quote: "Hannah Newton marries Barnabas Smith",
+      from: "en",
+      wording: "Hannah Newton se casa con Barnabas Smith",
+    },
+    {
+      quote: "Perhaps wilfully, proves thoroughly incompetent",
+      from: "en",
+      wording:
+        "Quizás deliberadamente, demuestra ser completamente incompetente",
+    },
+    {
+      quote: "my best friend is truth",
+      from: "en",
+      wording: "mi mejor amiga es la verdad",
+    },
+    {
+      quote: "draws up a list of his sins before and after Whitsun",
+      from: "en",
+      wording:
+        "elabora una lista de sus pecados antes y después de Pentecostés",
+    },
+    {
+      quote: "when the plague closed the University in the summer of 1665",
+      from: "en",
+      wording: "cuando la peste cerró la Universidad en el verano de 1665",
+    },
+    {
+      quote: "recommends Newton to succeed him",
+      from: "en",
+      wording: "recomienda a Newton",
+    },
+    {
+      quote: "Hooke and Huygens objected to Newton's attempt",
+      from: "en",
+      wording: "Hooke y Huygens objetaron el intento de Newton",
+    },
+    {
+      quote: "Newton replied immediately that it would be an ellipse",
+      from: "en",
+      wording: "Newton respondió inmediatamente que sería una elipse",
+    },
+    {
+      quote: "few outside England are initially convinced",
+      from: "en",
+      wording: "pocos fuera de Inglaterra se convencen inicialmente",
+    },
+    {
+      quote: "Be courageous and steady to the Laws",
+      from: "en",
+      wording: "valiente y mantente firme en las leyes",
+    },
+    {
+      quote:
+        "such Principles as might work with considering men for the beleife of a Deity",
+      from: "en",
+      wording:
+        "Principios que podrían aplicarse al considerar a los hombres para la creencia en una Deidad",
+    },
+    {
+      quote: "particularly active in measures to prevent counterfeiting",
+      from: "en",
+      wording:
+        "particularmente activo en las medidas para prevenir la falsificación",
+    },
+    {
+      quote: "Elected President of the Royal Society, a post he holds",
+      from: "en",
+      wording: "Elegido presidente de la Royal Society, cargo que",
+    },
+    {
+      quote:
+        "till we come to the very first Cause, which certainly is not mechanical",
+      from: "en",
+      wording:
+        "hasta llegar a la primera causa, que ciertamente no es mecánica",
+    },
+    {
+      quote: "the first scientist to be so honoured for his work",
+      from: "en",
+      wording:
+        "el primer científico en ser honrado de tal manera por su trabajo",
+    },
+    {
+      quote: "we reverence and adore him on account of his dominion",
+      from: "en",
+      wording: "lo reverenciamos y adoramos enrelato de su dominio",
+    },
+    {
+      quote: "he vindicated by his philosophy the majesty of God",
+      from: "en",
+      wording: "reivindicó con su filosofía la majestad de Dios",
+    },
+    {
+      quote: "a convinced but secret unitarian",
+      from: "en",
+      wording: "unitario convencido pero secreto",
+    },
+    {
+      quote: "the eccentric orbits of comets, the tides and their variations",
+      from: "en",
+      wording:
+        "las órbitas excéntricas de los cometas, las mareas y sus variaciones",
+    },
+    {
+      quote: "several years before its independent discovery by",
+      from: "en",
+      wording: "varios años antes de su descubrimiento independiente por",
+    },
+    {
+      quote:
+        "demonstrates the heterogeneity of white light through its separation by refraction",
+      from: "en",
+      wording:
+        "de 1666, y demuestra la heterogeneidad de la luz blanca mediante su separación por refracción",
+    },
+    {
+      quote: "He therefore proposed and constructed a reflecting telescope",
+      from: "en",
+      wording: "Por lo tanto, propuso y construyó un telescopio reflector",
+    },
+    {
+      quote: "draws up a list of his sins",
+      from: "en",
+      wording: "elabora una lista de sus pecados",
+    },
+    {
+      quote:
+        "nothing can rejoyce me more then to find it usefull for that purpose",
+      from: "en",
+      wording: "nada me alegra más que encontrarlo útil para ese propósito",
+    },
+    {
+      quote: "This most beautiful System of the Sun, Planets and Comets",
+      from: "en",
+      wording: "sistema del Sol, los planetas y los cometas",
+    },
+    {
+      quote: "Newton was a committed anti-Trinitarian",
+      from: "en",
+      wording: "Newton era un antitrinitario",
+    },
+    {
+      quote: "He wrote the official report of the committee",
+      from: "en",
+      wording: "el informe oficial del comité",
+    },
+    {
+      quote: "campaign to destroy the reputation of Gottfried Leibniz",
+      from: "en",
+      wording: "campaña para destruir la reputación de Gottfried Leibniz",
+    },
+  ],
 };
