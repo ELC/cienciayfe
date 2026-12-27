@@ -156,3 +156,7 @@ vite.config.ts.timestamp-*
 .nx/workspace-data
 .nx/migrate-runs
 patches/
+liked_posts.json
+liked_posts_classified/
+.DS_Store
+scripts/classify-liked-posts.mjs
