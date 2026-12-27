@@ -27,7 +27,12 @@ type GalleryFigureProps = { image: HistoricalImage };
 function GalleryFigure({ image }: GalleryFigureProps): ReactElement {
   return (
     <figure className="gallery__figure">
-      <img className="gallery__image" src={image.src} alt={image.alt} />
+      <img
+        className="gallery__image"
+        src={image.src}
+        alt={image.alt}
+        loading="lazy"
+      />
       <figcaption className="gallery__caption">
         {image.caption}{" "}
         <a
