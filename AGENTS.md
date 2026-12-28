@@ -16,11 +16,12 @@
 - Every feature has `page.tsx` and `page.scss` at its root: the page that
   composes the feature's components. The feature's `index.ts` imports only root
   files (`./page.js`), never from subfolders. Both are enforced by ESLint
-  (`local/require-files` and `no-restricted-imports`). The one exception is
-  `src/features/language/`: shell widgets (the language picker and suggestion)
-  kept isolated from the shell like a feature, with no page; its `index.ts`
-  exports from `./components/index.js` (exempted in
-  `eslint/rules/feature-barrels.js`).
+  (`local/require-files` and `no-restricted-imports`).
+- `src/widgets/<name>/`: pieces of the shell with real behavior but no page
+  (`language`: the picker and suggestion). They follow the feature rules, except
+  they have no `page.tsx` and their `index.ts` exports only from
+  `./components/index.js`. Only `src/app/` imports them, through their own alias
+  (`@widgets/language`); widgets and features never import each other.
 - `src/domain/<entity>/`: the domain model, one alias per entity (`@scientist`,
   `@church`, `@reference`): schemas, types and the behavior on them, in plain
   TypeScript with no React hooks and no content. Entities may import each other

@@ -27,6 +27,6 @@ export const rules = [
   eslintFolderBarrels,
   architectureBoundaries,
   barrelImports,
-  featureBarrels,
+  ...featureBarrels,
   translations,
 ];

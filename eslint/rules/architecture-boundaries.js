@@ -17,6 +17,12 @@ export const architectureBoundaries = {
         capture: ["name"],
       },
       {
+        type: "widget",
+        pattern: "src/widgets/*",
+        partialMatch: false,
+        capture: ["name"],
+      },
+      {
         type: "domain",
         pattern: "src/domain/*",
         partialMatch: false,
@@ -29,7 +35,9 @@ export const architectureBoundaries = {
     ],
     "boundaries/files": [
       { pattern: "src/features/index.ts", category: "registry" },
+      { pattern: "src/widgets/index.ts", category: "widget-registry" },
       { pattern: "src/features/*/index.ts", category: "feature-entry" },
+      { pattern: "src/widgets/*/index.ts", category: "widget-entry" },
       { pattern: "src/*.d.ts", category: "ambient" },
       { pattern: "src/**/types.ts", category: "schema" },
     ],
@@ -52,6 +60,7 @@ export const architectureBoundaries = {
             from: { element: { type: "app" } },
             allow: [
               { to: { file: { categories: "feature-entry" } } },
+              { to: { file: { categories: "widget-entry" } } },
               {
                 to: {
                   element: { types: ["content", "domain", "shared", "styles"] },
@@ -79,7 +88,11 @@ export const architectureBoundaries = {
             allow: { to: { element: { types: ["feature", "shared"] } } },
           },
           {
-            from: { element: { type: "feature" } },
+            from: { file: { categories: "widget-registry" } },
+            allow: { to: { element: { type: "widget" } } },
+          },
+          {
+            from: { element: { types: ["feature", "widget"] } },
             allow: {
               to: { element: { types: ["content", "domain", "shared"] } },
             },

@@ -15,6 +15,7 @@
       "@scientist": ["src/domain/scientist/index.ts"],
       "@content": ["src/content/index.ts"],
       "@features/*": ["src/features/*/index.ts"],
+      "@widgets/*": ["src/widgets/*/index.ts"],
       "@styles/*": ["src/styles/*"]
     },
 

@@ -10,7 +10,7 @@ import { scientistIndex } from "./vite/index.ts";
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
-/** Each barrel's alias; `@features/<name>` is added below. */
+/** Each barrel's alias; `@features/<name>` and `@widgets/<name>` are below. */
 const aliases: Record<string, string> = Object.fromEntries(
   Object.entries({
     "@shared": "src/shared/index.ts",
@@ -82,6 +82,10 @@ export default defineConfig(({ command }) => ({
       {
         find: /^@features\/([a-z-]+)$/,
         replacement: path.join(projectRoot, "src/features/$1/index.ts"),
+      },
+      {
+        find: /^@widgets\/([a-z-]+)$/,
+        replacement: path.join(projectRoot, "src/widgets/$1/index.ts"),
       },
       ...Object.entries(aliases).map(([find, replacement]) => ({
         find,

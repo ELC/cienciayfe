@@ -6,9 +6,9 @@ import {
 } from "@tanstack/react-router";
 import { type ReactElement, useRef, useState } from "react";
 
-import { LanguagePicker, LanguageSuggestion } from "@features/language";
 import { useLanguage } from "@i18n";
 import { usePageViewTracking } from "@shared";
+import { LanguagePicker, LanguageSuggestion } from "@widgets/language";
 
 import { navEntries } from "./data/index.js";
 import { useCompactNav } from "./hooks.js";
