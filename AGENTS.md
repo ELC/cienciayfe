@@ -3,12 +3,16 @@
 ## Architecture
 
 - `src/app/`: app shell only. It owns every URL: the TanStack Router file-based
-  routes (`src/app/routes/`, one file per URL, e.g. `catalogo/$slug.tsx`; the
-  Vite plugin generates `routeTree.gen.ts`, which is committed and never edited
-  by hand), the nav and the catch-all redirect. No pages.
+  routes (`src/app/routes/`, one file per URL, e.g. `$lang/catalog/$slug.tsx`;
+  the Vite plugin generates `routeTree.gen.ts`, which is committed and never
+  edited by hand), the nav and the catch-all redirect. No pages. Each route's
+  `loader` loads, through `@content`, only what its page shows, in the page's
+  language; the page reads it with `useLoaderData`.
 - `src/features/<name>/`: one folder per feature (one routed page each).
   `index.ts` exports its page component; re-export it from
   `src/features/index.ts` and add a route file for it in `src/app/routes/`.
+  Routes import a feature through its own alias (`@features/catalog`), never the
+  `src/features/index.ts` barrel, so each route's chunk holds only its feature.
 - Every feature has `page.tsx` and `page.scss` at its root: the page that
   composes the feature's components. The feature's `index.ts` imports only root
   files (`./page.js`), never from subfolders. Both are enforced by ESLint
@@ -17,11 +21,24 @@
   kept isolated from the shell like a feature, with no page; its `index.ts`
   exports from `./components/index.js` (exempted in
   `eslint/rules/feature-barrels.js`).
-- `src/shared/`: cross-feature code, imported only through the `@shared` barrel,
-  except language code (`src/shared/i18n/`), which has its own `@i18n` barrel so
-  language-related imports stand apart.
-- Feature data (static content, seed lists, images) lives in a `data/` subfolder
-  of its feature, not next to components.
+- `src/domain/<entity>/`: the domain model, one alias per entity (`@scientist`,
+  `@church`, `@reference`): schemas, types and the behavior on them, in plain
+  TypeScript with no React hooks and no content. Entities may import each other
+  and `@shared`, never `@content`.
+- `src/content/` (`@content`): everything written, in TypeScript files:
+  scientists (`scientists/<slug>/facts.ts` plus one `<language>.ts` each),
+  church events, enum labels (`labels/`) and each feature's interface text
+  (`ui/<feature>/`, with its schema in `types.ts`). Folders are discovered with
+  `import.meta.glob` and loaded per language on demand; the barrel exports only
+  loaders and types. Adding a scientist is adding a folder. The
+  `virtual:scientist-index` Vite plugin (`vite/`) builds the summaries lists
+  show and checks all content at build time. `all.ts` files load everything at
+  once, for that plugin and `scripts/` only.
+- `src/shared/`: generic cross-feature code, imported only through the `@shared`
+  barrel, except language code (`src/shared/i18n/`), which has its own `@i18n`
+  barrel so language-related imports stand apart.
+- Non-text feature data (seed lists, derived structures) lives in a `data/`
+  subfolder of its feature, not next to components. Text goes in `@content`.
 - Feature components live in `components/<Name>/` (one folder per component with
   its `.tsx` and `.scss`), exported through `components/index.ts`. Feature hooks
   live in `hooks/`, exported through `hooks/index.ts`.
@@ -32,9 +49,9 @@
   subfolder (`./<folder>/index.js`), never deeper (enforced by
   `no-restricted-imports`).
 - Features never import from other features (neither relative paths nor
-  `@features`, which is only for `src/app/`). Anything two features need (the
-  scientist domain and data, references) lives in `@shared`. Link to other pages
-  by typed path (`<Link to="/catalogo/$slug" params={{ slug }}>`):
+  `@features`, which is only for `src/app/`). Anything two features need lives
+  in the domain, `@content` or `@shared`. Link to other pages by typed path
+  (`<Link to="/$lang/catalog/$slug/" params={{ lang, slug }}>`):
   `src/router.d.ts` registers the router, so an unknown path or missing param
   fails `tsc`.
 - Import boundaries are enforced by ESLint (`eslint-plugin-boundaries`,
@@ -56,7 +73,7 @@
 ## Components
 
 - Code files have at most 150 lines (`max-lines`); split by responsibility.
-  Content under `data/` folders is exempt.
+  Content (`src/content/` and `data/` folders) is exempt.
 - At most one exported React component per `.tsx` file (enforced by
   `local/single-component-export`); a second one gets its own component folder.
 - A component's private custom hooks live in a `hooks.ts` next to it, not in the
