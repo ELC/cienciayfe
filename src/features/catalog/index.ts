@@ -1,2 +1,2 @@
 export { CatalogPage } from "./page.js";
-export { catalogRoute, randomRoute } from "./route.js";
+export { catalogNav, catalogRoute, randomNav, randomRoute } from "./route.js";

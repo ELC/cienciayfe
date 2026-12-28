@@ -1,6 +1,6 @@
-import { redirect } from "@tanstack/react-router";
+import { linkOptions, redirect } from "@tanstack/react-router";
 
-import { loadLabels, loadSummaries, loadText } from "@content";
+import { loadLabels, loadSummaries, loadText, type NavLink } from "@content";
 import { languageOf } from "@i18n";
 import { ScientistCollection } from "@scientist";
 import { headFrom, type LanguageParams } from "@seo";
@@ -51,4 +51,24 @@ export const randomRoute = {
     ],
   }),
   beforeLoad: toRandomScientist,
+};
+
+export const catalogNav: NavLink = {
+  id: "catalog",
+  link: (lang) =>
+    linkOptions({
+      to: "/$lang/catalog/",
+      params: { lang },
+      activeOptions: { exact: false },
+    }),
+};
+
+export const randomNav: NavLink = {
+  id: "random",
+  link: (lang) =>
+    linkOptions({
+      to: "/$lang/catalog/random/",
+      params: { lang },
+      preload: false,
+    }),
 };

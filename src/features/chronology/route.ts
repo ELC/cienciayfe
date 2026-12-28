@@ -1,8 +1,11 @@
+import { linkOptions } from "@tanstack/react-router";
+
 import {
   loadChurchHistory,
   loadLabels,
   loadScientists,
   loadText,
+  type NavLink,
 } from "@content";
 import { languageOf } from "@i18n";
 import { headFrom, type LanguageParams } from "@seo";
@@ -25,4 +28,9 @@ export type ChronologyPageData = Awaited<ReturnType<typeof loader>>;
 export const chronologyRoute = {
   loader,
   head: headFrom((data: ChronologyPageData) => data.text.meta),
+};
+
+export const chronologyNav: NavLink = {
+  id: "chronology",
+  link: (lang) => linkOptions({ to: "/$lang/chronology/", params: { lang } }),
 };

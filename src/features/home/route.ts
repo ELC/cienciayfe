@@ -1,4 +1,6 @@
-import { loadLabels, loadSummaries, loadText } from "@content";
+import { linkOptions } from "@tanstack/react-router";
+
+import { loadLabels, loadSummaries, loadText, type NavLink } from "@content";
 import { languageOf } from "@i18n";
 import { ScientistCollection } from "@scientist";
 import { headFrom, type LanguageParams } from "@seo";
@@ -21,4 +23,9 @@ export type HomePageData = Awaited<ReturnType<typeof loader>>;
 export const homeRoute = {
   loader,
   head: headFrom((data: HomePageData) => data.text.meta),
+};
+
+export const homeNav: NavLink = {
+  id: "home",
+  link: (lang) => linkOptions({ to: "/$lang/", params: { lang } }),
 };

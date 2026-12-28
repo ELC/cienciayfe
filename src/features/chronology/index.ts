@@ -1,2 +1,2 @@
 export { ChronologyPage } from "./page.js";
-export { chronologyRoute } from "./route.js";
+export { chronologyNav, chronologyRoute } from "./route.js";

@@ -1,9 +1,9 @@
 import { Link, type LinkComponentProps } from "@tanstack/react-router";
 import { type ReactElement, type ReactNode, useRef } from "react";
 
+import type { NavLink } from "@content";
 import { useLanguage } from "@i18n";
 
-import { navEntries } from "../../data/index.js";
 import { useNavigationContent } from "../../hooks/index.js";
 import { useCompactNav, useMenu } from "./hooks.js";
 
@@ -43,13 +43,17 @@ function MenuButton({ label, open, onToggle }: MenuButtonProps): ReactElement {
   );
 }
 
-type SiteNavProps = { children?: ReactNode };
+type SiteNavProps = { links: NavLink[]; children?: ReactNode };
 
 /**
- * The site's links in a row, or behind a menu button when they don't fit.
- * `children` sit after the links, in the same row or menu.
+ * `links`, labeled from their features' text, in a row, or behind a menu
+ * button when they don't fit. `children` sit after them, in the same row or
+ * menu.
  */
-export function SiteNav({ children }: SiteNavProps): ReactElement {
+export function SiteNav({
+  links: entries,
+  children,
+}: SiteNavProps): ReactElement {
   const language = useLanguage();
   const { label, links: linkText } = useNavigationContent();
   const nav = useRef<HTMLElement>(null);
@@ -65,9 +69,9 @@ export function SiteNav({ children }: SiteNavProps): ReactElement {
     <MenuButton label={label} open={open} onToggle={toggle} />
   ) : null;
 
-  const navLinks = navEntries(linkText, language).map(({ label, link }) => (
-    <Link key={label} {...navLinkProps} {...link} onClick={close}>
-      {label}
+  const navLinks = entries.map(({ id, link }) => (
+    <Link key={id} {...navLinkProps} {...link(language)} onClick={close}>
+      {linkText[id]}
     </Link>
   ));
 

@@ -1,2 +1,2 @@
 export { HomePage } from "./page.js";
-export { homeRoute } from "./route.js";
+export { homeNav, homeRoute } from "./route.js";

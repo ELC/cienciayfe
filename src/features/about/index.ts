@@ -1,2 +1,2 @@
 export { AboutPage } from "./page.js";
-export { aboutRoute } from "./route.js";
+export { aboutNav, aboutRoute } from "./route.js";
