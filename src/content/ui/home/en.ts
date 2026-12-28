@@ -7,6 +7,7 @@ export const en: HomeContent = {
       "Scientists who studied creation to know its Creator. " +
       "Every claim, with its source.",
   },
+  nav: { home: "Home" },
   hero: {
     kicker: "«The heavens declare the glory of God» — Psalm 19",
     title: "Ciencia y Fe",

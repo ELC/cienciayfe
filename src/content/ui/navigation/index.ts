@@ -1,1 +1,2 @@
-export type { NavigationContent, NavigationLinks } from "./types.js";
+export { NavLinkId } from "./ids.gen.js";
+export type { NavigationContent } from "./types.js";

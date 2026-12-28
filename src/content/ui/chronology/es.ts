@@ -7,6 +7,7 @@ export const es: ChronologyContent = {
       "Quién vivió al mismo tiempo, y qué pasaba en la historia de su " +
       "iglesia: las vidas de los científicos junto a los hitos eclesiásticos.",
   },
+  nav: { chronology: "Cronología" },
   page: {
     title: "Cronología",
     lead: "Quién vivió al mismo tiempo, y qué pasaba en la historia de su iglesia.",

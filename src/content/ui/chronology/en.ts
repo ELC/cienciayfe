@@ -7,6 +7,7 @@ export const en: ChronologyContent = {
       "Who lived at the same time, and what was happening in their " +
       "church's history: the scientists' lives next to church milestones.",
   },
+  nav: { chronology: "Chronology" },
   page: {
     title: "Chronology",
     lead: "Who lived at the same time, and what was happening in their church's history.",

@@ -7,6 +7,7 @@ export const en: AboutContent = {
       "Why Ciencia y Fe exists and how we back every claim with academic " +
       "references.",
   },
+  nav: { about: "About" },
   title: "About",
   paragraphs: [
     "Ciencia y Fe (Science and Faith) brings together scientists who, " +

@@ -7,6 +7,7 @@ export const es: HomeContent = {
       "Científicos que estudiaron la creación para conocer a su Creador. " +
       "Cada afirmación, con su fuente.",
   },
+  nav: { home: "Inicio" },
   hero: {
     kicker: "«Los cielos cuentan la gloria de Dios» — Salmo 19",
     title: "Ciencia y Fe",

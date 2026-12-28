@@ -26,6 +26,7 @@ export const ChurchContentSchema = z.strictObject({
 /** The page's UI copy, kept out of components for translation. */
 export const ChronologyContentSchema = z.strictObject({
   meta: PageMetaSchema,
+  nav: z.strictObject({ chronology: text }),
   page: PageContentSchema,
   life: LifeContentSchema,
   church: ChurchContentSchema,

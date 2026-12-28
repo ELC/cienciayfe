@@ -2,20 +2,15 @@ import { z } from "zod";
 
 import { TextSchema as text } from "@shared";
 
-export const NavigationLinksSchema = z.strictObject({
-  home: text,
-  catalog: text,
-  randomScientist: text,
-  chronology: text,
-  about: text,
-});
+import { NavLinkId } from "./ids.gen.js";
 
-export type NavigationLinks = z.infer<typeof NavigationLinksSchema>;
-
-/** The site navigation's words: its accessible name and link labels. */
+/**
+ * The site navigation's words: its accessible name and, from each feature's
+ * `nav` text, one label per link.
+ */
 export const NavigationContentSchema = z.strictObject({
   label: text,
-  links: NavigationLinksSchema,
+  links: z.record(z.enum(NavLinkId), text),
 });
 
 export type NavigationContent = z.infer<typeof NavigationContentSchema>;

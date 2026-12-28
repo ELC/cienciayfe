@@ -4,7 +4,7 @@ import {
   type RegisteredRouter,
 } from "@tanstack/react-router";
 
-import type { NavigationLinks } from "@content";
+import type { NavigationContent } from "@content";
 import { type Language } from "@i18n";
 
 export type NavEntry = {
@@ -13,7 +13,7 @@ export type NavEntry = {
 };
 
 export function navEntries(
-  links: NavigationLinks,
+  links: NavigationContent["links"],
   language: Language,
 ): NavEntry[] {
   const params = { lang: language };
@@ -28,7 +28,7 @@ export function navEntries(
       }),
     },
     {
-      label: links.randomScientist,
+      label: links.random,
       link: linkOptions({
         to: "/$lang/catalog/random/",
         params,

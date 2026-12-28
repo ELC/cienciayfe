@@ -1,5 +1,6 @@
 {
   "files.readonlyInclude": {
-    "**/routeTree.gen.ts": true
+    "**/routeTree.gen.ts": true,
+    "src/content/ui/navigation/*.gen.ts": true
   }
 }

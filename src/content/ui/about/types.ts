@@ -4,6 +4,7 @@ import { nonEmptyArray, PageMetaSchema, TextSchema as text } from "@shared";
 
 export const AboutContentSchema = z.strictObject({
   meta: PageMetaSchema,
+  nav: z.strictObject({ about: text }),
   title: text,
   paragraphs: nonEmptyArray(text),
 });

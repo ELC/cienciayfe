@@ -14,7 +14,7 @@ export {
   type LanguageContent,
   loadText,
   type NavigationContent,
-  type NavigationLinks,
+  NavLinkId,
   type ScientistContent,
   type UiText,
 } from "./ui/index.js";

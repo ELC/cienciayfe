@@ -6,7 +6,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, type PluginOption } from "vite";
 
 import { type Language, languages } from "./src/shared/i18n/language.ts";
-import { scientistIndex } from "./vite/index.ts";
+import { navLabels, scientistIndex } from "./vite/index.ts";
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
@@ -94,6 +94,7 @@ export default defineConfig(({ command }) => ({
     ],
   },
   plugins: [
+    navLabels({ root: projectRoot, alias: aliases, define, languages }),
     scientistIndex({ root: projectRoot, alias: aliases, define, languages }),
     startPlugin(command === "build"),
     react(),

@@ -7,6 +7,7 @@ export const es: AboutContent = {
       "Por qué existe Ciencia y Fe y cómo verificamos cada afirmación con " +
       "referencias académicas.",
   },
+  nav: { about: "Acerca de" },
   title: "Acerca de",
   paragraphs: [
     "Ciencia y Fe reúne a científicos que, a lo largo de la historia, " +

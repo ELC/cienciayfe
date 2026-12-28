@@ -4,6 +4,7 @@ import { PageMetaSchema, TextSchema as text } from "@shared";
 
 export const HomeContentSchema = z.strictObject({
   meta: PageMetaSchema,
+  nav: z.strictObject({ home: text }),
   hero: z.strictObject({
     kicker: text,
     title: text,
