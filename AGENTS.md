@@ -132,6 +132,8 @@
 
 ## Commits
 
+- Never commit unless told to. Leave changes uncommitted for review; the split
+  into commits is planned as a draft and done only when asked.
 - Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`,
   `fix:`, `refactor:`, `chore(deps):`, ...).
 - Before committing, look at the total lines changed and split the changeset
