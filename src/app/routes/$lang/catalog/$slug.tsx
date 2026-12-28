@@ -1,6 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
-import { ScientistNotFound, ScientistPage } from "@features";
+import { ScientistNotFound, ScientistPage } from "@features/scientist";
 import { type Scientist, scientists } from "@shared";
 
 import { languageOf, scientistHead } from "../../../head.js";

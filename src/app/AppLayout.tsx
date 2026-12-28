@@ -1,7 +1,7 @@
 import { Link, type LinkComponentProps, Outlet } from "@tanstack/react-router";
 import { type ReactElement, useRef, useState } from "react";
 
-import { LanguagePicker, LanguageSuggestion } from "@features";
+import { LanguagePicker, LanguageSuggestion } from "@features/language";
 import { useLanguage } from "@i18n";
 import { usePageViewTracking } from "@shared";
 

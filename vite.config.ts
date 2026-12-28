@@ -61,12 +61,22 @@ export default defineConfig(({ command }) => ({
     "import.meta.env.VITE_SITE_ORIGIN": JSON.stringify(siteOrigin),
   },
   resolve: {
-    alias: {
-      "@shared": path.join(projectRoot, "src/shared/index.ts"),
-      "@i18n": path.join(projectRoot, "src/shared/i18n/index.ts"),
-      "@features": path.join(projectRoot, "src/features/index.ts"),
-      "@styles": path.join(projectRoot, "src/styles"),
-    },
+    // One alias per feature, so each route loads only its own feature.
+    alias: [
+      {
+        find: /^@features\/([a-z-]+)$/,
+        replacement: path.join(projectRoot, "src/features/$1/index.ts"),
+      },
+      {
+        find: "@shared",
+        replacement: path.join(projectRoot, "src/shared/index.ts"),
+      },
+      {
+        find: "@i18n",
+        replacement: path.join(projectRoot, "src/shared/i18n/index.ts"),
+      },
+      { find: "@styles", replacement: path.join(projectRoot, "src/styles") },
+    ],
   },
   plugins: [startPlugin(command === "build"), react()],
 }));

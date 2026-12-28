@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { HomePage } from "@features";
+import { HomePage } from "@features/home";
 
 import { dictionaries } from "../../data/index.js";
 import { languageOf, pageHead } from "../../head.js";

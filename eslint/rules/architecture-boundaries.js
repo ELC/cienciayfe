@@ -21,6 +21,7 @@ export const architectureBoundaries = {
     ],
     "boundaries/files": [
       { pattern: "src/features/index.ts", category: "registry" },
+      { pattern: "src/features/*/index.ts", category: "feature-entry" },
       { pattern: "src/*.d.ts", category: "ambient" },
       { pattern: "src/**/types.ts", category: "schema" },
     ],
@@ -42,7 +43,7 @@ export const architectureBoundaries = {
           {
             from: { element: { type: "app" } },
             allow: [
-              { to: { file: { categories: "registry" } } },
+              { to: { file: { categories: "feature-entry" } } },
               { to: { element: { type: "shared" } } },
               { to: { element: { type: "styles" } } },
             ],

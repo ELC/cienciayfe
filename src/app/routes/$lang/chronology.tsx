@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { ChronologyPage } from "@features";
+import { ChronologyPage } from "@features/chronology";
 
 import { dictionaries } from "../../data/index.js";
 import { languageOf, pageHead } from "../../head.js";
