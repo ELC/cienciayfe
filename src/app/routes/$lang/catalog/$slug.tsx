@@ -2,9 +2,10 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 
 import { loadLabels, loadScientist, loadSummaries, loadText } from "@content";
 import { ScientistNotFound, ScientistPage } from "@features/scientist";
+import { languageOf } from "@i18n";
 import { ScientistCollection } from "@scientist";
 
-import { languageOf, scientistHead } from "../../../head.js";
+import { scientistHead } from "../../../head.js";
 
 export const Route = createFileRoute("/$lang/catalog/$slug")({
   loader: async ({ params }) => {

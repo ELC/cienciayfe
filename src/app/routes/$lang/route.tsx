@@ -1,10 +1,9 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
 import { loadText } from "@content";
-import { isLanguage } from "@i18n";
+import { isLanguage, languageOf } from "@i18n";
 
 import { AppLayout } from "../../AppLayout.js";
-import { languageOf } from "../../head.js";
 
 /** Every page lives under a supported language prefix, inside the shell. */
 export const Route = createFileRoute("/$lang")({

@@ -7,8 +7,9 @@ import {
   loadText,
 } from "@content";
 import { ChronologyPage } from "@features/chronology";
+import { languageOf } from "@i18n";
 
-import { languageOf, pageHead } from "../../head.js";
+import { pageHead } from "../../head.js";
 
 export const Route = createFileRoute("/$lang/chronology")({
   loader: async ({ params }) => {

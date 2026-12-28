@@ -1,10 +1,9 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
 import { loadSummaries } from "@content";
+import { languageOf } from "@i18n";
 import { ScientistCollection } from "@scientist";
 import { siteName } from "@shared";
-
-import { languageOf } from "../../../head.js";
 
 /**
  * Picks in the browser: a prerendered draw would be the same for every visitor.

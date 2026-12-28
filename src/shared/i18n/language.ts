@@ -32,6 +32,11 @@ export function isLanguage(value: unknown): value is Language {
   return languages.some((language) => language === value);
 }
 
+/** The `$lang` param as a language; the `$lang` route rejects others. */
+export function languageOf(param: string): Language {
+  return isLanguage(param) ? param : defaultLanguage;
+}
+
 /** "ES Español": code and own name, never a flag. */
 export function languageLabel(language: Language): string {
   return `${language.toUpperCase()} ${languageNames[language]}`;

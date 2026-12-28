@@ -2,8 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { loadText } from "@content";
 import { AboutPage } from "@features/about";
+import { languageOf } from "@i18n";
 
-import { languageOf, pageHead } from "../../head.js";
+import { pageHead } from "../../head.js";
 
 export const Route = createFileRoute("/$lang/about")({
   loader: async ({ params }) => {

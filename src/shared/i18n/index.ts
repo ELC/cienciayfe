@@ -6,6 +6,7 @@ export {
   languageLabel,
   languageLocales,
   languageNames,
+  languageOf,
   languages,
   localize,
   type Localized,

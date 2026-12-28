@@ -2,7 +2,6 @@ import type { AnyRouteMatch } from "@tanstack/react-router";
 
 import {
   defaultLanguage,
-  isLanguage,
   type Language,
   languageLocales,
   languages,
@@ -23,11 +22,6 @@ type PageHeadOptions = {
   path: string;
   image?: string;
 };
-
-/** The `$lang` param as a language; the `$lang` route rejects others. */
-export function languageOf(param: string): Language {
-  return isLanguage(param) ? param : defaultLanguage;
-}
 
 function absolute(path: string): string {
   return new URL(path, siteUrl).href;
