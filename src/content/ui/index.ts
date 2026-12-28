@@ -1,5 +1,4 @@
 export type { AboutContent } from "./about/index.js";
-export type { AppDictionary, PageMeta, SeoContent } from "./app/index.js";
 export type { CatalogContent } from "./catalog/index.js";
 export type { ChronologyContent } from "./chronology/index.js";
 export type { HomeContent } from "./home/index.js";

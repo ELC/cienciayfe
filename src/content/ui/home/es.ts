@@ -1,6 +1,12 @@
 import type { HomeContent } from "./types.js";
 
 export const es: HomeContent = {
+  meta: {
+    title: "Ciencia y Fe",
+    description:
+      "Científicos que estudiaron la creación para conocer a su Creador. " +
+      "Cada afirmación, con su fuente.",
+  },
   hero: {
     kicker: "«Los cielos cuentan la gloria de Dios» — Salmo 19",
     title: "Ciencia y Fe",

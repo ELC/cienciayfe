@@ -1,6 +1,12 @@
 import type { CatalogContent } from "./types.js";
 
 export const en: CatalogContent = {
+  meta: {
+    title: "Scientists",
+    description:
+      "A catalog of Christian scientists in astronomy, physics, chemistry, " +
+      "biology and mathematics, with verifiable references.",
+  },
   kicker: "«The heavens declare the glory of God» — Psalm 19",
   title: "Scientists",
   legendLabel: "Filter by field",

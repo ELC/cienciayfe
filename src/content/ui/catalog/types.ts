@@ -1,8 +1,9 @@
 import { z } from "zod";
 
-import { TextSchema as text } from "@shared";
+import { PageMetaSchema, TextSchema as text } from "@shared";
 
 export const CatalogContentSchema = z.strictObject({
+  meta: PageMetaSchema,
   kicker: text,
   title: text,
   legendLabel: text,

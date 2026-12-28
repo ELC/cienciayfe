@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { TextSchema as text } from "@shared";
+import { PageMetaSchema, TextSchema as text } from "@shared";
 
 export const PageContentSchema = z.strictObject({
   title: text,
@@ -25,6 +25,7 @@ export const ChurchContentSchema = z.strictObject({
 
 /** The page's UI copy, kept out of components for translation. */
 export const ChronologyContentSchema = z.strictObject({
+  meta: PageMetaSchema,
   page: PageContentSchema,
   life: LifeContentSchema,
   church: ChurchContentSchema,

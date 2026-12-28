@@ -1,8 +1,9 @@
 import { z } from "zod";
 
-import { nonEmptyArray, TextSchema as text } from "@shared";
+import { nonEmptyArray, PageMetaSchema, TextSchema as text } from "@shared";
 
 export const AboutContentSchema = z.strictObject({
+  meta: PageMetaSchema,
   title: text,
   paragraphs: nonEmptyArray(text),
 });

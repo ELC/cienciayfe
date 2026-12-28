@@ -1,6 +1,12 @@
 import type { HomeContent } from "./types.js";
 
 export const en: HomeContent = {
+  meta: {
+    title: "Ciencia y Fe",
+    description:
+      "Scientists who studied creation to know its Creator. " +
+      "Every claim, with its source.",
+  },
   hero: {
     kicker: "«The heavens declare the glory of God» — Psalm 19",
     title: "Ciencia y Fe",

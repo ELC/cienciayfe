@@ -7,7 +7,6 @@ export {
 } from "./scientists/index.js";
 export {
   type AboutContent,
-  type AppDictionary,
   type CatalogContent,
   type ChronologyContent,
   type HomeContent,
@@ -16,8 +15,6 @@ export {
   loadText,
   type NavigationContent,
   type NavigationLinks,
-  type PageMeta,
   type ScientistContent,
-  type SeoContent,
   type UiText,
 } from "./ui/index.js";

@@ -6,9 +6,8 @@ import {
   languageLocales,
   languages,
 } from "@i18n";
-import type { PageMeta } from "@content";
 import type { Scientist } from "@scientist";
-import { siteName, siteUrl } from "@shared";
+import { type PageMeta, siteName, siteUrl } from "@shared";
 
 type Head = {
   meta: NonNullable<AnyRouteMatch["meta"]>;

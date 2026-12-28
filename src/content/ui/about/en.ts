@@ -1,6 +1,12 @@
 import type { AboutContent } from "./types.js";
 
 export const en: AboutContent = {
+  meta: {
+    title: "About",
+    description:
+      "Why Ciencia y Fe exists and how we back every claim with academic " +
+      "references.",
+  },
   title: "About",
   paragraphs: [
     "Ciencia y Fe (Science and Faith) brings together scientists who, " +

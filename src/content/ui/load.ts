@@ -1,7 +1,6 @@
 import type { Language } from "@i18n";
 
 import type { AboutContent } from "./about/index.js";
-import type { AppDictionary } from "./app/index.js";
 import type { CatalogContent } from "./catalog/index.js";
 import type { ChronologyContent } from "./chronology/index.js";
 import type { HomeContent } from "./home/index.js";
@@ -11,7 +10,6 @@ import type { ScientistContent } from "./scientist/index.js";
 
 /** Each `ui/<name>/` folder's words, by folder. */
 export type UiText = {
-  app: AppDictionary;
   about: AboutContent;
   catalog: CatalogContent;
   chronology: ChronologyContent;

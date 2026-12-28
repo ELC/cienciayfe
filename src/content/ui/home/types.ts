@@ -1,8 +1,9 @@
 import { z } from "zod";
 
-import { TextSchema as text } from "@shared";
+import { PageMetaSchema, TextSchema as text } from "@shared";
 
 export const HomeContentSchema = z.strictObject({
+  meta: PageMetaSchema,
   hero: z.strictObject({
     kicker: text,
     title: text,

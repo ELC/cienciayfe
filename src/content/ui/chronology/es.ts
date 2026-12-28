@@ -1,6 +1,12 @@
 import type { ChronologyContent } from "./types.js";
 
 export const es: ChronologyContent = {
+  meta: {
+    title: "Cronología",
+    description:
+      "Quién vivió al mismo tiempo, y qué pasaba en la historia de su " +
+      "iglesia: las vidas de los científicos junto a los hitos eclesiásticos.",
+  },
   page: {
     title: "Cronología",
     lead: "Quién vivió al mismo tiempo, y qué pasaba en la historia de su iglesia.",
