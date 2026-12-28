@@ -15,8 +15,6 @@ import { useDismiss } from "./hooks.js";
 
 import "./LanguagePicker.scss";
 
-type LanguagePickerProps = { onPick: () => void };
-
 type LanguageItemsProps = { current: Language; onPick: () => void };
 
 /** One link per language, pointing at the current page in that language. */
@@ -48,7 +46,7 @@ function LanguageItems({ current, onPick }: LanguageItemsProps): ReactElement {
 }
 
 /** Switches the current page's language prefix and remembers the choice. */
-export function LanguagePicker({ onPick }: LanguagePickerProps): ReactElement {
+export function LanguagePicker(): ReactElement {
   const current = useLanguage();
   const { label } = useLanguageContent();
   const container = useRef<HTMLDivElement>(null);
@@ -56,13 +54,9 @@ export function LanguagePicker({ onPick }: LanguagePickerProps): ReactElement {
   const close = useCallback(() => setOpen(false), []);
   useDismiss(container, open, close);
 
-  const pick = (): void => {
-    close();
-    onPick();
-  };
   const menu = open ? (
     <ul id="language-picker-menu" className="language-picker__menu">
-      <LanguageItems current={current} onPick={pick} />
+      <LanguageItems current={current} onPick={close} />
     </ul>
   ) : null;
 

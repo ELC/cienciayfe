@@ -5,9 +5,10 @@
 - `src/app/`: app shell only. It owns every URL: the TanStack Router file-based
   routes (`src/app/routes/`, one file per URL, e.g. `$lang/catalog/$slug.tsx`;
   the Vite plugin generates `routeTree.gen.ts`, which is committed and never
-  edited by hand), the nav and the catch-all redirect. No pages. Each route's
-  `loader` loads, through `@content`, only what its page shows, in the page's
-  language; the page reads it with `useLoaderData`.
+  edited by hand), the layout that places the widgets, and the catch-all
+  redirect. No pages. Each route's `loader` loads, through `@content`, only what
+  its page shows, in the page's language; the page reads it with
+  `useLoaderData`.
 - `src/features/<name>/`: one folder per feature (one routed page each).
   `index.ts` exports its page component; re-export it from
   `src/features/index.ts` and add a route file for it in `src/app/routes/`.
@@ -18,10 +19,12 @@
   files (`./page.js`), never from subfolders. Both are enforced by ESLint
   (`local/require-files` and `no-restricted-imports`).
 - `src/widgets/<name>/`: pieces of the shell with real behavior but no page
-  (`language`: the picker and suggestion). They follow the feature rules, except
-  they have no `page.tsx` and their `index.ts` exports only from
-  `./components/index.js`. Only `src/app/` imports them, through their own alias
-  (`@widgets/language`); widgets and features never import each other.
+  (`language`: the picker and suggestion; `navigation`: the site nav). They
+  follow the feature rules, except they have no `page.tsx` and their `index.ts`
+  exports only from `./components/index.js`. Only `src/app/` imports them,
+  through their own alias (`@widgets/navigation`); widgets and features never
+  import each other. A widget that hosts another takes it as `children`,
+  composed by the shell.
 - `src/domain/<entity>/`: the domain model, one alias per entity (`@scientist`,
   `@church`, `@reference`): schemas, types and the behavior on them, in plain
   TypeScript with no React hooks and no content. Entities may import each other

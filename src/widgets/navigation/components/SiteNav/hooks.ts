@@ -1,3 +1,4 @@
+import { useRouterState } from "@tanstack/react-router";
 import { type RefObject, useLayoutEffect, useState } from "react";
 
 function rowWidth(links: HTMLElement): number {
@@ -34,4 +35,18 @@ export function useCompactNav(
     return () => observer.disconnect();
   }, [nav, links]);
   return compact;
+}
+
+type Menu = { open: boolean; toggle: () => void; close: () => void };
+
+/** Open only on the page it was opened on, so any navigation closes it. */
+export function useMenu(): Menu {
+  const href = useRouterState({ select: ({ location }) => location.href });
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === href;
+  return {
+    open,
+    toggle: () => setOpenOn(open ? null : href),
+    close: () => setOpenOn(null),
+  };
 }

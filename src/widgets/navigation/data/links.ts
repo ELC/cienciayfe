@@ -13,14 +13,14 @@ export type NavEntry = {
 };
 
 export function navEntries(
-  nav: NavigationLinks,
+  links: NavigationLinks,
   language: Language,
 ): NavEntry[] {
   const params = { lang: language };
   return [
-    { label: nav.home, link: linkOptions({ to: "/$lang/", params }) },
+    { label: links.home, link: linkOptions({ to: "/$lang/", params }) },
     {
-      label: nav.catalog,
+      label: links.catalog,
       link: linkOptions({
         to: "/$lang/catalog/",
         params,
@@ -28,7 +28,7 @@ export function navEntries(
       }),
     },
     {
-      label: nav.randomScientist,
+      label: links.randomScientist,
       link: linkOptions({
         to: "/$lang/catalog/random/",
         params,
@@ -36,9 +36,9 @@ export function navEntries(
       }),
     },
     {
-      label: nav.chronology,
+      label: links.chronology,
       link: linkOptions({ to: "/$lang/chronology/", params }),
     },
-    { label: nav.about, link: linkOptions({ to: "/$lang/about/", params }) },
+    { label: links.about, link: linkOptions({ to: "/$lang/about/", params }) },
   ];
 }
