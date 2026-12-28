@@ -9,7 +9,7 @@ import {
   MomentTone,
   Story,
 } from "../index.js";
-import { useLabels } from "../../hooks/index.js";
+import { useChronologyPage } from "../../hooks/index.js";
 import { useKeepFocus, useSlide, useSwipeClose } from "./hooks.js";
 
 import "./Moments.scss";
@@ -17,7 +17,9 @@ import "./Moments.scss";
 type ItemProps = { event: LifeEvent; added: boolean };
 
 function Item({ event, added }: ItemProps): ReactElement {
-  const { kinds } = useLabels();
+  const {
+    labels: { kinds },
+  } = useChronologyPage();
   const heading = {
     kicker: `${event.year} · ${kinds[event.kind]}`,
     title: event.title,

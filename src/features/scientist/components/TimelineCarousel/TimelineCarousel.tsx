@@ -6,7 +6,7 @@ import {
 } from "react";
 import type { HistoricalImage, LifeEvent, StoryMoment } from "@scientist";
 
-import { animateScroll, useScientistContent } from "../../hooks/index.js";
+import { animateScroll, useScientistPage } from "../../hooks/index.js";
 import { eventFragments, NoteSheet, RichText, TimelineCard } from "../index.js";
 
 import { dotLook, MAX_DOTS, windowStart } from "./dots.js";
@@ -58,7 +58,9 @@ function CarouselDots({ count, progress }: CarouselDotsProps): ReactElement {
 /** Swipe through the life: each slide is an event card above its moment. */
 export function TimelineCarousel(props: TimelineCarouselProps): ReactElement {
   const { events, moments, noteOf } = props;
-  const { timeline } = useScientistContent();
+  const {
+    text: { timeline },
+  } = useScientistPage();
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLOListElement>(null);
   const progress = useSlideProgress(track);

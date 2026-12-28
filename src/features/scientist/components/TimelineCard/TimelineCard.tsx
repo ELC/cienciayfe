@@ -5,7 +5,7 @@ import {
   LifeEventKind,
 } from "@scientist";
 
-import { useLabels } from "../../hooks/index.js";
+import { useScientistPage } from "../../hooks/index.js";
 import { Gallery } from "../index.js";
 
 import "./TimelineCard.scss";
@@ -29,7 +29,9 @@ export function TimelineCard({
   images,
   sheet,
 }: TimelineCardProps): ReactElement {
-  const { kinds } = useLabels();
+  const {
+    labels: { kinds },
+  } = useScientistPage();
   const className = cardClass(event, images.length > 0);
   const content = (
     <>

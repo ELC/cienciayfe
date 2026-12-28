@@ -6,7 +6,7 @@ import { SectionHeading } from "../index.js";
 
 import { paperSections } from "./sections.js";
 
-import { useScientistContent } from "../../hooks/index.js";
+import { useScientistPage } from "../../hooks/index.js";
 import "./PaperAppendix.scss";
 
 const detailsAnchor = "details";
@@ -17,7 +17,9 @@ export function PaperAppendix({
   detail,
   storyReferences,
 }: PaperAppendixProps): ReactElement {
-  const { appendix } = useScientistContent();
+  const {
+    text: { appendix },
+  } = useScientistPage();
   const sections = paperSections(detail, [...storyReferences], appendix);
   const items = sections.map((section) => (
     <section

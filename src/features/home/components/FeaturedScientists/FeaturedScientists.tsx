@@ -8,7 +8,7 @@ import {
   type ScientistSummary,
 } from "@scientist";
 
-import { useFeatured, useHomeContent } from "../../hooks/index.js";
+import { useHomePage } from "../../hooks/index.js";
 import "./FeaturedScientists.scss";
 
 type ExhibitProps = { scientist: ScientistSummary };
@@ -19,8 +19,8 @@ function Exhibit({ scientist }: ExhibitProps): ReactElement {
     : " featured-scientists__exhibit--unverified";
   const exhibitClass = `featured-scientists__exhibit${unverifiedClass}`;
   const language = useLanguage();
-  const content = useHomeContent();
-  const meta = formatLifespanAndField(scientist, useFeatured().fields);
+  const { text: content, fields } = useHomePage();
+  const meta = formatLifespanAndField(scientist, fields);
 
   return (
     <article
@@ -49,7 +49,7 @@ function Exhibit({ scientist }: ExhibitProps): ReactElement {
 }
 
 export function FeaturedScientists(): ReactElement {
-  const { scientists } = useFeatured();
+  const { featured: scientists } = useHomePage();
   const exhibits = scientists.map((s) => (
     <Exhibit key={s.slug} scientist={s} />
   ));

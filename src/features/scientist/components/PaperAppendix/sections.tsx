@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from "react";
 import type { Reference } from "@reference";
 
-import { useCitationUrl } from "../../hooks/index.js";
+import { useScientistPage } from "../../hooks/index.js";
 import type { Claim, Detail } from "@scientist";
 
 import type { ScientistContent } from "@content";
@@ -19,7 +19,7 @@ export type PaperSection = { id: string; title: string; content: ReactNode };
 type CiteProps = { reference: Reference; number: number };
 
 function Cite({ reference, number }: CiteProps): ReactElement {
-  const citeUrl = useCitationUrl();
+  const { citeUrl } = useScientistPage();
   return (
     <sup className="paper-appendix__cite">
       <a

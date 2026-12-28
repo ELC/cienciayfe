@@ -4,13 +4,12 @@ import type { Field } from "@scientist";
 
 import { FieldLegend, ScientistCard } from "./components/index.js";
 
-import { useCatalogContent, useScientists } from "./hooks/index.js";
+import { useCatalogPage } from "./hooks/index.js";
 import "./page.scss";
 
 export function CatalogPage(): ReactElement {
   const [selectedField, setSelectedField] = useState<Field | null>(null);
-  const scientists = useScientists();
-  const content = useCatalogContent();
+  const { scientists, text: content } = useCatalogPage();
 
   const visible =
     selectedField === null

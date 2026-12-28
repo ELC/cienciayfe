@@ -2,7 +2,7 @@ import { type ReactElement, useId, useRef } from "react";
 
 import type { Reference } from "@reference";
 
-import { useCitationUrl } from "../../hooks/index.js";
+import { useScientistPage } from "../../hooks/index.js";
 
 import { usePinned } from "./hooks.js";
 
@@ -12,7 +12,7 @@ type NoteProps = { reference: Reference; number: number };
 type NoteTipProps = { reference: Reference; id: string };
 
 function NoteTip({ reference, id }: NoteTipProps): ReactElement {
-  const citeUrl = useCitationUrl();
+  const { citeUrl } = useScientistPage();
   const title = <span className="note__title">{reference.title}</span>;
   return (
     <a
@@ -32,7 +32,7 @@ function NoteTip({ reference, id }: NoteTipProps): ReactElement {
 type NoteNumberProps = { reference: Reference; number: number; id: string };
 
 function NoteNumber({ reference, number, id }: NoteNumberProps): ReactElement {
-  const citeUrl = useCitationUrl();
+  const { citeUrl } = useScientistPage();
   return (
     <a
       className="note__number"

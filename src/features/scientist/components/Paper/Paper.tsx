@@ -11,8 +11,7 @@ import {
 import {
   smoothJump,
   useFragmentSync,
-  useLabels,
-  useScientistContent,
+  useScientistPage,
   useTimelineKeys,
 } from "../../hooks/index.js";
 import { epilogueAnchor, PaperAppendix, ScientistNeighbors } from "../index.js";
@@ -42,8 +41,9 @@ function PaperHeader({
   scientist,
   bylineSuffix,
 }: PaperHeaderProps): ReactElement {
-  const { appendix } = useScientistContent();
-  const field = useLabels().fields[scientist.personal.field];
+  const { text, labels } = useScientistPage();
+  const { appendix } = text;
+  const field = labels.fields[scientist.personal.field];
   const byline = `${formatLifespan(scientist)} · ${field}`;
   return (
     <>

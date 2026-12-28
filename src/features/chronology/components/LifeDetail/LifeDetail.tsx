@@ -8,7 +8,7 @@ import type { ChronologyContent } from "@content";
 import { DetailHeader, type LifeSelection, Moments } from "../index.js";
 import { type MomentList, useMoments } from "./hooks.js";
 
-import { useChronologyContent } from "../../hooks/index.js";
+import { useChronologyPage } from "../../hooks/index.js";
 import "./LifeDetail.scss";
 
 type LifeContent = ChronologyContent["life"];
@@ -35,7 +35,9 @@ function MomentsLine({
   canExpand,
   onExpand,
 }: MomentsLineProps): ReactElement {
-  const { life: content } = useChronologyContent();
+  const {
+    text: { life: content },
+  } = useChronologyPage();
   const allClass = `life-detail__all ${list.expanded ? "life-detail__all--done" : ""}`;
   return (
     <p className="life-detail__sub life-detail__sub--moments">
@@ -66,7 +68,7 @@ export function LifeDetail({
   onClose,
 }: LifeDetailProps): ReactElement {
   const { person, cluster } = selection;
-  const { fullStory } = useChronologyContent().life;
+  const { text } = useChronologyPage();
   const language = useLanguage();
   const { list, expand } = useMoments(selection);
   const canExpand = person.events.length > cluster.events.length;
@@ -102,7 +104,7 @@ export function LifeDetail({
         to="/$lang/catalog/$slug/"
         params={params}
       >
-        {fullStory}
+        {text.life.fullStory}
       </Link>
     </>
   );

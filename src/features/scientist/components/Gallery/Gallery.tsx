@@ -8,7 +8,7 @@ import type { HistoricalImage } from "@scientist";
 
 import { usePreloadedImages } from "./hooks.js";
 
-import { useScientistContent } from "../../hooks/index.js";
+import { useScientistPage } from "../../hooks/index.js";
 import "./Gallery.scss";
 
 type GalleryProps = {
@@ -49,7 +49,9 @@ function GalleryFigure({ image }: GalleryFigureProps): ReactElement {
 
 export function Gallery(props: GalleryProps): ReactElement {
   const { images, label } = props;
-  const { openGallery, closeGallery } = useScientistContent();
+  const {
+    text: { openGallery, closeGallery },
+  } = useScientistPage();
   const dialog = useRef<HTMLDialogElement>(null);
   usePreloadedImages(images);
   const open = (): void => dialog.current?.showModal();

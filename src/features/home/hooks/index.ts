@@ -1,2 +1,1 @@
-export { useHomeContent } from "./useHomeContent.js";
-export { useFeatured } from "./useFeatured.js";
+export { useHomePage } from "./useHomePage.js";

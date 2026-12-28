@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from "react";
 
-import { useChronologyContent } from "../../hooks/index.js";
+import { useChronologyPage } from "../../hooks/index.js";
 import "./DetailHeader.scss";
 
 type DetailHeaderProps = {
@@ -15,7 +15,9 @@ export function DetailHeader({
   onClose,
   children,
 }: DetailHeaderProps): ReactElement {
-  const { close } = useChronologyContent();
+  const {
+    text: { close },
+  } = useChronologyPage();
   return (
     <div className="detail-header">
       {media}

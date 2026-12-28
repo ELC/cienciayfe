@@ -1,1 +1,1 @@
-export { useAboutContent } from "./useAboutContent.js";
+export { useAboutPage } from "./useAboutPage.js";

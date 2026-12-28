@@ -1,10 +1,10 @@
 import type { ReactElement } from "react";
 
-import { useAboutContent } from "./hooks/index.js";
+import { useAboutPage } from "./hooks/index.js";
 import "./page.scss";
 
 export function AboutPage(): ReactElement {
-  const aboutText = useAboutContent();
+  const { text: aboutText } = useAboutPage();
   const paragraphs = aboutText.paragraphs.map((text) => (
     <p key={text} className="about-page__paragraph">
       {text}

@@ -3,11 +3,13 @@ import { Link } from "@tanstack/react-router";
 
 import { useLanguage } from "@i18n";
 
-import { useHomeContent } from "../../hooks/index.js";
+import { useHomePage } from "../../hooks/index.js";
 import "./HeroSection.scss";
 
 export function HeroSection(): ReactElement {
-  const { hero } = useHomeContent();
+  const {
+    text: { hero },
+  } = useHomePage();
   const language = useLanguage();
   return (
     <section className="hero-section">

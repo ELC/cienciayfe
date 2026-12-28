@@ -3,7 +3,7 @@ import { flushSync } from "react-dom";
 
 import { Field, fieldColorStyle } from "@scientist";
 
-import { useCatalogContent, useFieldLabels } from "../../hooks/index.js";
+import { useCatalogPage } from "../../hooks/index.js";
 import "./FieldLegend.scss";
 
 const allFields = Object.values(Field);
@@ -26,8 +26,7 @@ export function FieldLegend({
   selected,
   onChange,
 }: FieldLegendProps): ReactElement {
-  const content = useCatalogContent();
-  const labels = useFieldLabels();
+  const { text: content, fields: labels } = useCatalogPage();
   const items = allFields.map((field) => {
     const isSelected = field === selected;
     const selectedClass = isSelected ? " field-legend__item--selected" : "";

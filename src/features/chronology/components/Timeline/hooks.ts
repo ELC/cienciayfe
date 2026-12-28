@@ -11,7 +11,7 @@ import {
 import {
   type AnimatedNumber,
   prefersReducedMotion,
-  usePeople,
+  useChronologyPage,
 } from "../../hooks/index.js";
 import {
   horizontalSpine,
@@ -54,7 +54,7 @@ export function usePageScroll(snap: boolean): void {
 /** Lanes are packed for `packScale`; see PACK_SCALE. */
 export function useSpine(input: SpineInput, packScale: number): Spine {
   const { horizontal, width, fit } = input;
-  const lives = usePeople();
+  const { people: lives } = useChronologyPage();
   return useMemo(
     () =>
       horizontal

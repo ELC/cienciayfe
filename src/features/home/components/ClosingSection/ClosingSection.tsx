@@ -3,10 +3,12 @@ import { Link } from "@tanstack/react-router";
 
 import { useLanguage } from "@i18n";
 
-import { useHomeContent } from "../../hooks/index.js";
+import { useHomePage } from "../../hooks/index.js";
 
 export function ClosingSection(): ReactElement {
-  const { closing } = useHomeContent();
+  const {
+    text: { closing },
+  } = useHomePage();
   const language = useLanguage();
   return (
     <section className="home-page__section home-page__section--closing">

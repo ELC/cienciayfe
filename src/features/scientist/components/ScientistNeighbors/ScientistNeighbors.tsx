@@ -8,7 +8,7 @@ import {
   type ScientistSummary,
 } from "@scientist";
 
-import { useNeighbors, useScientistContent } from "../../hooks/index.js";
+import { useScientistPage } from "../../hooks/index.js";
 import "./ScientistNeighbors.scss";
 
 type NeighborLinkProps = { scientist: ScientistSummary; direction: string };
@@ -47,8 +47,9 @@ function NeighborLink({
 }
 
 export function ScientistNeighbors(): ReactElement {
-  const { neighbors } = useScientistContent();
-  const { previous, next } = useNeighbors();
+  const { text, neighbors: around } = useScientistPage();
+  const { neighbors } = text;
+  const { previous, next } = around;
   return (
     <nav className="scientist-neighbors" aria-labelledby="other-scientists">
       <h2 className="scientist-neighbors__title" id="other-scientists">

@@ -3,7 +3,7 @@ import type { Epilogue } from "@scientist";
 
 import { RichText, SectionHeading } from "../index.js";
 
-import { useScientistContent } from "../../hooks/index.js";
+import { useScientistPage } from "../../hooks/index.js";
 import "./Epilogue.scss";
 
 export const epilogueAnchor = "reflection";
@@ -12,7 +12,9 @@ type EpilogueProps = { epilogue: Epilogue };
 
 export function Epilogue({ epilogue }: EpilogueProps): ReactElement {
   const { reflection, verse } = epilogue;
-  const { epilogueTitle } = useScientistContent();
+  const {
+    text: { epilogueTitle },
+  } = useScientistPage();
   const paragraphs = reflection.map((paragraph) => (
     <p key={paragraph} className="epilogue__paragraph">
       <RichText text={paragraph} />

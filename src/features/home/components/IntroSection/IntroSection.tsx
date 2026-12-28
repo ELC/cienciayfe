@@ -3,10 +3,12 @@ import { Link } from "@tanstack/react-router";
 
 import { useLanguage } from "@i18n";
 
-import { useHomeContent } from "../../hooks/index.js";
+import { useHomePage } from "../../hooks/index.js";
 
 export function IntroSection(): ReactElement {
-  const { intro } = useHomeContent();
+  const {
+    text: { intro },
+  } = useHomePage();
   const language = useLanguage();
   return (
     <section className="home-page__section">

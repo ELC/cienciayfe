@@ -3,14 +3,14 @@ import { createPortal } from "react-dom";
 
 import type { Reference } from "@reference";
 
-import { useCitationUrl, useScientistContent } from "../../hooks/index.js";
+import { useScientistPage } from "../../hooks/index.js";
 import "./NoteSheet.scss";
 
 type NoteSheetProps = { reference: Reference; number: number };
 type SourceProps = { reference: Reference };
 
 function Source({ reference }: SourceProps): ReactElement {
-  const citeUrl = useCitationUrl();
+  const { citeUrl } = useScientistPage();
   return (
     <a
       className="note-sheet__link"
@@ -25,7 +25,9 @@ function Source({ reference }: SourceProps): ReactElement {
 
 /** A tap opens the source as a sheet from the bottom, like the photos. */
 export function NoteSheet({ reference, number }: NoteSheetProps): ReactElement {
-  const { closeGallery } = useScientistContent();
+  const {
+    text: { closeGallery },
+  } = useScientistPage();
   const dialog = useRef<HTMLDialogElement>(null);
   const open = (): void => dialog.current?.showModal();
   const close = (): void => dialog.current?.close();

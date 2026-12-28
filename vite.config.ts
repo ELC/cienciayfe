@@ -15,6 +15,7 @@ const aliases: Record<string, string> = Object.fromEntries(
   Object.entries({
     "@shared": "src/shared/index.ts",
     "@i18n": "src/shared/i18n/index.ts",
+    "@seo": "src/shared/seo/index.ts",
     "@church": "src/domain/church/index.ts",
     "@reference": "src/domain/reference/index.ts",
     "@scientist": "src/domain/scientist/index.ts",

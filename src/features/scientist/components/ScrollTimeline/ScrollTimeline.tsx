@@ -5,7 +5,7 @@ import { eventFragments, TimelineCard } from "../index.js";
 
 import { useGlide, useRestingIndex } from "./hooks.js";
 
-import { useScientistContent } from "../../hooks/index.js";
+import { useScientistPage } from "../../hooks/index.js";
 import "./ScrollTimeline.scss";
 
 type ScrollTimelineProps = {
@@ -50,7 +50,9 @@ export function ScrollTimeline({
   events,
   imagesOf,
 }: ScrollTimelineProps): ReactElement {
-  const { timeline: timelineContent } = useScientistContent();
+  const {
+    text: { timeline: timelineContent },
+  } = useScientistPage();
   const glide = useGlide(events.length);
   const timeline = useRef<HTMLElement>(null);
   const resting = useRestingIndex(timeline, events.length);

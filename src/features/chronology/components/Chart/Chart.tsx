@@ -8,7 +8,7 @@ import {
   type Select,
   SelectionKind,
 } from "../index.js";
-import { useChurchEvents } from "../../hooks/index.js";
+import { useChronologyPage } from "../../hooks/index.js";
 
 import "./Chart.scss";
 
@@ -19,7 +19,7 @@ type ChartProps = { spine: Spine; frame: Frame; onSelect: Select };
 
 /** Church bands behind, then the axis, then every life. */
 export function Chart({ spine, frame, onSelect }: ChartProps): ReactElement {
-  const churchEvents = useChurchEvents();
+  const { events: churchEvents } = useChronologyPage();
   const length = timeAt(frame.scale, END) + TAIL;
   const size = frame.horizontal
     ? { width: length, height: spine.crossLength }

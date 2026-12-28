@@ -8,7 +8,7 @@ import {
   type ScientistSummary,
 } from "@scientist";
 
-import { useCatalogContent, useFieldLabels } from "../../hooks/index.js";
+import { useCatalogPage } from "../../hooks/index.js";
 import "./ScientistCard.scss";
 
 type ScientistCardProps = { scientist: ScientistSummary };
@@ -16,8 +16,9 @@ type ScientistCardProps = { scientist: ScientistSummary };
 type CardBackProps = { scientist: ScientistSummary; years: string };
 
 function CardBack({ scientist, years }: CardBackProps): ReactElement {
-  const field = useFieldLabels()[scientist.personal.field];
-  const { cardMore } = useCatalogContent();
+  const { text, fields } = useCatalogPage();
+  const field = fields[scientist.personal.field];
+  const { cardMore } = text;
   return (
     <div className="scientist-card__face scientist-card__face--back">
       <p className="scientist-card__field">{field}</p>
