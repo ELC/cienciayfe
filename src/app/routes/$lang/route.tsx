@@ -15,11 +15,11 @@ export const Route = createFileRoute("/$lang")({
   },
   loader: async ({ params }) => {
     const language = languageOf(params.lang);
-    const [{ app }, picker] = await Promise.all([
-      loadText("app", language),
+    const [navigation, picker] = await Promise.all([
+      loadText("navigation", language),
       loadText("language", language),
     ]);
-    return { app, language: picker };
+    return { navigation, language: picker };
   },
   component: AppLayout,
 });

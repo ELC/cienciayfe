@@ -4,7 +4,7 @@ import {
   type RegisteredRouter,
 } from "@tanstack/react-router";
 
-import type { AppContent } from "@content";
+import type { NavigationLinks } from "@content";
 import { type Language } from "@i18n";
 
 export type NavEntry = {
@@ -13,7 +13,7 @@ export type NavEntry = {
 };
 
 export function navEntries(
-  { nav }: AppContent,
+  nav: NavigationLinks,
   language: Language,
 ): NavEntry[] {
   const params = { lang: language };

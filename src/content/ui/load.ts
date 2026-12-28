@@ -6,6 +6,7 @@ import type { CatalogContent } from "./catalog/index.js";
 import type { ChronologyContent } from "./chronology/index.js";
 import type { HomeContent } from "./home/index.js";
 import type { LanguageContent } from "./language/index.js";
+import type { NavigationContent } from "./navigation/index.js";
 import type { ScientistContent } from "./scientist/index.js";
 
 /** Each `ui/<name>/` folder's words, by folder. */
@@ -16,6 +17,7 @@ export type UiText = {
   chronology: ChronologyContent;
   home: HomeContent;
   language: LanguageContent;
+  navigation: NavigationContent;
   scientist: ScientistContent;
 };
 

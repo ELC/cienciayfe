@@ -1,6 +1,1 @@
-export type {
-  AppContent,
-  AppDictionary,
-  PageMeta,
-  SeoContent,
-} from "./types.js";
+export type { AppDictionary, PageMeta, SeoContent } from "./types.js";

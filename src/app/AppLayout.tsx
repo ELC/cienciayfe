@@ -50,7 +50,7 @@ function MenuButton({ label, open, onToggle }: MenuButtonProps): ReactElement {
 export function AppLayout(): ReactElement {
   usePageViewTracking();
   const language = useLanguage();
-  const { app } = useLoaderData({ from: "/$lang" });
+  const { navigation: text } = useLoaderData({ from: "/$lang" });
   const nav = useRef<HTMLElement>(null);
   const links = useRef<HTMLDivElement>(null);
   const compact = useCompactNav(nav, links);
@@ -65,10 +65,10 @@ export function AppLayout(): ReactElement {
     : "app-layout__nav";
   const linksClass = `app-layout__links ${compact ? menuClass : ""}`;
   const menuButton = compact ? (
-    <MenuButton label={app.navLabel} open={open} onToggle={toggle} />
+    <MenuButton label={text.label} open={open} onToggle={toggle} />
   ) : null;
 
-  const navLinks = navEntries(app, language).map(({ label, link }) => (
+  const navLinks = navEntries(text.links, language).map(({ label, link }) => (
     <Link key={label} {...navLinkProps} {...link} onClick={close}>
       {label}
     </Link>
@@ -76,7 +76,7 @@ export function AppLayout(): ReactElement {
 
   return (
     <div className="app-layout">
-      <nav ref={nav} className={navClass} aria-label={app.navLabel}>
+      <nav ref={nav} className={navClass} aria-label={text.label}>
         {menuButton}
         <div
           ref={links}

@@ -1,16 +1,6 @@
 import type { AppDictionary } from "./types.js";
 
 export const es: AppDictionary = {
-  app: {
-    navLabel: "Principal",
-    nav: {
-      home: "Inicio",
-      catalog: "Catálogo",
-      randomScientist: "Científico al azar",
-      chronology: "Cronología",
-      about: "Acerca de",
-    },
-  },
   seo: {
     home: {
       title: "Ciencia y Fe",
