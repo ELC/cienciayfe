@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
+import { type LanguageContent, loadText } from "@content";
 import {
   browserLanguage,
   type Language,
@@ -7,12 +8,15 @@ import {
   savedLanguage,
 } from "@i18n";
 
+/** A language to offer, with the words to offer it in. */
+export type Suggestion = { language: Language; text: LanguageContent };
+
 /**
  * The language to offer a first-time reader, once per visit. A browser
  * that already matches the page counts as a choice and is saved silently.
  */
-export function useSuggestedLanguage(page: Language): Language | null {
-  const [suggestion, setSuggestion] = useState<Language | null>(null);
+export function useSuggestion(page: Language): Suggestion | null {
+  const [suggestion, setSuggestion] = useState<Suggestion | null>(null);
   const decided = useRef(false);
 
   useEffect(() => {
@@ -27,7 +31,9 @@ export function useSuggestedLanguage(page: Language): Language | null {
     if (preferred === page) {
       saveLanguage(page);
     } else {
-      setSuggestion(preferred);
+      void loadText("language", preferred).then((text) =>
+        setSuggestion({ language: preferred, text }),
+      );
     }
   }, [page]);
 

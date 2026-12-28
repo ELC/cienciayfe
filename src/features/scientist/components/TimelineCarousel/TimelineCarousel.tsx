@@ -4,11 +4,7 @@ import {
   useCallback,
   useRef,
 } from "react";
-import {
-  type HistoricalImage,
-  type LifeEvent,
-  type StoryMoment,
-} from "@shared";
+import type { HistoricalImage, LifeEvent, StoryMoment } from "@scientist";
 
 import { animateScroll, useScientistContent } from "../../hooks/index.js";
 import { eventFragments, NoteSheet, RichText, TimelineCard } from "../index.js";

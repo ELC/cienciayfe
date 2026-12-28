@@ -1,12 +1,10 @@
 import type { ReactElement, ReactNode } from "react";
-import {
-  type Claim,
-  type Detail,
-  type Reference,
-  useCitationUrl,
-} from "@shared";
+import type { Reference } from "@reference";
 
-import type { ScientistContent } from "../../data/index.js";
+import { useCitationUrl } from "../../hooks/index.js";
+import type { Claim, Detail } from "@scientist";
+
+import type { ScientistContent } from "@content";
 import { ReferenceItem } from "../index.js";
 
 type AppendixContent = ScientistContent["appendix"];

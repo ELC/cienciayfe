@@ -7,9 +7,9 @@ import {
   languageLocales,
   languages,
 } from "@i18n";
-import { fieldLabels, type Scientist, siteUrl } from "@shared";
-
-import { dictionaries, type PageMeta } from "./data/index.js";
+import type { PageMeta } from "@content";
+import type { Scientist } from "@scientist";
+import { siteName, siteUrl } from "@shared";
 
 type Head = {
   meta: NonNullable<AnyRouteMatch["meta"]>;
@@ -53,7 +53,6 @@ export function pageHead(
   { title, description }: PageMeta,
   { language, path, image }: PageHeadOptions,
 ): Head {
-  const { siteName } = dictionaries[language].seo;
   const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
   const url = absolute(`${language}/${path}`);
   const imageMeta = image
@@ -76,7 +75,12 @@ export function pageHead(
   };
 }
 
-export function scientistHead(scientist: Scientist, language: Language): Head {
+/** `field` is the scientist's field, named in `language`. */
+export function scientistHead(
+  scientist: Scientist,
+  language: Language,
+  field: string,
+): Head {
   const { personal } = scientist;
   const path = `catalog/${scientist.slug}/`;
   const head = pageHead(
@@ -94,7 +98,7 @@ export function scientistHead(scientist: Scientist, language: Language): Head {
     description: personal.hook,
     image: absolute(personal.portrait.src),
     url: absolute(`${language}/${path}`),
-    knowsAbout: fieldLabels[language][personal.field],
+    knowsAbout: field,
   };
   return {
     ...head,

@@ -1,4 +1,4 @@
-export { useLanguage, useLocalized } from "./hooks.js";
+export { useLanguage } from "./hooks.js";
 export {
   defaultLanguage,
   isLanguage,

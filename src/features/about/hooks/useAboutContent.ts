@@ -1,8 +1,8 @@
-import { useLocalized } from "@i18n";
+import { useLoaderData } from "@tanstack/react-router";
 
-import { aboutContent, type AboutContent } from "../data/index.js";
+import type { AboutContent } from "@content";
 
 /** This feature's words in the current page's language. */
 export function useAboutContent(): AboutContent {
-  return useLocalized(aboutContent);
+  return useLoaderData({ from: "/$lang/about" }).text;
 }

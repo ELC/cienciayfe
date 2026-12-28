@@ -1,10 +1,9 @@
 import type { CSSProperties, ReactElement } from "react";
 import { flushSync } from "react-dom";
 
-import { useLocalized } from "@i18n";
-import { Field, fieldLabels, fieldColorStyle } from "@shared";
+import { Field, fieldColorStyle } from "@scientist";
 
-import { useCatalogContent } from "../../hooks/index.js";
+import { useCatalogContent, useFieldLabels } from "../../hooks/index.js";
 import "./FieldLegend.scss";
 
 const allFields = Object.values(Field);
@@ -28,7 +27,7 @@ export function FieldLegend({
   onChange,
 }: FieldLegendProps): ReactElement {
   const content = useCatalogContent();
-  const labels = useLocalized(fieldLabels);
+  const labels = useFieldLabels();
   const items = allFields.map((field) => {
     const isSelected = field === selected;
     const selectedClass = isSelected ? " field-legend__item--selected" : "";

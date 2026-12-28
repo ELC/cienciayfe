@@ -1,23 +1,22 @@
 import type { CSSProperties, ReactElement } from "react";
 import { Link } from "@tanstack/react-router";
 
-import { useLanguage, useLocalized } from "@i18n";
+import { useLanguage } from "@i18n";
 import {
-  fieldLabels,
   fieldColorStyle,
   formatLifespan,
-  type Scientist,
-} from "@shared";
+  type ScientistSummary,
+} from "@scientist";
 
-import { useCatalogContent } from "../../hooks/index.js";
+import { useCatalogContent, useFieldLabels } from "../../hooks/index.js";
 import "./ScientistCard.scss";
 
-type ScientistCardProps = { scientist: Scientist };
+type ScientistCardProps = { scientist: ScientistSummary };
 
-type CardBackProps = { scientist: Scientist; years: string };
+type CardBackProps = { scientist: ScientistSummary; years: string };
 
 function CardBack({ scientist, years }: CardBackProps): ReactElement {
-  const field = useLocalized(fieldLabels)[scientist.personal.field];
+  const field = useFieldLabels()[scientist.personal.field];
   const { cardMore } = useCatalogContent();
   return (
     <div className="scientist-card__face scientist-card__face--back">

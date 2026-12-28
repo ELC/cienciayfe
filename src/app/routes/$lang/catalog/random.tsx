@@ -1,8 +1,9 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-import { scientists } from "@shared";
+import { loadSummaries } from "@content";
+import { ScientistCollection } from "@scientist";
+import { siteName } from "@shared";
 
-import { dictionaries } from "../../../data/index.js";
 import { languageOf } from "../../../head.js";
 
 /**
@@ -10,20 +11,21 @@ import { languageOf } from "../../../head.js";
  */
 export const Route = createFileRoute("/$lang/catalog/random")({
   ssr: false,
-  head: ({ params }) => {
-    const { app, seo } = dictionaries[languageOf(params.lang)];
-    return {
-      meta: [
-        { title: `${app.nav.randomScientist} | ${seo.siteName}` },
-        { name: "robots", content: "noindex, noai, noimageai" },
-      ],
-    };
-  },
-  beforeLoad: ({ params }) => {
+  head: () => ({
+    meta: [
+      { title: siteName },
+      { name: "robots", content: "noindex, noai, noimageai" },
+    ],
+  }),
+  beforeLoad: async ({ params }) => {
     const language = languageOf(params.lang);
+    const summaries = await loadSummaries(language);
     throw redirect({
       to: "/$lang/catalog/$slug/",
-      params: { lang: language, slug: scientists[language].random().slug },
+      params: {
+        lang: language,
+        slug: new ScientistCollection(summaries).random().slug,
+      },
       replace: true,
     });
   },

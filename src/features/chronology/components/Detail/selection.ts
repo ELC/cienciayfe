@@ -1,4 +1,4 @@
-import type { ChurchEvent } from "@shared";
+import type { ChurchEvent } from "@church";
 
 import type { Person } from "../../data/index.js";
 import type { Cluster } from "../../layout/index.js";

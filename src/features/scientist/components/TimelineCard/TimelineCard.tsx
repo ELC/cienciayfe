@@ -1,12 +1,11 @@
 import type { ReactElement } from "react";
-import { useLocalized } from "@i18n";
 import {
   type HistoricalImage,
   type LifeEvent,
   LifeEventKind,
-  lifeEventKindLabels,
-} from "@shared";
+} from "@scientist";
 
+import { useLabels } from "../../hooks/index.js";
 import { Gallery } from "../index.js";
 
 import "./TimelineCard.scss";
@@ -30,7 +29,7 @@ export function TimelineCard({
   images,
   sheet,
 }: TimelineCardProps): ReactElement {
-  const kinds = useLocalized(lifeEventKindLabels);
+  const { kinds } = useLabels();
   const className = cardClass(event, images.length > 0);
   const content = (
     <>

@@ -7,9 +7,7 @@ import {
 import type { ReactElement, ReactNode } from "react";
 
 import { useLanguage } from "@i18n";
-
-import { AppLayout } from "../AppLayout.js";
-import { dictionaries } from "../data/index.js";
+import { siteName } from "@shared";
 
 import "@styles/index.scss";
 
@@ -34,8 +32,6 @@ function RedirectHome(): ReactElement {
   return <Navigate to="/" replace />;
 }
 
-const { siteName } = dictionaries.en.seo;
-
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -49,6 +45,5 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: Document,
-  component: AppLayout,
   notFoundComponent: RedirectHome,
 });

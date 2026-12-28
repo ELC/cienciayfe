@@ -3,8 +3,8 @@ import { type ReactElement, useState } from "react";
 
 import { type Language, languageLabel, saveLanguage, useLanguage } from "@i18n";
 
-import { languageContent } from "../../data/index.js";
-import { useCountdown, useSuggestedLanguage } from "./hooks.js";
+import { useLanguageContent } from "../../hooks/index.js";
+import { useCountdown, useSuggestion } from "./hooks.js";
 
 import "./LanguageSuggestion.scss";
 
@@ -16,7 +16,8 @@ const DISMISS_SECONDS = 15;
  */
 export function LanguageSuggestion(): ReactElement | null {
   const page = useLanguage();
-  const suggestion = useSuggestedLanguage(page);
+  const suggestion = useSuggestion(page);
+  const { stay } = useLanguageContent().suggestion;
   const [answered, setAnswered] = useState(false);
   const open = suggestion !== null && !answered;
   const choose = (language: Language): void => {
@@ -28,24 +29,24 @@ export function LanguageSuggestion(): ReactElement | null {
   if (suggestion === null) {
     return null;
   }
-  const offered = languageContent[suggestion].suggestion;
-  const { stay } = languageContent[page].suggestion;
+  const { language: offeredLanguage } = suggestion;
+  const offered = suggestion.text.suggestion;
   const className = open
     ? "language-suggestion language-suggestion--open"
     : "language-suggestion";
 
   return (
-    <aside className={className} lang={suggestion} inert={!open}>
+    <aside className={className} lang={offeredLanguage} inert={!open}>
       <p>{offered.prompt}</p>
       <div className="language-suggestion__actions">
         <Link
           to="./"
-          params={(previous) => ({ ...previous, lang: suggestion })}
+          params={(previous) => ({ ...previous, lang: offeredLanguage })}
           className="language-suggestion__switch"
-          hrefLang={suggestion}
-          onClick={() => choose(suggestion)}
+          hrefLang={offeredLanguage}
+          onClick={() => choose(offeredLanguage)}
         >
-          {languageLabel(suggestion)} · {offered.switchTo}
+          {languageLabel(offeredLanguage)} · {offered.switchTo}
         </Link>
         <button
           type="button"

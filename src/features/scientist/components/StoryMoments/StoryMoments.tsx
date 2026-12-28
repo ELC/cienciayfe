@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactElement } from "react";
-import { type StoryMoment } from "@shared";
+import type { StoryMoment } from "@scientist";
 
 import { Note, RichText } from "../index.js";
 

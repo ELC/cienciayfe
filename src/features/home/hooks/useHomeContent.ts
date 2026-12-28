@@ -1,8 +1,8 @@
-import { useLocalized } from "@i18n";
+import { useLoaderData } from "@tanstack/react-router";
 
-import { homeContent, type HomeContent } from "../data/index.js";
+import type { HomeContent } from "@content";
 
 /** This feature's words in the current page's language. */
 export function useHomeContent(): HomeContent {
-  return useLocalized(homeContent);
+  return useLoaderData({ from: "/$lang/" }).text;
 }

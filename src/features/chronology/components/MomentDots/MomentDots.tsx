@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactElement } from "react";
 
-import type { LifeEvent } from "@shared";
+import type { LifeEvent } from "@scientist";
 
 import type { MomentList } from "../index.js";
 

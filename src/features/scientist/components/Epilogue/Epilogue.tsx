@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { type Epilogue } from "@shared";
+import type { Epilogue } from "@scientist";
 
 import { RichText, SectionHeading } from "../index.js";
 

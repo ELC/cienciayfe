@@ -2,9 +2,9 @@ import { Link } from "@tanstack/react-router";
 import type { CSSProperties, ReactElement } from "react";
 
 import { useLanguage } from "@i18n";
-import { type LifeEvent } from "@shared";
+import type { LifeEvent } from "@scientist";
 
-import { type ChronologyContent } from "../../data/index.js";
+import type { ChronologyContent } from "@content";
 import { DetailHeader, type LifeSelection, Moments } from "../index.js";
 import { type MomentList, useMoments } from "./hooks.js";
 

@@ -1,6 +1,8 @@
 import { type ReactElement, useId, useRef } from "react";
 
-import { type Reference, useCitationUrl } from "@shared";
+import type { Reference } from "@reference";
+
+import { useCitationUrl } from "../../hooks/index.js";
 
 import { usePinned } from "./hooks.js";
 

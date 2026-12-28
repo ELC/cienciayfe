@@ -1,9 +1,9 @@
 /**
- * Content under `data/` (one file per scientist) is exempt.
+ * Content (`src/content/`, and `data/` folders) is exempt.
  * @type {import("eslint").Linter.Config}
  */
 export const fileLength = {
-  ignores: ["**/data/**"],
+  ignores: ["**/data/**", "src/content/**"],
   rules: {
     "max-lines": ["error", { max: 150 }],
   },

@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactElement, useRef } from "react";
-import { type HistoricalImage, type LifeEvent } from "@shared";
+import type { HistoricalImage, LifeEvent } from "@scientist";
 
 import { eventFragments, TimelineCard } from "../index.js";
 

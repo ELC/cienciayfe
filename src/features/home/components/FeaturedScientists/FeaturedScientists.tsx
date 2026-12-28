@@ -5,14 +5,13 @@ import { useLanguage } from "@i18n";
 import {
   fieldColorStyle,
   formatLifespanAndField,
-  type Scientist,
-  useScientists,
-} from "@shared";
+  type ScientistSummary,
+} from "@scientist";
 
-import { useHomeContent } from "../../hooks/index.js";
+import { useFeatured, useHomeContent } from "../../hooks/index.js";
 import "./FeaturedScientists.scss";
 
-type ExhibitProps = { scientist: Scientist };
+type ExhibitProps = { scientist: ScientistSummary };
 
 function Exhibit({ scientist }: ExhibitProps): ReactElement {
   const unverifiedClass = scientist.editorial.verified
@@ -21,7 +20,7 @@ function Exhibit({ scientist }: ExhibitProps): ReactElement {
   const exhibitClass = `featured-scientists__exhibit${unverifiedClass}`;
   const language = useLanguage();
   const content = useHomeContent();
-  const meta = formatLifespanAndField(scientist, language);
+  const meta = formatLifespanAndField(scientist, useFeatured().fields);
 
   return (
     <article
@@ -50,8 +49,8 @@ function Exhibit({ scientist }: ExhibitProps): ReactElement {
 }
 
 export function FeaturedScientists(): ReactElement {
-  const scientists = useScientists();
-  const exhibits = scientists.featured.map((s) => (
+  const { scientists } = useFeatured();
+  const exhibits = scientists.map((s) => (
     <Exhibit key={s.slug} scientist={s} />
   ));
 

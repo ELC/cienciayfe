@@ -1,4 +1,4 @@
-import type { LifeEvent } from "@shared";
+import type { LifeEvent } from "@scientist";
 
 import { CLEARANCE_PX } from "./constants.js";
 

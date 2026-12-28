@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactElement } from "react";
 
-import type { ChurchEvent } from "@shared";
+import type { ChurchEvent } from "@church";
 import {
   boxStyle,
   type Frame,

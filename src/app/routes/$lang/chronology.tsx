@@ -1,15 +1,33 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import {
+  loadChurchHistory,
+  loadLabels,
+  loadScientists,
+  loadText,
+} from "@content";
 import { ChronologyPage } from "@features/chronology";
 
-import { dictionaries } from "../../data/index.js";
 import { languageOf, pageHead } from "../../head.js";
 
 export const Route = createFileRoute("/$lang/chronology")({
-  head: ({ params }) => {
+  loader: async ({ params }) => {
     const language = languageOf(params.lang);
-    const meta = dictionaries[language].seo.chronology;
-    return pageHead(meta, { language, path: "chronology/" });
+    const [text, { seo }, scientists, church, labels] = await Promise.all([
+      loadText("chronology", language),
+      loadText("app", language),
+      loadScientists(language),
+      loadChurchHistory(language),
+      loadLabels(language),
+    ]);
+    return { text, meta: seo.chronology, scientists, church, labels };
   },
+  head: ({ loaderData, params }) =>
+    loaderData === undefined
+      ? {}
+      : pageHead(loaderData.meta, {
+          language: languageOf(params.lang),
+          path: "chronology/",
+        }),
   component: ChronologyPage,
 });

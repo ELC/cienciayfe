@@ -1,3 +1,6 @@
+/** The brand, the same in every language. */
+export const siteName = "Ciencia y Fe";
+
 export const routerBasename =
   import.meta.env.BASE_URL.replace(/\/$/, "") || undefined;
 

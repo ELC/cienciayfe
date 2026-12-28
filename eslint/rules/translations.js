@@ -15,6 +15,6 @@ const pending = [
 
 /** @type {import("eslint").Linter.Config} */
 export const translations = {
-  files: ["src/shared/scientists/data/*/*.ts", "src/shared/church/data/*.ts"],
+  files: ["src/content/scientists/*/*.ts", "src/content/church/*.ts"],
   rules: { "local/complete-translations": ["error", { pending }] },
 };

@@ -16,6 +16,14 @@ export const architectureBoundaries = {
         partialMatch: false,
         capture: ["name"],
       },
+      {
+        type: "domain",
+        pattern: "src/domain/*",
+        partialMatch: false,
+        capture: ["name"],
+      },
+      { type: "domains", pattern: "src/domain", partialMatch: false },
+      { type: "content", pattern: "src/content", partialMatch: false },
       { type: "shared", pattern: "src/shared", partialMatch: false },
       { type: "styles", pattern: "src/styles", partialMatch: false },
     ],
@@ -38,14 +46,32 @@ export const architectureBoundaries = {
         policies: [
           {
             from: { file: { categories: "ambient" } },
-            allow: { to: { element: { type: "app" } } },
+            allow: { to: { element: { types: ["app", "domain", "shared"] } } },
           },
           {
             from: { element: { type: "app" } },
             allow: [
               { to: { file: { categories: "feature-entry" } } },
-              { to: { element: { type: "shared" } } },
-              { to: { element: { type: "styles" } } },
+              {
+                to: {
+                  element: { types: ["content", "domain", "shared", "styles"] },
+                },
+              },
+            ],
+          },
+          {
+            from: { element: { type: "domains" } },
+            allow: { to: { element: { type: "domain" } } },
+          },
+          {
+            from: { element: { type: "domain" } },
+            allow: { to: { element: { types: ["domain", "shared"] } } },
+          },
+          {
+            from: { element: { type: "content" } },
+            allow: [
+              { to: { element: { types: ["domain", "shared"] } } },
+              { to: { module: { source: "virtual:scientist-index" } } },
             ],
           },
           {
@@ -54,7 +80,9 @@ export const architectureBoundaries = {
           },
           {
             from: { element: { type: "feature" } },
-            allow: { to: { element: { type: "shared" } } },
+            allow: {
+              to: { element: { types: ["content", "domain", "shared"] } },
+            },
           },
           { allow: { to: { module: { origin: ["external", "core"] } } } },
           {

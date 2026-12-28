@@ -1,20 +1,19 @@
 import { type ReactElement, type ReactNode, useRef } from "react";
 
-import { useLocalized } from "@i18n";
+import type { Reference } from "@reference";
 import {
-  fieldLabels,
   fieldColorStyle,
   formatLifespan,
-  type Reference,
   type Scientist,
   type Detail,
-} from "@shared";
+} from "@scientist";
 
 import {
   smoothJump,
   useFragmentSync,
-  useTimelineKeys,
+  useLabels,
   useScientistContent,
+  useTimelineKeys,
 } from "../../hooks/index.js";
 import { epilogueAnchor, PaperAppendix, ScientistNeighbors } from "../index.js";
 
@@ -44,7 +43,7 @@ function PaperHeader({
   bylineSuffix,
 }: PaperHeaderProps): ReactElement {
   const { appendix } = useScientistContent();
-  const field = useLocalized(fieldLabels)[scientist.personal.field];
+  const field = useLabels().fields[scientist.personal.field];
   const byline = `${formatLifespan(scientist)} · ${field}`;
   return (
     <>
@@ -98,7 +97,7 @@ export function Paper({ scientist, detail, slots }: PaperProps): ReactElement {
       </div>
       {slots.epilogue}
       <PaperAppendix detail={detail} storyReferences={slots.storyReferences} />
-      <ScientistNeighbors scientist={scientist} />
+      <ScientistNeighbors />
     </article>
   );
 }

@@ -1,11 +1,14 @@
 import type { ReactElement } from "react";
 
-import { useLocalized } from "@i18n";
-import { type ChurchEvent, denominationLabels, useCitationUrl } from "@shared";
+import type { ChurchEvent } from "@church";
 
 import { DetailHeader, Moment, MomentTone } from "../index.js";
 
-import { useChronologyContent } from "../../hooks/index.js";
+import {
+  useChronologyContent,
+  useCitationUrl,
+  useLabels,
+} from "../../hooks/index.js";
 import "./ChurchDetail.scss";
 
 type ChurchDetailProps = { event: ChurchEvent; onClose: () => void };
@@ -15,7 +18,7 @@ export function ChurchDetail({
   onClose,
 }: ChurchDetailProps): ReactElement {
   const { church: content } = useChronologyContent();
-  const labels = useLocalized(denominationLabels);
+  const labels = useLabels().denominations;
   const citeUrl = useCitationUrl();
   const years =
     event.end === undefined ? `${event.start}` : `${event.start}–${event.end}`;

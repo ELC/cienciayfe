@@ -1,8 +1,8 @@
-import { useLocalized } from "@i18n";
+import { useLoaderData } from "@tanstack/react-router";
 
-import { chronologyContent, type ChronologyContent } from "../data/index.js";
+import type { ChronologyContent } from "@content";
 
 /** This feature's words in the current page's language. */
 export function useChronologyContent(): ChronologyContent {
-  return useLocalized(chronologyContent);
+  return useLoaderData({ from: "/$lang/chronology" }).text;
 }

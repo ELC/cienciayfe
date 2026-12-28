@@ -1,9 +1,9 @@
 import { type MouseEvent, type ReactElement, useRef } from "react";
 import { createPortal } from "react-dom";
 
-import { type Reference, useCitationUrl } from "@shared";
+import type { Reference } from "@reference";
 
-import { useScientistContent } from "../../hooks/index.js";
+import { useCitationUrl, useScientistContent } from "../../hooks/index.js";
 import "./NoteSheet.scss";
 
 type NoteSheetProps = { reference: Reference; number: number };

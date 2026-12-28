@@ -4,7 +4,18 @@ import { createServer } from "vite";
 
 const root = path.resolve(import.meta.dirname, "../..");
 
-/** Loads `@shared` and `@i18n` through Vite, which handles image imports. */
+const aliases = {
+  "@shared": "src/shared/index.ts",
+  "@i18n": "src/shared/i18n/index.ts",
+  "@church": "src/domain/church/index.ts",
+  "@reference": "src/domain/reference/index.ts",
+  "@scientist": "src/domain/scientist/index.ts",
+};
+
+/**
+ * The whole site's content, in every Language, with citation links built as
+ * the site builds them. Loaded through Vite, which handles image imports.
+ */
 export async function loadApp() {
   const server = await createServer({
     root,
@@ -18,15 +29,34 @@ export async function loadApp() {
       ),
     },
     resolve: {
-      alias: {
-        "@shared": path.join(root, "src/shared/index.ts"),
-        "@i18n": path.join(root, "src/shared/i18n/index.ts"),
-      },
+      alias: Object.fromEntries(
+        Object.entries(aliases).map(([alias, file]) => [
+          alias,
+          path.join(root, file),
+        ]),
+      ),
     },
   });
-  const shared = await server.ssrLoadModule("/src/shared/index.ts");
-  const i18n = await server.ssrLoadModule("/src/shared/i18n/index.ts");
-  return { shared, i18n, root, close: () => server.close() };
+  const load = (file) => server.ssrLoadModule(file);
+  const scientists = await load("/src/content/scientists/all.ts");
+  const { allChurchHistory } = await load("/src/content/church/all.ts");
+  const reference = await load("/src/domain/reference/index.ts");
+  const i18n = await load("/src/shared/i18n/index.ts");
+  const church = allChurchHistory();
+  const scientistsIn = (language) => scientists.allScientists(language);
+  const quotesIn = (language) => [
+    ...scientistsIn(language).flatMap((scientist) => scientist.quotes),
+    ...church[language].quotes,
+  ];
+  const site = {
+    scientists: scientistsIn,
+    church: (language) => church[language],
+    isTranslatable: reference.isTranslatable,
+    translatedPageUrl: reference.translatedPageUrl,
+    citationUrl: (ref, language) =>
+      reference.citationUrl(ref, language, quotesIn(language)),
+  };
+  return { site, i18n, root, close: () => server.close() };
 }
 
 function isReference(value) {
@@ -53,32 +83,31 @@ function collect(roots) {
 }
 
 /** Every Reference on the site. */
-export function referencesOf(shared, language) {
-  const { scientists, churchEvents } = shared;
-  return collect([scientists[language].byBirthYear, churchEvents[language]]);
+export function referencesOf(site, language) {
+  return collect([site.scientists(language), site.church(language).events]);
 }
 
 /**
  * Each text folder with the References it cites and, by Language, the Quotes
  * its `<language>.ts` files list.
  */
-export function foldersOf(shared, languages) {
+export function foldersOf(site, languages) {
   const [first] = languages;
   const quotesOf = (pick) =>
     Object.fromEntries(languages.map((language) => [language, pick(language)]));
-  const scientists = shared.scientists[first].byBirthYear.map(({ slug }) => {
+  const scientists = site.scientists(first).map(({ slug }) => {
     const inLanguage = (language) =>
-      shared.scientists[language].byBirthYear.find((one) => one.slug === slug);
+      site.scientists(language).find((one) => one.slug === slug);
     return {
-      folder: `src/shared/scientists/data/${slug}`,
+      folder: `src/content/scientists/${slug}`,
       references: collect([inLanguage(first)]),
       quotes: quotesOf((language) => inLanguage(language).quotes),
     };
   });
   const church = {
-    folder: "src/shared/church/data",
-    references: collect([shared.churchEvents[first]]),
-    quotes: quotesOf((language) => shared.churchQuotes[language]),
+    folder: "src/content/church",
+    references: collect([site.church(first).events]),
+    quotes: quotesOf((language) => site.church(language).quotes),
   };
   return [...scientists, church];
 }

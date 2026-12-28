@@ -1,11 +1,16 @@
-import { Link, type LinkComponentProps, Outlet } from "@tanstack/react-router";
+import {
+  Link,
+  type LinkComponentProps,
+  Outlet,
+  useLoaderData,
+} from "@tanstack/react-router";
 import { type ReactElement, useRef, useState } from "react";
 
 import { LanguagePicker, LanguageSuggestion } from "@features/language";
 import { useLanguage } from "@i18n";
 import { usePageViewTracking } from "@shared";
 
-import { dictionaries, navEntries } from "./data/index.js";
+import { navEntries } from "./data/index.js";
 import { useCompactNav } from "./hooks.js";
 
 import "./AppLayout.scss";
@@ -45,7 +50,7 @@ function MenuButton({ label, open, onToggle }: MenuButtonProps): ReactElement {
 export function AppLayout(): ReactElement {
   usePageViewTracking();
   const language = useLanguage();
-  const { app } = dictionaries[language];
+  const { app } = useLoaderData({ from: "/$lang" });
   const nav = useRef<HTMLElement>(null);
   const links = useRef<HTMLDivElement>(null);
   const compact = useCompactNav(nav, links);

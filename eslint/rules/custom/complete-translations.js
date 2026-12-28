@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 
-import { unproxiable } from "../../../src/shared/citation/unproxiable.ts";
+import { unproxiable } from "../../../src/domain/reference/unproxiable.ts";
 import { constIn, parseFile, UNKNOWN } from "./static-value.js";
 import { quoteGaps, textGaps } from "./translation-gaps.js";
 

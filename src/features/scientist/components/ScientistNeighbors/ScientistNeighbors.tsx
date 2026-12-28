@@ -5,15 +5,13 @@ import { useLanguage } from "@i18n";
 import {
   fieldColorStyle,
   formatLifespan,
-  type Scientist,
-  useScientists,
-} from "@shared";
+  type ScientistSummary,
+} from "@scientist";
 
-import { useScientistContent } from "../../hooks/index.js";
+import { useNeighbors, useScientistContent } from "../../hooks/index.js";
 import "./ScientistNeighbors.scss";
 
-type ScientistNeighborsProps = { scientist: Scientist };
-type NeighborLinkProps = { scientist: Scientist; direction: string };
+type NeighborLinkProps = { scientist: ScientistSummary; direction: string };
 
 function NeighborLink({
   scientist,
@@ -48,11 +46,9 @@ function NeighborLink({
   );
 }
 
-export function ScientistNeighbors({
-  scientist,
-}: ScientistNeighborsProps): ReactElement {
+export function ScientistNeighbors(): ReactElement {
   const { neighbors } = useScientistContent();
-  const { previous, next } = useScientists().neighbors(scientist);
+  const { previous, next } = useNeighbors();
   return (
     <nav className="scientist-neighbors" aria-labelledby="other-scientists">
       <h2 className="scientist-neighbors__title" id="other-scientists">

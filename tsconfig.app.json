@@ -10,6 +10,10 @@
     "paths": {
       "@shared": ["src/shared/index.ts"],
       "@i18n": ["src/shared/i18n/index.ts"],
+      "@church": ["src/domain/church/index.ts"],
+      "@reference": ["src/domain/reference/index.ts"],
+      "@scientist": ["src/domain/scientist/index.ts"],
+      "@content": ["src/content/index.ts"],
       "@features/*": ["src/features/*/index.ts"],
       "@styles/*": ["src/styles/*"]
     },

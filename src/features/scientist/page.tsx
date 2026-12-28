@@ -6,6 +6,6 @@ import { PaperColumns } from "./components/index.js";
 import "./page.scss";
 
 export function ScientistPage(): ReactElement {
-  const scientist = useLoaderData({ from: "/$lang/catalog/$slug" });
+  const { scientist } = useLoaderData({ from: "/$lang/catalog/$slug" });
   return <PaperColumns scientist={scientist} />;
 }

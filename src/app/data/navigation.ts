@@ -1,8 +1,16 @@
-import { linkOptions } from "@tanstack/react-router";
+import {
+  linkOptions,
+  type LinkOptions,
+  type RegisteredRouter,
+} from "@tanstack/react-router";
 
+import type { AppContent } from "@content";
 import { type Language } from "@i18n";
 
-import type { AppContent, NavEntry } from "./types.js";
+export type NavEntry = {
+  label: string;
+  link: LinkOptions<RegisteredRouter, string, "/">;
+};
 
 export function navEntries(
   { nav }: AppContent,

@@ -1,6 +1,5 @@
 import type { ReactElement } from "react";
 
-import { useChurchEvents } from "@shared";
 import { END, type Frame, type Spine, timeAt } from "../../layout/index.js";
 import {
   Axis,
@@ -9,6 +8,7 @@ import {
   type Select,
   SelectionKind,
 } from "../index.js";
+import { useChurchEvents } from "../../hooks/index.js";
 
 import "./Chart.scss";
 

@@ -12,8 +12,8 @@ import { isUntranslated, positionOf, wordingOn } from "./match.mjs";
 import { writeQuotes } from "./write.mjs";
 
 const app = await loadApp();
-const { shared, i18n } = app;
-const references = referencesOf(shared, i18n.defaultLanguage);
+const { site, i18n } = app;
+const references = referencesOf(site, i18n.defaultLanguage);
 const log = (line) => process.stdout.write(`${line}\n`);
 log(`${references.length} references`);
 
@@ -39,14 +39,14 @@ const machine = await mapLimit(references, 2, async ({ quote }) => {
 const jobs = references.flatMap((reference, index) =>
   i18n.languages
     .filter((language) => language !== machine[index].source)
-    .filter(() => shared.isTranslatable(reference.url))
+    .filter(() => site.isTranslatable(reference.url))
     .map((language) => ({ reference, index, language })),
 );
 const pages = new Map();
 for (const job of jobs) {
   const { url } = job.reference;
   const source = machine[job.index].source;
-  job.page = shared.translatedPageUrl(url, source, job.language);
+  job.page = site.translatedPageUrl(url, source, job.language);
   pages.set(job.page, null);
 }
 log(`${pages.size} translated pages to render`);
@@ -95,7 +95,7 @@ function quotesIn(folder, language) {
   const quotes = new Map();
   for (const reference of folder.references) {
     const from = sources.get(keyOf(reference));
-    if (from === language || !shared.isTranslatable(reference.url)) continue;
+    if (from === language || !site.isTranslatable(reference.url)) continue;
     const wording =
       wordings.get(`${language}\n${keyOf(reference)}`) ??
       listed.get(reference.quote);
@@ -106,7 +106,7 @@ function quotesIn(folder, language) {
 }
 
 const files = [];
-for (const folder of foldersOf(shared, i18n.languages)) {
+for (const folder of foldersOf(site, i18n.languages)) {
   for (const language of i18n.languages) {
     const file = path.join(app.root, folder.folder, `${language}.ts`);
     await writeQuotes(file, quotesIn(folder, language));

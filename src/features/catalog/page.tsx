@@ -1,10 +1,10 @@
 import { type ReactElement, useState } from "react";
 
-import { type Field, useScientists } from "@shared";
+import type { Field } from "@scientist";
 
 import { FieldLegend, ScientistCard } from "./components/index.js";
 
-import { useCatalogContent } from "./hooks/index.js";
+import { useCatalogContent, useScientists } from "./hooks/index.js";
 import "./page.scss";
 
 export function CatalogPage(): ReactElement {

@@ -1,7 +1,6 @@
 import type { ReactElement } from "react";
-import { type LifeEvent, galleryOf } from "@shared";
-
-import type { Reference, Scientist } from "@shared";
+import type { Reference } from "@reference";
+import { type LifeEvent, galleryOf, type Scientist } from "@scientist";
 
 import { storyOf } from "../../data/index.js";
 import {

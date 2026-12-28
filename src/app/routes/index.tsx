@@ -2,8 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { type ReactElement, useEffect } from "react";
 
 import { languageLabel, languages, preferredLanguage } from "@i18n";
-
-import { dictionaries } from "../data/index.js";
+import { siteName } from "@shared";
 
 /**
  * Static hosting can't negotiate languages, so the browser picks: the
@@ -30,7 +29,7 @@ function LanguageRedirect(): ReactElement {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: dictionaries.en.seo.siteName },
+      { title: siteName },
       { name: "robots", content: "noindex, noai, noimageai" },
     ],
   }),

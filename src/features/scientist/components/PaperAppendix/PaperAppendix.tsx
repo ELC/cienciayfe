@@ -1,7 +1,6 @@
 import type { ReactElement } from "react";
-import { type Detail } from "@shared";
-
-import type { Reference } from "@shared";
+import type { Reference } from "@reference";
+import type { Detail } from "@scientist";
 
 import { SectionHeading } from "../index.js";
 

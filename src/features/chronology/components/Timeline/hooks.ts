@@ -8,12 +8,10 @@ import {
   useState,
 } from "react";
 
-import { useLocalized } from "@i18n";
-
-import { people } from "../../data/index.js";
 import {
   type AnimatedNumber,
   prefersReducedMotion,
+  usePeople,
 } from "../../hooks/index.js";
 import {
   horizontalSpine,
@@ -56,7 +54,7 @@ export function usePageScroll(snap: boolean): void {
 /** Lanes are packed for `packScale`; see PACK_SCALE. */
 export function useSpine(input: SpineInput, packScale: number): Spine {
   const { horizontal, width, fit } = input;
-  const lives = useLocalized(people);
+  const lives = usePeople();
   return useMemo(
     () =>
       horizontal

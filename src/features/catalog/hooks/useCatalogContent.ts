@@ -1,8 +1,8 @@
-import { useLocalized } from "@i18n";
+import { useLoaderData } from "@tanstack/react-router";
 
-import { catalogContent, type CatalogContent } from "../data/index.js";
+import type { CatalogContent } from "@content";
 
 /** This feature's words in the current page's language. */
 export function useCatalogContent(): CatalogContent {
-  return useLocalized(catalogContent);
+  return useLoaderData({ from: "/$lang/catalog/" }).text;
 }

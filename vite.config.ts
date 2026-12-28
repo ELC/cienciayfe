@@ -6,11 +6,29 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, type PluginOption } from "vite";
 
 import { type Language, languages } from "./src/shared/i18n/language.ts";
+import { scientistIndex } from "./vite/index.ts";
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
+/** Each barrel's alias; `@features/<name>` is added below. */
+const aliases: Record<string, string> = Object.fromEntries(
+  Object.entries({
+    "@shared": "src/shared/index.ts",
+    "@i18n": "src/shared/i18n/index.ts",
+    "@church": "src/domain/church/index.ts",
+    "@reference": "src/domain/reference/index.ts",
+    "@scientist": "src/domain/scientist/index.ts",
+    "@content": "src/content/index.ts",
+    "@styles": "src/styles",
+  }).map(([alias, file]) => [alias, path.join(projectRoot, file)]),
+);
+
 const siteOrigin = "https://elc.github.io";
 const base = process.env.VITE_BASE ?? "/";
+
+const define = {
+  "import.meta.env.VITE_SITE_ORIGIN": JSON.stringify(siteOrigin),
+};
 
 type SitemapOptions = { exclude: boolean };
 type PrerenderPage = { path: string; sitemap?: SitemapOptions };
@@ -57,9 +75,7 @@ function startPlugin(build: boolean): PluginOption {
 
 export default defineConfig(({ command }) => ({
   base,
-  define: {
-    "import.meta.env.VITE_SITE_ORIGIN": JSON.stringify(siteOrigin),
-  },
+  define,
   resolve: {
     // One alias per feature, so each route loads only its own feature.
     alias: [
@@ -67,16 +83,15 @@ export default defineConfig(({ command }) => ({
         find: /^@features\/([a-z-]+)$/,
         replacement: path.join(projectRoot, "src/features/$1/index.ts"),
       },
-      {
-        find: "@shared",
-        replacement: path.join(projectRoot, "src/shared/index.ts"),
-      },
-      {
-        find: "@i18n",
-        replacement: path.join(projectRoot, "src/shared/i18n/index.ts"),
-      },
-      { find: "@styles", replacement: path.join(projectRoot, "src/styles") },
+      ...Object.entries(aliases).map(([find, replacement]) => ({
+        find,
+        replacement,
+      })),
     ],
   },
-  plugins: [startPlugin(command === "build"), react()],
+  plugins: [
+    scientistIndex({ root: projectRoot, alias: aliases, define, languages }),
+    startPlugin(command === "build"),
+    react(),
+  ],
 }));

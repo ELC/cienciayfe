@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import type { LifeEvent } from "@shared";
+import type { LifeEvent } from "@scientist";
 
 import type { LifeSelection } from "../index.js";
 

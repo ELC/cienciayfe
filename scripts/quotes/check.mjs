@@ -9,8 +9,8 @@ import { fragmentForm } from "./text.mjs";
 import { loadApp, mapLimit, referencesOf } from "./load.mjs";
 
 const marker = "#:~:text=";
-const { shared, i18n, close } = await loadApp();
-const references = referencesOf(shared, i18n.defaultLanguage);
+const { site, i18n, close } = await loadApp();
+const references = referencesOf(site, i18n.defaultLanguage);
 const log = (line) => process.stdout.write(`${line}\n`);
 
 /** How the link highlights: on the source, or on Google's translated page. */
@@ -21,7 +21,7 @@ function kindOf(reference, page, text) {
 
 const links = references.flatMap((reference) =>
   i18n.languages.map((language) => {
-    const url = shared.citationUrl(reference, language);
+    const url = site.citationUrl(reference, language);
     const [page, fragment] = url.split(marker);
     const text = decodeURIComponent(fragment);
     const kind = kindOf(reference, page, text);

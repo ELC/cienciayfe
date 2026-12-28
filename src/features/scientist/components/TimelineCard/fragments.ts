@@ -1,4 +1,4 @@
-import { type LifeEvent, LifeEventKind } from "@shared";
+import { type LifeEvent, LifeEventKind } from "@scientist";
 
 const kindFragments: Record<LifeEventKind, string> = {
   [LifeEventKind.Born]: "birth",
