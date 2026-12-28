@@ -5,19 +5,25 @@
 - `src/app/`: app shell only. It owns every URL: the TanStack Router file-based
   routes (`src/app/routes/`, one file per URL, e.g. `$lang/catalog/$slug.tsx`;
   the Vite plugin generates `routeTree.gen.ts`, which is committed and never
-  edited by hand), the layout that places the widgets, and the catch-all
-  redirect. No pages. Each route's `loader` loads, through `@content`, only what
-  its page shows, in the page's language; the page reads it with
-  `useLoaderData`.
+  edited by hand), the layout that places the widgets and orders the nav links,
+  and the catch-all redirect. No pages and no loading: a route file is wiring,
+  `createFileRoute(id)({ ...homeRoute, component: HomePage })`. Components stay
+  named in the route file so the router can split them into their own chunk.
 - `src/features/<name>/`: one folder per feature (one routed page each).
-  `index.ts` exports its page component; re-export it from
-  `src/features/index.ts` and add a route file for it in `src/app/routes/`.
-  Routes import a feature through its own alias (`@features/catalog`), never the
-  `src/features/index.ts` barrel, so each route's chunk holds only its feature.
+  `index.ts` exports its page component and what its `route.ts` exports;
+  re-export the page from `src/features/index.ts` and add a route file for it in
+  `src/app/routes/`. Routes import a feature through its own alias
+  (`@features/catalog`), never the `src/features/index.ts` barrel, so each
+  route's chunk holds only its feature.
 - Every feature has `page.tsx` and `page.scss` at its root: the page that
   composes the feature's components. The feature's `index.ts` imports only root
   files (`./page.js`), never from subfolders. Both are enforced by ESLint
   (`local/require-files` and `no-restricted-imports`).
+- A feature's `route.ts` owns its page's data: `<feature>Route` (`loader`,
+  loading through `@content` only what the page shows, in its language, and
+  `head`, through `@seo`) and, if the page is in the site nav, `<feature>Nav`
+  (its link; the label is the `nav` in its text). Its components read the
+  loader's data through one hook, `use<Feature>Page()`.
 - `src/widgets/<name>/`: pieces of the shell with real behavior but no page
   (`language`: the picker and suggestion; `navigation`: the site nav). They
   follow the feature rules, except they have no `page.tsx` and their `index.ts`
@@ -32,15 +38,20 @@
 - `src/content/` (`@content`): everything written, in TypeScript files:
   scientists (`scientists/<slug>/facts.ts` plus one `<language>.ts` each),
   church events, enum labels (`labels/`) and each feature's interface text
-  (`ui/<feature>/`, with its schema in `types.ts`). Folders are discovered with
-  `import.meta.glob` and loaded per language on demand; the barrel exports only
-  loaders and types. Adding a scientist is adding a folder. The
-  `virtual:scientist-index` Vite plugin (`vite/`) builds the summaries lists
-  show and checks all content at build time. `all.ts` files load everything at
-  once, for that plugin and `scripts/` only.
+  (`ui/<feature>/`, with its schema in `types.ts`), including its page `meta`
+  and nav labels (`nav`). The `nav-labels` Vite plugin projects every feature's
+  `nav` into `ui/navigation/*.gen.ts` (one file per language, plus `ids.gen.ts`
+  typing the link ids), committed and never edited by hand, like the route tree.
+  Folders are discovered with `import.meta.glob` and loaded per language on
+  demand; the barrel exports only loaders and types. Adding a scientist is
+  adding a folder. The `virtual:scientist-index` Vite plugin (`vite/`) builds
+  the summaries lists show and checks all content at build time. `all.ts` files
+  load everything at once, for that plugin and `scripts/` only.
 - `src/shared/`: generic cross-feature code, imported only through the `@shared`
   barrel, except language code (`src/shared/i18n/`), which has its own `@i18n`
-  barrel so language-related imports stand apart.
+  barrel so language-related imports stand apart, and page heads
+  (`src/shared/seo/`, `@seo`): title, canonical URL, language alternates and
+  social previews, from a page's meta and its route match.
 - Non-text feature data (seed lists, derived structures) lives in a `data/`
   subfolder of its feature, not next to components. Text goes in `@content`.
 - Feature components live in `components/<Name>/` (one folder per component with
