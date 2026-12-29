@@ -1,31 +1,34 @@
-import { type ReactElement, useState } from "react";
+import type { ReactElement } from "react";
 
-import type { Field } from "@scientist";
+import { FieldLegend, ScientistCard, SearchBox } from "./components/index.js";
 
-import { FieldLegend, ScientistCard } from "./components/index.js";
-
-import { useCatalogPage } from "./hooks/index.js";
+import { useCatalogFilters, useCatalogPage } from "./hooks/index.js";
 import "./page.scss";
 
 export function CatalogPage(): ReactElement {
-  const [selectedField, setSelectedField] = useState<Field | null>(null);
-  const { scientists, text: content } = useCatalogPage();
+  const { text: content } = useCatalogPage();
+  const filters = useCatalogFilters();
 
-  const visible =
-    selectedField === null
-      ? scientists.byBirthYear
-      : scientists.byField(selectedField);
-  const cards = visible.map((scientist) => (
+  const cards = filters.results.map(({ scientist, matches }) => (
     <li key={scientist.slug}>
-      <ScientistCard scientist={scientist} />
+      <ScientistCard scientist={scientist} dimmed={!matches} />
     </li>
   ));
+  const empty = filters.hasMatches ? null : (
+    <p className="catalog-page__empty" role="status">
+      {content.search.empty}
+    </p>
+  );
 
   return (
     <section className="page page--wide">
       <p className="page__kicker">{content.kicker}</p>
       <h1 className="page__title">{content.title}</h1>
-      <FieldLegend selected={selectedField} onChange={setSelectedField} />
+      <div className="catalog-page__toolbar">
+        <SearchBox value={filters.typed} onChange={filters.search} />
+        <FieldLegend selected={filters.field} onChange={filters.pickField} />
+      </div>
+      {empty}
       <ul className="catalog-page__grid">{cards}</ul>
     </section>
   );

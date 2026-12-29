@@ -11,7 +11,8 @@ import {
 import { useCatalogPage } from "../../hooks/index.js";
 import "./ScientistCard.scss";
 
-type ScientistCardProps = { scientist: ScientistSummary };
+/** `dimmed`: shown faded, for a scientist the search doesn't match. */
+type ScientistCardProps = { scientist: ScientistSummary; dimmed?: boolean };
 
 type CardBackProps = { scientist: ScientistSummary; years: string };
 
@@ -35,12 +36,16 @@ function CardBack({ scientist, years }: CardBackProps): ReactElement {
   );
 }
 
-export function ScientistCard({ scientist }: ScientistCardProps): ReactElement {
+export function ScientistCard({
+  scientist,
+  dimmed = false,
+}: ScientistCardProps): ReactElement {
   const language = useLanguage();
   const unverifiedClass = scientist.editorial.verified
     ? ""
     : " scientist-card--unverified";
-  const cardClass = `scientist-card${unverifiedClass}`;
+  const dimmedClass = dimmed ? " scientist-card--dimmed" : "";
+  const cardClass = `scientist-card${unverifiedClass}${dimmedClass}`;
   const cardStyle = {
     ...fieldColorStyle(scientist.personal.field),
     viewTransitionName: `scientist-${scientist.slug}`,

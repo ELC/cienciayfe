@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactElement } from "react";
-import { flushSync } from "react-dom";
 
 import { Field, fieldColorStyle } from "@scientist";
 
@@ -8,14 +7,6 @@ import "./FieldLegend.scss";
 
 const allFields = Object.values(Field);
 const legendStyle = { "--n": allFields.length } as CSSProperties;
-
-function withViewTransition(update: () => void): void {
-  if (!document.startViewTransition) {
-    update();
-    return;
-  }
-  document.startViewTransition(() => flushSync(update));
-}
 
 type FieldLegendProps = {
   selected: Field | null;
@@ -33,8 +24,7 @@ export function FieldLegend({
     const dimmedClass =
       selected !== null && !isSelected ? " field-legend__item--dimmed" : "";
     const itemClass = `field-legend__item${selectedClass}${dimmedClass}`;
-    const handleClick = (): void =>
-      withViewTransition(() => onChange(isSelected ? null : field));
+    const handleClick = (): void => onChange(isSelected ? null : field);
 
     return (
       <li key={field}>

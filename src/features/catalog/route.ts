@@ -2,11 +2,14 @@ import { linkOptions, redirect } from "@tanstack/react-router";
 
 import { loadLabels, loadSummaries, loadText, type NavLink } from "@content";
 import { languageOf } from "@i18n";
-import { ScientistCollection } from "@scientist";
+import { Field, ScientistCollection } from "@scientist";
 import { headFrom, type LanguageParams } from "@seo";
 import { siteName } from "@shared";
 
 type LoaderContext = { params: LanguageParams };
+
+const allFields: readonly unknown[] = Object.values(Field);
+const isField = (value: unknown): value is Field => allFields.includes(value);
 
 async function loader({ params }: LoaderContext) {
   const language = languageOf(params.lang);
@@ -20,7 +23,19 @@ async function loader({ params }: LoaderContext) {
 
 export type CatalogPageData = Awaited<ReturnType<typeof loader>>;
 
+/** The search box's text and the picked field, kept in the URL. */
+export type CatalogSearch = { q?: string; field?: Field };
+
+function validateSearch(search: Record<string, unknown>): CatalogSearch {
+  const { q, field } = search;
+  return {
+    ...(typeof q === "string" && q !== "" ? { q } : {}),
+    ...(isField(field) ? { field } : {}),
+  };
+}
+
 export const catalogRoute = {
+  validateSearch,
   loader,
   head: headFrom((data: CatalogPageData) => data.text.meta),
 };

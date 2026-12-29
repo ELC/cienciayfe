@@ -9,6 +9,7 @@ export const CatalogContentSchema = z.strictObject({
   title: text,
   legendLabel: text,
   cardMore: text,
+  search: z.strictObject({ label: text, empty: text, clear: text }),
 });
 
 export type CatalogContent = z.infer<typeof CatalogContentSchema>;

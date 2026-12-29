@@ -12,4 +12,9 @@ export const es: CatalogContent = {
   title: "Científicos",
   legendLabel: "Filtrar por campo",
   cardMore: "Conocer su historia →",
+  search: {
+    label: "Buscar científico por nombre",
+    empty: "Ningún científico coincide con tu búsqueda.",
+    clear: "Borrar búsqueda",
+  },
 };

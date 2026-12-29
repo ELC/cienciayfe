@@ -12,4 +12,9 @@ export const en: CatalogContent = {
   title: "Scientists",
   legendLabel: "Filter by field",
   cardMore: "Read their story →",
+  search: {
+    label: "Search scientist by name",
+    empty: "No scientist matches your search.",
+    clear: "Clear search",
+  },
 };
