@@ -10,15 +10,21 @@ import type {
 
 export const MAX_HOOK_LENGTH = 120;
 
+/** What every list item has, whether a full scientist or a summary. */
+export type ListedScientist = Pick<
+  Scientist,
+  "slug" | "personal" | "editorial"
+>;
+
 /** A field's name per Field, in one language. */
 export type FieldLabels = Record<Field, string>;
 
-export function formatLifespan(scientist: ScientistSummary): string {
+export function formatLifespan(scientist: ListedScientist): string {
   return `${scientist.personal.born}–${scientist.personal.died ?? ""}`;
 }
 
 export function formatLifespanAndField(
-  scientist: ScientistSummary,
+  scientist: ListedScientist,
   fields: FieldLabels,
 ): string {
   const field = fields[scientist.personal.field];
@@ -38,7 +44,11 @@ export function galleryOf(
   return scientist.gallery[`${event.year}-${event.kind}`] ?? [];
 }
 
-export function summaryOf(scientist: Scientist): ScientistSummary {
+/** `names`: the scientist's name in every language. */
+export function summaryOf(
+  scientist: Scientist,
+  names: string[],
+): ScientistSummary {
   const { slug, personal, editorial } = scientist;
-  return { slug, personal, editorial };
+  return { slug, personal, editorial, names };
 }

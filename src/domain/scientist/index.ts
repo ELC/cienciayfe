@@ -17,6 +17,7 @@ export {
   formatLifespan,
   formatLifespanAndField,
   galleryOf,
+  type ListedScientist,
   MAX_HOOK_LENGTH,
   summaryOf,
 } from "./scientist.js";

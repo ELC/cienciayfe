@@ -1,4 +1,4 @@
-import { type Language, localize, type Localized } from "@i18n";
+import { type Language, languages, localize, type Localized } from "@i18n";
 import {
   type Scientist,
   type ScientistFacts,
@@ -38,5 +38,15 @@ export function allScientists(language: Language): Scientist[] {
 
 /** The scientist index: what lists show, per language. */
 export function scientistSummaries(): Localized<ScientistSummary[]> {
-  return localize((language) => allScientists(language).map(summaryOf));
+  const names: Record<string, string[]> = {};
+  for (const language of languages) {
+    for (const scientist of allScientists(language)) {
+      (names[scientist.slug] ??= []).push(scientist.personal.name);
+    }
+  }
+  return localize((language) =>
+    allScientists(language).map((scientist) =>
+      summaryOf(scientist, names[scientist.slug]),
+    ),
+  );
 }

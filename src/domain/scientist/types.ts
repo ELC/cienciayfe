@@ -125,6 +125,9 @@ export const ScientistSummarySchema = ScientistSchema.pick({
   slug: true,
   personal: true,
   editorial: true,
+}).extend({
+  /** The scientist's name in every language, for searching by any of them. */
+  names: z.array(text).min(1),
 });
 
 export type ScientistSummary = z.infer<typeof ScientistSummarySchema>;
