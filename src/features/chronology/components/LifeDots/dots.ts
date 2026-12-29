@@ -33,17 +33,15 @@ function dotStyle(
   circle: Circle,
   event: LifeEvent,
 ): CSSProperties {
-  const { scale, horizontal } = track.frame;
+  const { scale } = track.frame;
   const time = timeAt(scale, event.year);
   const offset = timeAt(scale, circle.cluster.year) - time;
   const box = { time, cross: lifeCentre(track), length: 0, size: 0 };
   return {
-    ...boxStyle(box, horizontal),
+    ...boxStyle(box),
     width: circle.size,
     height: circle.size,
-    translate: horizontal
-      ? `calc(${offset}px - 50%) -50%`
-      : `-50% calc(${offset}px - 50%)`,
+    translate: `-50% calc(${offset}px - 50%)`,
   };
 }
 

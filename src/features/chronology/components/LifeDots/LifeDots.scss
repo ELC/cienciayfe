@@ -8,8 +8,26 @@
   border: 2px solid;
   border-radius: 50%;
   transition-timing-function: ease-in-out;
-  transition-duration: 400ms;
-  transition-property: var(--cross), translate, width, height, opacity;
+  transition-duration: var(--glide, var(--duration-slow));
+  transition-property: var(--cross), translate, width, height, opacity, filter;
+
+  /* The group size, scaled to the circle through container units. */
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+
+  &__count {
+    font-family: var(--font-family-numeric);
+    font-size: 62cqi;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-text);
+    pointer-events: none;
+  }
+
+  &--dimmed {
+    filter: grayscale(1);
+  }
 
   &--merged {
     pointer-events: none;

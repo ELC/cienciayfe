@@ -4,6 +4,7 @@
   padding: 0;
   cursor: pointer;
   border: 0;
+  transition: opacity var(--duration-slow) ease-in-out;
 
   &::before,
   &::after {
@@ -25,24 +26,29 @@
     left: calc(100% - 8px);
   }
 
-  &--horizontal {
-    &::before,
-    &::after {
-      left: 50%;
-    }
-
-    &::before {
-      top: 8px;
-    }
-
-    &::after {
-      top: calc(100% - 8px);
-    }
+  /* The group size, in a larger diamond over the end diamond. */
+  &__count {
+    position: absolute;
+    top: 50%;
+    left: calc(100% - 8px);
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    aspect-ratio: 1;
+    font-family: var(--font-family-numeric);
+    font-size: var(--font-size-xsmall);
+    font-weight: 700;
+    color: var(--color-bg);
+    background: var(--color-accent);
+    translate: -50% -50%;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   }
 
   &--line {
-    background: linear-gradient(var(--color-accent), var(--color-accent))
-      center / 100% 3px no-repeat;
+    /* From one diamond's centre to the other's, never past them. */
+    background: linear-gradient(var(--color-accent), var(--color-accent)) 8px
+      center / calc(100% - 16px) 3px no-repeat;
     opacity: 0.55;
 
     &:hover,
@@ -51,21 +57,18 @@
     }
   }
 
-  &--line.church-mark--horizontal {
-    background-size: 3px 100%;
-  }
-
   &--band {
     background: color-mix(in srgb, var(--color-accent) 12%, transparent);
-
-    &::before,
-    &::after {
-      opacity: 0.55;
-    }
 
     &:hover,
     &:focus-visible {
       background: color-mix(in srgb, var(--color-accent) 22%, transparent);
     }
+  }
+
+  /* Hidden while it belongs to a group; the group's first mark stands in. */
+  &--merged {
+    pointer-events: none;
+    opacity: 0;
   }
 }

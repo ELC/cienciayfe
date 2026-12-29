@@ -4,7 +4,10 @@
   &__tail,
   &__label {
     position: absolute;
-    transition: var(--cross) 400ms ease-in-out;
+    transition:
+      var(--cross) var(--glide, var(--duration-slow)) ease-in-out,
+      opacity var(--duration-slow) ease-in-out,
+      filter var(--duration-slow) ease-in-out;
   }
 
   &__bar {
@@ -13,20 +16,31 @@
   }
 
   &__tail {
+    border-left: 2px dashed currentcolor;
     opacity: 0.6;
-
-    &--vertical {
-      border-left: 2px dashed currentcolor;
-    }
-
-    &--horizontal {
-      border-top: 2px dashed currentcolor;
-    }
   }
 
   &__label {
     z-index: 4;
     pointer-events: none;
+    transition:
+      var(--cross) var(--glide, var(--duration-slow)) ease-in-out,
+      opacity var(--duration-slow) ease-in-out,
+      filter var(--duration-slow) ease-in-out,
+      scale 200ms ease-in-out;
+
+    /* Hovering or focusing one of the life's circles. */
+    &--lifted {
+      z-index: 7;
+      scale: 1.6;
+    }
+  }
+
+  /* Another life is selected: drained of colour, opacity untouched. */
+  &__bar--dimmed,
+  &__tail--dimmed,
+  &__label--dimmed {
+    filter: grayscale(1);
   }
 
   &__portrait {
@@ -40,22 +54,17 @@
 
   &__name {
     position: absolute;
-    bottom: calc(100% + 1px);
-    left: 0;
-    font-size: var(--font-size-small);
-    color: var(--color-text);
-    white-space: nowrap;
-    text-shadow: 0 0 3px var(--color-bg);
-  }
-
-  &__label--vertical &__name {
     bottom: calc(100% + 1px + var(--name-row) * 17px);
     left: 50%;
     z-index: 6;
     padding-inline: 2px;
+    font-size: var(--font-size-small);
     line-height: 17px;
+    color: var(--color-text);
+    white-space: nowrap;
     background: var(--color-bg);
     border-radius: 3px;
+    text-shadow: 0 0 3px var(--color-bg);
     transform: translateX(calc(-50% + var(--name-shift)));
   }
 }

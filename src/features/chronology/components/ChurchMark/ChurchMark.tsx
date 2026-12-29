@@ -4,6 +4,8 @@ import type { ChurchEvent } from "@church";
 import {
   boxStyle,
   type Frame,
+  type Grouped,
+  MARK_INSET,
   MIN_SPAN_PX,
   timeAt,
 } from "../../layout/index.js";
@@ -16,11 +18,7 @@ const LINE = 17;
 /** The chart's frame and its full width across the axis. */
 export type Band = { frame: Frame; crossLength: number };
 
-type ChurchMarkProps = {
-  event: ChurchEvent;
-  band: Band;
-  onClick: () => void;
-};
+type ChurchMarkProps = { member: Grouped; band: Band; onClick: () => void };
 
 function markStyle(event: ChurchEvent, band: Band): CSSProperties {
   const { frame, crossLength } = band;
@@ -35,30 +33,43 @@ function markStyle(event: ChurchEvent, band: Band): CSSProperties {
             (event.end - event.start) * frame.scale,
           ),
         };
-  return boxStyle({ ...box, cross: 0, size: crossLength }, frame.horizontal);
+  const across = { cross: MARK_INSET, size: crossLength - 2 * MARK_INSET };
+  return boxStyle({ ...box, ...across });
 }
 
-/** A church milestone across the whole chart: a line, or a band if it spans
- * years, with a diamond at each end. */
+/**
+ * A church milestone across the whole chart: a line, or a band if it spans
+ * years, with a diamond at each end. The first of a group of close
+ * milestones shows how many it holds; the others fade out.
+ */
 export function ChurchMark({
-  event,
+  member,
   band,
   onClick,
 }: ChurchMarkProps): ReactElement {
+  const { event, group, merged } = member;
   const kind = event.end === undefined ? "line" : "band";
   const className = [
     "church-mark",
     `church-mark--${kind}`,
-    band.frame.horizontal ? "church-mark--horizontal" : "",
+    merged ? "church-mark--merged" : "",
   ].join(" ");
+  const count = group.length;
+  const label = count > 1 ? `${event.title} (+${count - 1})` : event.title;
   return (
     <button
       type="button"
       className={className}
       style={markStyle(event, band)}
-      aria-label={event.title}
-      title={event.title}
+      aria-label={label}
+      aria-hidden={merged || undefined}
+      tabIndex={merged ? -1 : undefined}
+      title={label}
       onClick={onClick}
-    />
+    >
+      {count > 1 && !merged && (
+        <span className="church-mark__count">{count}</span>
+      )}
+    </button>
   );
 }

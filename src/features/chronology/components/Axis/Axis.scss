@@ -14,13 +14,5 @@
     text-align: center;
     background: var(--color-bg);
     transform: translateY(-50%);
-
-    &--horizontal {
-      display: grid;
-      place-items: center;
-      width: 2.5rem;
-      padding: 0;
-      transform: translateX(-50%);
-    }
   }
 }

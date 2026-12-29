@@ -13,23 +13,21 @@ type AxisProps = { frame: Frame; place: AxisPlace };
 
 function tickStyle(frame: Frame, cross: number, year: number): CSSProperties {
   const time = timeAt(frame.scale, year);
-  const across = cross - LABEL / 2;
-  return frame.horizontal
-    ? { left: time, top: across }
-    : { top: time, left: across, width: LABEL };
+  return { top: time, left: cross - LABEL / 2, width: LABEL };
 }
 
 /** The central line and its year labels. */
 export function Axis({ frame, place }: AxisProps): ReactElement {
-  const tickClass = `axis__tick ${frame.horizontal ? "axis__tick--horizontal" : ""}`;
-  const line = boxStyle(
-    { time: 0, cross: place.cross - 1, length: place.length, size: 2 },
-    frame.horizontal,
-  );
+  const line = boxStyle({
+    time: 0,
+    cross: place.cross - 1,
+    length: place.length,
+    size: 2,
+  });
   const ticks = tickYears(frame.scale).map((year) => (
     <span
       key={year}
-      className={tickClass}
+      className="axis__tick"
       style={tickStyle(frame, place.cross, year)}
     >
       {year}

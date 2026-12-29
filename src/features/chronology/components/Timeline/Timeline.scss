@@ -1,39 +1,38 @@
 /* --cross is the property lives move along when their lane changes. */
 .timeline {
+  --cross: left;
+
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
+  overflow-x: clip;
   overflow-anchor: none;
 
-  &--horizontal {
-    --cross: top;
-
-    display: grid;
-    grid-template-rows: minmax(0, 1fr);
-    align-items: center;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+  /* --glide is how long lives take to move; none while resizing. */
+  &--resizing {
+    --glide: 0ms;
   }
 
-  &--vertical {
-    --cross: left;
-
-    padding-bottom: calc(65vh - var(--space-32));
-    overflow-x: clip;
+  /* Wide screens always reserve a column for the panel or its hints. */
+  &--docked {
+    grid-template-columns: minmax(0, 1fr) min(44rem, 45%);
   }
 
   &__scroller {
     position: relative;
   }
 
-  &--horizontal &__scroller {
-    max-height: 100%;
-    padding-inline-end: 50%;
-    overflow-x: auto;
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
+  /* Sits after the chart and sticks to the window's bottom edge, so the zoom
+   * controls stay put however the page scrolls, as the zoom shifts it. */
+  &__controls {
+    position: sticky;
+    bottom: 5rem;
+    z-index: 30;
+    display: grid;
+    justify-items: end;
+    padding-inline: var(--space-4) var(--space-16);
+    pointer-events: none;
   }
 }
 

@@ -1,3 +1,4 @@
+import type { Reference } from "@reference";
 import {
   type Field,
   type LifeEvent,
@@ -17,6 +18,8 @@ export type Person = {
   portrait: string;
   field: Field;
   events: LifeEvent[];
+  /** The denomination's source, numbered first among the life's notes. */
+  lead: Reference;
   /** Slugs this person's stories mention, or that mention them. */
   links: string[];
 };
@@ -46,6 +49,7 @@ export function peopleOf(scientists: readonly Scientist[]): Person[] {
       portrait: scientist.personal.portrait.src,
       field: scientist.personal.field,
       events: scientist.life,
+      lead: scientist.epilogue.denomination.reference,
       links: [],
     }),
   );

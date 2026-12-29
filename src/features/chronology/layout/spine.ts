@@ -3,14 +3,12 @@ import type { LabelBox } from "./areas.js";
 import {
   AXIS_GAP,
   CLEARANCE_PX,
-  EDGE_PAD,
+  HOVER_SCALE,
   NAME_HEIGHT,
-  NAME_ROOM,
   PORTRAIT,
 } from "./constants.js";
 import { clamp, nameWidth, tickYears } from "./geometry.js";
 import { laneCount, type Placed, spineCross } from "./lanes.js";
-import { packLanes } from "./packLanes.js";
 import { packWithLabels } from "./packWithLabels.js";
 
 /** Lives placed on lanes either side of a central axis. */
@@ -29,27 +27,6 @@ type Packed = { placed: Placed[]; laneSize: number };
 const TICK_HALF = 18;
 const MAX_PASSES = 6;
 
-/** Lanes stretch to fill `fitHeight`, names sit along them. */
-export function horizontalSpine(
-  people: Person[],
-  packScale: number,
-  fitHeight: number,
-): Spine {
-  const room = Math.max(NAME_ROOM, PORTRAIT + CLEARANCE_PX);
-  const placed = packLanes(people, Math.ceil(room / packScale) + 1);
-  const perSide = Math.ceil(laneCount(placed) / 2);
-  const inset = AXIS_GAP + 4 + EDGE_PAD;
-  const laneSize = clamp((fitHeight / 2 - inset) / perSide, 36, 140);
-  const half = perSide * laneSize + inset;
-  return {
-    placed,
-    laneSize,
-    laneCross: spineCross(half, laneSize, AXIS_GAP),
-    crossLength: 2 * half,
-    axisCross: half,
-  };
-}
-
 function labelBox(size: number, half: number, packScale: number): LabelBox {
   const portrait = clamp(size - 3, 10, PORTRAIT);
   const centre = spineCross(0, size, AXIS_GAP);
@@ -58,8 +35,8 @@ function labelBox(size: number, half: number, packScale: number): LabelBox {
     laneWidth: size,
     nameHalf: (person) => nameWidth(person.short) / 2,
     years: {
-      name: NAME_HEIGHT / packScale,
-      portrait: portrait / 2 / packScale,
+      name: (NAME_HEIGHT * HOVER_SCALE) / packScale,
+      portrait: (portrait * HOVER_SCALE) / 2 / packScale,
       clearance: CLEARANCE_PX / packScale,
     },
     clearancePx: 3,

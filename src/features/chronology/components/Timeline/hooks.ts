@@ -1,6 +1,5 @@
 import {
   type RefObject,
-  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -8,95 +7,72 @@ import {
   useState,
 } from "react";
 
+import { type AnimatedNumber, useChronologyPage } from "../../hooks/index.js";
 import {
-  type AnimatedNumber,
-  prefersReducedMotion,
-  useChronologyPage,
-} from "../../hooks/index.js";
-import {
-  horizontalSpine,
   PAD,
   type Spine,
   START,
   timeAt,
   verticalSpine,
 } from "../../layout/index.js";
-import type { Panel, Select, Selection } from "../index.js";
 
-/** Share of the viewport height where the vertical chart is read. */
+/** Share of the viewport height where the chart is read. */
 const READING_LINE = 0.35;
 
-export type SpineInput = { horizontal: boolean; width: number; fit: number };
+/** Quiet time after the last width change before lives glide again. */
+const RESIZE_SETTLE_MS = 150;
 
-export type SelectionState = {
-  selection: Selection | null;
-  select: Select;
-  panel: Panel;
-};
-
-/** Hides the page scrollbar and, when horizontal, snaps to the chart. */
-export function usePageScroll(snap: boolean): void {
+/** Hides the page scrollbar while the timeline is shown. */
+export function usePageScroll(): void {
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add("timeline-page");
-    if (snap) {
-      root.style.scrollSnapType = "y mandatory";
-      document.body.style.scrollSnapAlign = "start";
-    }
-    return () => {
-      root.classList.remove("timeline-page");
-      root.style.scrollSnapType = "";
-      document.body.style.scrollSnapAlign = "";
-    };
-  }, [snap]);
+    return () => root.classList.remove("timeline-page");
+  }, []);
+}
+
+/** True while the width changes, so lives follow the axis without gliding. */
+export function useResizing(width: number): boolean {
+  const [resizing, setResizing] = useState(false);
+  const previous = useRef(width);
+  useLayoutEffect(() => {
+    if (previous.current === width) return;
+    previous.current = width;
+    setResizing(true);
+    const timer = setTimeout(() => setResizing(false), RESIZE_SETTLE_MS);
+    return () => clearTimeout(timer);
+  }, [width]);
+  return resizing;
 }
 
 /** Lanes are packed for `packScale`; see PACK_SCALE. */
-export function useSpine(input: SpineInput, packScale: number): Spine {
-  const { horizontal, width, fit } = input;
+export function useSpine(width: number, packScale: number): Spine {
   const { people: lives } = useChronologyPage();
   return useMemo(
-    () =>
-      horizontal
-        ? horizontalSpine(lives, packScale, fit)
-        : verticalSpine(lives, packScale, width),
-    [lives, horizontal, width, fit, packScale],
+    () => verticalSpine(lives, packScale, width),
+    [lives, width, packScale],
   );
 }
 
-export function useSelection(): SelectionState {
-  const [selection, setSelection] = useState<Selection | null>(null);
-  const [closing, setClosing] = useState(false);
-  const onClose = useCallback((): void => {
-    if (prefersReducedMotion()) setSelection(null);
-    else setClosing(true);
-  }, []);
-  const onClosed = useCallback((): void => {
-    setClosing(false);
-    setSelection(null);
-  }, []);
-  const select = (next: Selection): void => {
-    if (selection?.id === next.id && !closing) {
-      onClose();
-      return;
-    }
-    setClosing(false);
-    setSelection(next);
-  };
-  return { selection, select, panel: { closing, onClose, onClosed } };
+/** Offset along the time axis currently at the reading line, in px. */
+function readingOffset(element: HTMLElement): number {
+  return (
+    window.innerHeight * READING_LINE - element.getBoundingClientRect().top
+  );
 }
 
-/** Offset along the time axis currently at the reading line, in px. */
-function readingOffset(element: HTMLElement, horizontal: boolean): number {
-  return horizontal
-    ? element.scrollLeft + element.clientWidth / 2
-    : window.innerHeight * READING_LINE - element.getBoundingClientRect().top;
+/** The page scroll after moving by `delta`, never above the chart's top (the
+ * page's heading would show) or past the end of its column. */
+function withinTimeline(element: HTMLElement, delta: number): number {
+  const box = element.getBoundingClientRect();
+  const first = window.scrollY + box.top;
+  const last = Math.max(first, first + box.height - window.innerHeight);
+  return Math.min(Math.max(window.scrollY + delta, first), last);
 }
 
 /** Keeps the year at the reading line in place while zooming. */
 export function useZoomAnchor(
   scroller: RefObject<HTMLElement | null>,
-  horizontal: boolean,
   zoom: AnimatedNumber,
 ): void {
   const { value: scale, animating } = zoom;
@@ -106,22 +82,18 @@ export function useZoomAnchor(
     const element = scroller.current;
     if (!element || animating) return;
     const update = (): void => {
-      anchor.current =
-        START + (readingOffset(element, horizontal) - PAD) / scale;
+      anchor.current = START + (readingOffset(element) - PAD) / scale;
     };
     update();
-    const target = horizontal ? element : window;
-    target.addEventListener("scroll", update, { passive: true });
-    return () => target.removeEventListener("scroll", update);
-  }, [scroller, horizontal, scale, animating]);
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [scroller, scale, animating]);
   useLayoutEffect(() => {
     const element = scroller.current;
     if (previous.current === scale || !element || anchor.current === null)
       return;
     previous.current = scale;
-    const delta =
-      timeAt(scale, anchor.current) - readingOffset(element, horizontal);
-    if (horizontal) element.scrollBy({ left: delta });
-    else window.scrollBy({ top: delta });
-  }, [scroller, horizontal, scale]);
+    const delta = timeAt(scale, anchor.current) - readingOffset(element);
+    window.scrollTo({ top: withinTimeline(element, delta) });
+  }, [scroller, scale]);
 }

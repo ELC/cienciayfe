@@ -1,10 +1,8 @@
+/* Placed by the timeline, which floats it over the chart. */
 .zoom-controls {
-  position: fixed;
-  right: var(--space-4);
-  bottom: 5rem;
-  z-index: 30;
   display: grid;
   gap: var(--space-2);
+  pointer-events: auto;
 
   &__button {
     width: 2.75rem;

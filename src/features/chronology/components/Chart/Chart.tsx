@@ -1,38 +1,51 @@
 import type { ReactElement } from "react";
 
-import { END, type Frame, type Spine, timeAt } from "../../layout/index.js";
+import {
+  END,
+  type Frame,
+  groupChurch,
+  type Grouped,
+  type Spine,
+  TAIL,
+  timeAt,
+} from "../../layout/index.js";
 import {
   Axis,
   ChurchMark,
   Life,
   type Select,
+  type Selection,
   SelectionKind,
 } from "../index.js";
 import { useChronologyPage } from "../../hooks/index.js";
 
 import "./Chart.scss";
 
-/** Room after END on the time axis, in px. */
-const TAIL = 20;
+/** Clicking a mark opens its whole group, led by its first milestone. */
+const churchSelection = ({ group }: Grouped): Selection => ({
+  kind: SelectionKind.Church,
+  id: group.map((member) => member.title).join("|"),
+  events: group,
+});
 
-type ChartProps = { spine: Spine; frame: Frame; onSelect: Select };
+/** `focus`: slug of the selected life; every other life is dimmed. */
+type Pick = { onSelect: Select; focus: string | null };
+
+type ChartProps = { spine: Spine; frame: Frame; pick: Pick };
 
 /** Church bands behind, then the axis, then every life. */
-export function Chart({ spine, frame, onSelect }: ChartProps): ReactElement {
+export function Chart({ spine, frame, pick }: ChartProps): ReactElement {
+  const { onSelect, focus } = pick;
   const { events: churchEvents } = useChronologyPage();
   const length = timeAt(frame.scale, END) + TAIL;
-  const size = frame.horizontal
-    ? { width: length, height: spine.crossLength }
-    : { width: spine.crossLength, height: length };
+  const size = { width: spine.crossLength, height: length };
   const band = { frame, crossLength: spine.crossLength };
-  const marks = churchEvents.map((event) => (
+  const marks = groupChurch(churchEvents, frame.scale).map((member) => (
     <ChurchMark
-      key={event.title}
-      event={event}
+      key={member.event.title}
+      member={member}
       band={band}
-      onClick={() =>
-        onSelect({ kind: SelectionKind.Church, id: event.title, event })
-      }
+      onClick={() => onSelect(churchSelection(member))}
     />
   ));
   const lives = spine.placed.map((person) => (
@@ -44,7 +57,10 @@ export function Chart({ spine, frame, onSelect }: ChartProps): ReactElement {
         cross: spine.laneCross(person.lane),
         laneSize: spine.laneSize,
       }}
-      onSelect={onSelect}
+      state={{
+        onSelect,
+        dimmed: focus !== null && focus !== person.slug,
+      }}
     />
   ));
   return (

@@ -2,13 +2,13 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
-  max-width: var(--layout-wide-width);
+  max-width: var(--layout-chart-width);
   padding: var(--space-4) var(--space-2) var(--space-32);
   margin-inline: auto;
 
-  &:has(.timeline--horizontal) {
-    padding-bottom: 0;
-    margin-bottom: calc(-1 * var(--space-4));
+  // Matches the layout's padding above the page (content top + page top).
+  &:has(.timeline) {
+    padding-bottom: calc(var(--space-4) * 2);
   }
 
   &__title {
@@ -19,10 +19,5 @@
 
   &__placeholder {
     min-height: 100svh;
-  }
-
-  &__lead {
-    margin: 0;
-    color: var(--color-text-muted);
   }
 }

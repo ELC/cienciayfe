@@ -1,6 +1,6 @@
 import type { LifeEvent } from "@scientist";
 
-import { CLEARANCE_PX } from "./constants.js";
+import { CLEARANCE_PX, DOT_GAP_PX } from "./constants.js";
 
 export type Cluster = { year: number; events: LifeEvent[] };
 
@@ -24,10 +24,11 @@ function mergeTail(clusters: Cluster[], clustering: Clustering): void {
     const last = clusters[i];
     const previous = clusters[i - 1];
     if (!last || !previous) return;
-    const needed =
+    const touching =
       sizeOf(previous.events.length, i - 1) / 2 +
       sizeOf(last.events.length, i) / 2 +
       CLEARANCE_PX;
+    const needed = Math.max(touching, DOT_GAP_PX);
     if ((last.year - previous.year) * scale >= needed) return;
     previous.events.push(...last.events);
     clusters.pop();
@@ -49,5 +50,9 @@ export function clusterEvents(
     clusters.push({ year: event.year, events: [event] });
     mergeTail(clusters, clustering);
   }
+  // Like the first, a group holding the life's last moment sits on it.
+  const tail = clusters.at(-1);
+  const last = tail?.events.at(-1);
+  if (tail && last && clusters.length > 1) tail.year = last.year;
   return clusters;
 }
