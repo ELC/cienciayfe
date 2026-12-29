@@ -17,9 +17,11 @@ export function AppLayout(): ReactElement {
   usePageViewTracking();
   return (
     <div className="app-layout">
-      <SiteNav links={navLinks}>
-        <LanguagePicker />
-      </SiteNav>
+      <div className="app-layout__nav">
+        <SiteNav links={navLinks}>
+          <LanguagePicker />
+        </SiteNav>
+      </div>
       <main className="app-layout__content">
         <Outlet />
       </main>

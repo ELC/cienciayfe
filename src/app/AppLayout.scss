@@ -3,6 +3,17 @@
   margin: 0 auto;
   padding: var(--space-4);
 
+  /* The chronology uses more of a wide screen. */
+  &:has(.chronology-page) {
+    max-width: var(--layout-chart-width);
+  }
+
+  /* The nav keeps the site's width on pages that are wider. */
+  &__nav {
+    max-width: var(--layout-wide-width);
+    margin: 0 auto;
+  }
+
   &__content {
     padding-top: var(--space-4);
   }

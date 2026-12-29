@@ -34,4 +34,8 @@
   --shadow: 0 2px 12px hsl(225deg 45% 4% / 50%);
   --layout-prose-width: 44rem;
   --layout-wide-width: 72rem;
+  --layout-chart-width: 96rem;
+
+  /* How long a state change (panel, dimming, grouping) takes to play. */
+  --duration-slow: 300ms;
 }
