@@ -157,23 +157,5 @@
 - Changes to `package.json` and `package-lock.json` go in their own commit,
   separate from code changes, so other commits stay small in lines changed. Use
   `chore(deps): ...` for that commit.
-
-## Patches
-
-This repo can't push. Work is transferred to another repo through patch files.
-History here may be rewritten, so patches are generated from an explicit base
-commit, never from the remote's tip.
-
-- The base is the last commit shared with the other repo (currently `6527675`).
-  After every commit, regenerate the patches:
-  `rm -rf patches && git format-patch --base=<base> <base> -o patches`. `--base`
-  records the base in each patch as a `base-commit:` trailer. Never commit the
-  `patches/` folder.
-- Keep history linear (no merge commits; `format-patch` skips them). Rewrite
-  with `git rebase -i <base>` when needed, then regenerate the patches.
-- To apply in the other repo, start from the base commit named in the patches'
-  `base-commit:` trailer, not from wherever its branch is:
-  `git switch -c <branch> <base> && git am --3way /path/to/patches/*.patch` (on
-  conflict: fix, `git add`, `git am --continue`, or `git am --abort`). If the
-  remote branch has moved past the base, publishing the result replaces those
-  commits, so push with `git push --force-with-lease`.
+- Keep history linear (no merge commits). Push to `origin` once the commits are
+  made.
