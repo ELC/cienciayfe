@@ -9,6 +9,7 @@
   box-shadow: var(--shadow);
 
   &--sheet {
+    --moments-min-height: 0;
     --moment-gap: var(--space-2);
     --moment-padding: clamp(var(--space-2), 2dvh, var(--space-4)) var(--space-4);
     --story-size: clamp(
@@ -18,7 +19,6 @@
     );
     --story-line-height: 1.45;
     --life-detail-heading-display: flex;
-    --life-detail-link-gap: var(--space-2);
 
     right: 0;
     bottom: 0;
@@ -30,7 +30,7 @@
     padding: var(--space-4) var(--space-4) var(--space-6);
     overflow: hidden;
     border-radius: var(--radius-card) var(--radius-card) 0 0;
-    animation: detail-sheet-in 280ms ease-in-out both;
+    animation: detail-sheet-in var(--duration-slow) ease-in-out both;
   }
 
   &--drawer {
@@ -40,24 +40,34 @@
     --detail-header-padding: var(--space-4) var(--space-6);
     --detail-header-background: var(--color-bg);
 
+    /* A column of the timeline, sticky while the page scrolls. */
+    position: sticky;
     top: 0;
-    right: 0;
-    bottom: 0;
-    align-content: start;
-    width: min(32rem, 100%);
+    grid-row: 1;
+    grid-column: 2;
+    grid-template-rows: auto auto 1fr;
+    align-self: start;
+    height: 100dvh;
     padding: var(--space-6);
     overflow-y: auto;
     overscroll-behavior: contain;
-    border-radius: var(--radius-card) 0 0 var(--radius-card);
-    animation: detail-drawer-in 300ms ease-in-out both;
+    scrollbar-width: none;
+    border-width: 0 0 0 1px;
+    border-radius: 0;
+    box-shadow: none;
+    animation: detail-drawer-in var(--duration-slow) ease-in-out both;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
 
   &--sheet.detail--closing {
-    animation: detail-sheet-out 220ms ease-in-out both;
+    animation: detail-sheet-out var(--duration-slow) ease-in-out both;
   }
 
   &--drawer.detail--closing {
-    animation: detail-drawer-out 240ms ease-in-out both;
+    animation: detail-drawer-out var(--duration-slow) ease-in-out both;
   }
 
   &--still {
@@ -77,14 +87,15 @@
   }
 }
 
+/* The drawer is docked in place, so it fades instead of sliding. */
 @keyframes detail-drawer-in {
   from {
-    transform: translateX(100%);
+    opacity: 0;
   }
 }
 
 @keyframes detail-drawer-out {
   to {
-    transform: translateX(100%);
+    opacity: 0;
   }
 }

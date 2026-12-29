@@ -1,8 +1,11 @@
+/* The sheet lets it shrink through --moments-min-height: 0. In the drawer it
+ * must keep its content height, or the list overflows the grid row and
+ * covers the link below it. */
 .moments {
   position: relative;
   display: grid;
   flex: 0 1 auto;
-  min-height: 0;
+  min-height: var(--moments-min-height, auto);
 
   &__list,
   &__sizer {

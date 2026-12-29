@@ -34,7 +34,11 @@ export function Detail({ selection, mode, panel }: DetailProps): ReactElement {
         onClose={panel.onClose}
       />
     ) : (
-      <ChurchDetail event={selection.event} onClose={panel.onClose} />
+      <ChurchDetail
+        events={selection.events}
+        paged={mode === DetailMode.Drawer}
+        onClose={panel.onClose}
+      />
     );
   return (
     <div className={className} role="dialog" onAnimationEnd={onAnimationEnd}>

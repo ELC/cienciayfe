@@ -7,8 +7,8 @@ export type MomentTone = (typeof MomentTone)[keyof typeof MomentTone];
 
 export type MomentHeading = { kicker: string; title: string; place: string };
 
-/** `added` fades the moment in, when it joins an open list. */
-export type MomentLook = { tone: MomentTone; added: boolean };
+/** `within` puts the children inside the card instead of after it. */
+export type MomentLook = { tone: MomentTone; within?: boolean };
 
 type MomentProps = {
   heading: MomentHeading;
@@ -16,21 +16,18 @@ type MomentProps = {
   children: ReactNode;
 };
 
-/** A card (kind, title, place) followed by its text. */
+/** A card (kind, title, place) followed by its text, or holding it. */
 export function Moment({ heading, look, children }: MomentProps): ReactElement {
-  const className = [
-    "moment",
-    `moment--${look.tone}`,
-    look.added ? "moment--added" : "",
-  ].join(" ");
+  const className = `moment moment--${look.tone}`;
   return (
     <article className={className}>
       <div className="moment__card">
         <p className="moment__kind">{heading.kicker}</p>
         <p className="moment__head">{heading.title}</p>
         <p className="moment__place">{heading.place}</p>
+        {look.within && children}
       </div>
-      {children}
+      {!look.within && children}
     </article>
   );
 }

@@ -6,8 +6,6 @@ import {
   useState,
 } from "react";
 
-import type { MomentList } from "../index.js";
-
 /** Pixels of swipe past the first or last moment that close the sheet. */
 const SWIPE_CLOSE = 60;
 
@@ -54,33 +52,16 @@ export function useSlide(track: Track): Slide {
   return { slide, onScroll };
 }
 
-/**
- * When the list expands, keeps the clicked circle's first moment in view:
- * the carousel jumps to its slide, the drawer scrolls so it doesn't move.
- */
-export function useKeepFocus(
+/** Opens the carousel at the clicked circle's moment: jumps to its slide. */
+export function useOpenAtSlide(
   track: Track,
-  list: MomentList,
+  focus: number,
   carousel: boolean,
 ): void {
-  const anchorTop = useRef(0);
-  const { expanded, focus } = list;
   useLayoutEffect(() => {
     const element = track.current;
-    if (!element) return;
-    if (!expanded) {
-      const first = element.firstElementChild;
-      anchorTop.current = first instanceof HTMLElement ? first.offsetTop : 0;
-      return;
-    }
-    if (carousel) {
-      const left = focus * element.clientWidth;
-      element.scrollTo({ left, behavior: "instant" });
-      return;
-    }
-    const item = element.children[focus];
-    const panel = element.closest(".detail");
-    if (item instanceof HTMLElement && panel)
-      panel.scrollTop += item.offsetTop - anchorTop.current;
-  }, [track, expanded, focus, carousel]);
+    if (!element || !carousel) return;
+    const left = focus * element.clientWidth;
+    element.scrollTo({ left, behavior: "instant" });
+  }, [track, focus, carousel]);
 }

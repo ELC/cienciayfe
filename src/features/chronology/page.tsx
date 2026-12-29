@@ -18,10 +18,10 @@ export function ChronologyPage(): ReactElement {
   return (
     <section className="chronology-page">
       <h1 className="chronology-page__title">{content.title}</h1>
-      <p className="chronology-page__lead">{content.lead}</p>
       <ClientOnly fallback={placeholder}>
-        <Timeline zoom={zoom} />
-        <ZoomControls zoom={zoom} onZoom={setZoom} />
+        <Timeline zoom={zoom}>
+          <ZoomControls zoom={zoom} onZoom={setZoom} />
+        </Timeline>
       </ClientOnly>
     </section>
   );

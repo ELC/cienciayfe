@@ -10,7 +10,6 @@ export const es: ChronologyContent = {
   nav: { chronology: "Cronología" },
   page: {
     title: "Cronología",
-    lead: "Quién vivió al mismo tiempo, y qué pasaba en la historia de su iglesia.",
     zoomIn: "Acercar",
     zoomOut: "Alejar",
   },
@@ -18,8 +17,9 @@ export const es: ChronologyContent = {
     posthumous: "Póstumo",
     moment: "momento",
     moments: "momentos",
-    showAll: "Ver todos los momentos",
     fullStory: "Ver historia completa →",
+    next: "Continuar viendo su vida",
+    previous: "← Momentos anteriores",
   },
   church: {
     title: "Historia de la Iglesia",

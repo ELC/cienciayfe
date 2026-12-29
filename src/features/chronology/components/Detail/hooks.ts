@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import type { Panel } from "./selection.js";
 
 /** Clicks on these keep the panel open (they switch or toggle it). */
-const INSIDE = ".detail, .life-dot, .church-mark";
+const INSIDE = ".detail, .life-dot, .church-mark, .zoom-controls";
 
 /** Closes the panel on a pointer down anywhere outside it. */
 export function useOutsideClose(panel: Panel): void {

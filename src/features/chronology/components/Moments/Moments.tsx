@@ -1,87 +1,56 @@
-import { type ReactElement, useRef } from "react";
+import { type ReactElement, type ReactNode, useRef } from "react";
 
-import { type LifeEvent, LifeEventKind } from "@scientist";
-
-import {
-  Moment,
-  MomentDots,
-  type MomentList,
-  MomentTone,
-  Story,
-} from "../index.js";
-import { useChronologyPage } from "../../hooks/index.js";
-import { useKeepFocus, useSlide, useSwipeClose } from "./hooks.js";
+import { MomentDots } from "../index.js";
+import { useOpenAtSlide, useSlide, useSwipeClose } from "./hooks.js";
 
 import "./Moments.scss";
 
-type ItemProps = { event: LifeEvent; added: boolean };
+/** What the moments show: the items, which one opens first, how each is
+ * drawn (a card) and its key. */
+export type MomentSource<T> = {
+  items: T[];
+  focus: number;
+  render: (item: T) => ReactNode;
+  keyOf: (item: T) => string;
+};
 
-function Item({ event, added }: ItemProps): ReactElement {
-  const {
-    labels: { kinds },
-  } = useChronologyPage();
-  const heading = {
-    kicker: `${event.year} · ${kinds[event.kind]}`,
-    title: event.title,
-    place: `📍 ${event.place}`,
-  };
-  const tone =
-    event.kind === LifeEventKind.Faith ? MomentTone.Accent : MomentTone.Field;
-  return (
-    <li className="moments__item">
-      <Moment heading={heading} look={{ tone, added }}>
-        <Story text={event.story} />
-      </Moment>
-    </li>
-  );
-}
-
-const keyOf = (event: LifeEvent): string =>
-  `${event.year}-${event.kind}-${event.title}`;
-
-type MomentsProps = {
-  list: MomentList;
+type MomentsProps<T> = {
+  list: MomentSource<T>;
   carousel: boolean;
   onClose: () => void;
 };
 
 /**
- * The moments as a vertical list, or a swipeable carousel. The carousel
- * reserves the height of the tallest moment (a hidden copy of all of them),
- * so loading more doesn't resize the sheet.
+ * The moments as a vertical list, or a swipeable carousel, opened at the
+ * clicked one. The carousel reserves the height of the tallest moment (a
+ * hidden copy of all of them), so swiping doesn't resize the sheet.
  */
-export function Moments({
-  list,
-  carousel,
-  onClose,
-}: MomentsProps): ReactElement {
+export function Moments<T>(props: MomentsProps<T>): ReactElement {
+  const { list, carousel, onClose } = props;
   const track = useRef<HTMLUListElement>(null);
   const { slide, onScroll } = useSlide(track);
   const swipe = useSwipeClose(onClose);
-  useKeepFocus(track, list, carousel);
+  useOpenAtSlide(track, list.focus, carousel);
   const mode = carousel ? "carousel" : "list";
   const handlers = carousel ? { ...swipe, onScroll } : {};
+  const items = list.items.map((item) => (
+    <li key={list.keyOf(item)} className="moments__item">
+      {list.render(item)}
+    </li>
+  ));
   return (
     <>
       <div className={`moments moments--${mode}`}>
         <ul ref={track} className="moments__list" {...handlers}>
-          {list.events.map((event) => (
-            <Item
-              key={keyOf(event)}
-              event={event}
-              added={list.isAdded(event)}
-            />
-          ))}
+          {items}
         </ul>
         {carousel && (
           <ul className="moments__sizer" aria-hidden="true">
-            {list.all.map((event) => (
-              <Item key={keyOf(event)} event={event} added={false} />
-            ))}
+            {items}
           </ul>
         )}
       </div>
-      {carousel && <MomentDots list={list} slide={slide} />}
+      {carousel && <MomentDots count={list.items.length} slide={slide} />}
     </>
   );
 }

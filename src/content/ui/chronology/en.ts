@@ -10,7 +10,6 @@ export const en: ChronologyContent = {
   nav: { chronology: "Chronology" },
   page: {
     title: "Chronology",
-    lead: "Who lived at the same time, and what was happening in their church's history.",
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",
   },
@@ -18,8 +17,9 @@ export const en: ChronologyContent = {
     posthumous: "Posthumous",
     moment: "moment",
     moments: "moments",
-    showAll: "See all moments",
     fullStory: "Read the full story →",
+    next: "Keep following their life",
+    previous: "← Earlier moments",
   },
   church: {
     title: "Church history",

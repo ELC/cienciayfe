@@ -20,13 +20,29 @@
     font-size: var(--font-size-medium);
   }
 
+  &__list {
+    display: grid;
+    gap: var(--space-4);
+
+    /* The side panel shows a page at a time, fading in; nothing scrolls. */
+    &--paged {
+      animation: church-detail-page-in var(--duration-slow) ease-in-out both;
+    }
+  }
+
   &__note {
-    margin: 0;
+    margin: var(--space-2) 0 0;
     font-style: italic;
     color: var(--color-text-muted);
   }
 
   &__source {
     color: var(--color-accent);
+  }
+}
+
+@keyframes church-detail-page-in {
+  from {
+    opacity: 0;
   }
 }

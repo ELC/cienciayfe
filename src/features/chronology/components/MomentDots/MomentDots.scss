@@ -19,16 +19,5 @@
       background: var(--color-accent);
       scale: 1.4;
     }
-
-    &--added {
-      animation: moment-dot-in 350ms ease-in-out var(--delay, 0ms) both;
-    }
-  }
-}
-
-@keyframes moment-dot-in {
-  from {
-    opacity: 0;
-    scale: 0;
   }
 }

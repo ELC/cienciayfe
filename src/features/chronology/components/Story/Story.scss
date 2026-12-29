@@ -6,6 +6,18 @@
   line-height: var(--story-line-height, 1.5);
   text-wrap: pretty;
 
+  &__note {
+    margin-left: 0.15em;
+    font-family: var(--font-family-numeric);
+    font-size: 0.6em;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  &__source {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
   &__accent {
     font-style: normal;
     color: var(--color-accent);

@@ -16,7 +16,8 @@ export type LifeSelection = {
 export type ChurchSelection = {
   kind: typeof SelectionKind.Church;
   id: string;
-  event: ChurchEvent;
+  /** The milestones of the clicked mark: several when they're grouped. */
+  events: ChurchEvent[];
 };
 
 /** What the detail panel shows. */

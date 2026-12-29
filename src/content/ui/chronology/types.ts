@@ -4,7 +4,6 @@ import { PageMetaSchema, TextSchema as text } from "@shared";
 
 export const PageContentSchema = z.strictObject({
   title: text,
-  lead: text,
   zoomIn: text,
   zoomOut: text,
 });
@@ -13,8 +12,9 @@ export const LifeContentSchema = z.strictObject({
   posthumous: text,
   moment: text,
   moments: text,
-  showAll: text,
   fullStory: text,
+  next: text,
+  previous: text,
 });
 
 export const ChurchContentSchema = z.strictObject({

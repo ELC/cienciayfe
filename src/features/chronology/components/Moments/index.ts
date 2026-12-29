@@ -1,1 +1,1 @@
-export { Moments } from "./Moments.js";
+export { type MomentSource, Moments } from "./Moments.js";

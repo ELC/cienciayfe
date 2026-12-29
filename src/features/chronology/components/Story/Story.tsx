@@ -2,6 +2,9 @@ import { Link } from "@tanstack/react-router";
 import type { ReactElement, ReactNode } from "react";
 
 import { type Language, useLanguage } from "@i18n";
+import type { Reference } from "@reference";
+
+import { useChronologyPage } from "../../hooks/index.js";
 
 import "./Story.scss";
 
@@ -35,9 +38,28 @@ function storyParts(text: string, language: Language): ReactNode[] {
   return parts;
 }
 
-type StoryProps = { text: string };
+/** The source of the text: its number in the life's notes, linking to it. */
+export type StoryNote = { reference: Reference; number: number };
 
-export function Story({ text }: StoryProps): ReactElement {
+type StoryProps = { text: string; note: StoryNote };
+
+export function Story({ text, note }: StoryProps): ReactElement {
   const language = useLanguage();
-  return <p className="story">{storyParts(text, language)}</p>;
+  const { citeUrl } = useChronologyPage();
+  return (
+    <p className="story">
+      {storyParts(text, language)}
+      <sup className="story__note">
+        <a
+          className="story__source"
+          href={citeUrl(note.reference)}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={note.reference.title}
+        >
+          {note.number}
+        </a>
+      </sup>
+    </p>
+  );
 }
