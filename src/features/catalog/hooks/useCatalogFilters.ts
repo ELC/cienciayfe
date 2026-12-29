@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 import type { Field, ScientistSummary } from "@scientist";
 
-import { withViewTransition } from "./transitions.js";
+import { scrollToTop, withViewTransition } from "./transitions.js";
 import { useCatalogPage } from "./useCatalogPage.js";
 
 type CatalogResult = { scientist: ScientistSummary; matches: boolean };
@@ -42,7 +42,7 @@ export function useCatalogFilters(): CatalogFilters {
     withViewTransition(() => setQuery(value));
   };
   const pickField = (value: Field | null): void => {
-    withViewTransition(() => setField(value));
+    void scrollToTop().then(() => withViewTransition(() => setField(value)));
   };
 
   const inField =
