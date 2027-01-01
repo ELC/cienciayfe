@@ -10,6 +10,7 @@ import { noAny } from "./no-any.js";
 import { nodeGlobals } from "./node-globals.js";
 import { reactComponents } from "./react-components.js";
 import { restrictedSyntax } from "./restricted-syntax.js";
+import { schemaDescriptions } from "./schema-descriptions.js";
 import { translations } from "./translations.js";
 import { typeDefinitions } from "./type-definitions.js";
 
@@ -24,6 +25,7 @@ export const rules = [
   noAny,
   nodeGlobals,
   reactComponents,
+  schemaDescriptions,
   eslintFolderBarrels,
   architectureBoundaries,
   barrelImports,

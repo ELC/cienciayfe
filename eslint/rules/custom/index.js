@@ -1,4 +1,5 @@
 import completeTranslations from "./complete-translations.js";
+import describeSchemas from "./describe-schemas.js";
 import requireBarrel from "./require-barrel.js";
 import requireFiles from "./require-files.js";
 import singleComponentExport from "./single-component-export.js";
@@ -10,6 +11,7 @@ export const customRules = {
       meta: { name: "local" },
       rules: {
         "complete-translations": completeTranslations,
+        "describe-schemas": describeSchemas,
         "require-barrel": requireBarrel,
         "require-files": requireFiles,
         "single-component-export": singleComponentExport,

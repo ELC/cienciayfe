@@ -121,6 +121,12 @@
   Consumers either take the specific variant (e.g. `VerifiedReference`) or
   narrow with a schema-backed type guard (e.g. `isVerifiedReference`), never
   with `"field" in value`.
+- Document schemas and their fields with `.describe()` or `.meta()`, never
+  comments (enforced by `local/describe-schemas` in `types.ts` files).
+- Prefer discriminated unions over boolean flags when the flag changes what else
+  is true about the value (e.g. a `verified: true` variant that carries its
+  sources, and an unverified one that doesn't). This is a guideline, not a lint
+  rule: a plain boolean is fine when nothing else depends on it.
 
 ## Styling
 

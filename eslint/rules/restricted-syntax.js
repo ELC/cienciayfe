@@ -38,6 +38,14 @@ export const restrictedSyntax = {
           "Schemas have at most 8 fields; group related fields into named nested schemas.",
       },
       {
+        selector:
+          "CallExpression[callee.property.name='strictObject'] " +
+          "CallExpression[callee.property.name='strictObject']",
+        message:
+          "Don't define object schemas inside other schemas; declare a " +
+          "named one (const PersonalSchema = z.strictObject(...)) and use it.",
+      },
+      {
         selector: "TSTypeLiteral:not(TSTypeAliasDeclaration > TSTypeLiteral)",
         message:
           "Don't declare object types inline; declare a named type (e.g. type ScientistCardProps = { ... }) and use it.",
