@@ -1,36 +1,39 @@
 import { z } from "zod";
 
-import { PageMetaSchema, TextSchema as text } from "@shared";
+import { PageMetaSchema, TextSchema } from "@shared";
 
 export const PageContentSchema = z.strictObject({
-  title: text,
-  zoomIn: text,
-  zoomOut: text,
+  title: TextSchema,
+  zoomIn: TextSchema,
+  zoomOut: TextSchema,
 });
 
 export const LifeContentSchema = z.strictObject({
-  posthumous: text,
-  moment: text,
-  moments: text,
-  fullStory: text,
-  next: text,
-  previous: text,
+  posthumous: TextSchema,
+  moment: TextSchema,
+  moments: TextSchema,
+  fullStory: TextSchema,
+  next: TextSchema,
+  previous: TextSchema,
 });
 
 export const ChurchContentSchema = z.strictObject({
-  title: text,
-  kind: text,
-  source: text,
+  title: TextSchema,
+  kind: TextSchema,
+  source: TextSchema,
 });
 
-/** The page's UI copy, kept out of components for translation. */
-export const ChronologyContentSchema = z.strictObject({
-  meta: PageMetaSchema,
-  nav: z.strictObject({ chronology: text }),
-  page: PageContentSchema,
-  life: LifeContentSchema,
-  church: ChurchContentSchema,
-  close: text,
-});
+const ChronologyNavSchema = z.strictObject({ chronology: TextSchema });
+
+export const ChronologyContentSchema = z
+  .strictObject({
+    meta: PageMetaSchema,
+    nav: ChronologyNavSchema,
+    page: PageContentSchema,
+    life: LifeContentSchema,
+    church: ChurchContentSchema,
+    close: TextSchema,
+  })
+  .describe("The page's UI copy, kept out of components for translation.");
 
 export type ChronologyContent = z.infer<typeof ChronologyContentSchema>;

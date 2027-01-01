@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { QuotesSchema, ReferenceSchema } from "@reference";
-import { nonEmptyArray, TextSchema as text } from "@shared";
+import { nonEmptyArray, TextSchema } from "@shared";
 
 import { Field } from "../field.js";
 import { LifeEventKind } from "../life/index.js";
@@ -20,9 +20,8 @@ export const PersonalFactsSchema = z.strictObject({
   portrait: PortraitFactsSchema,
 });
 
-/** `id` keys the event's text in each language file. */
 export const LifeEventFactsSchema = z.strictObject({
-  id: SlugSchema,
+  id: SlugSchema.describe("Keys the event's text in each language file."),
   year: z.int(),
   kind: z.enum(LifeEventKind),
   reference: ReferenceSchema,
@@ -45,60 +44,89 @@ export const DetailFactsSchema = z.strictObject({
   controversies: z.array(ControversyFactsSchema),
 });
 
-/**
- * What doesn't depend on language: dates, images, sources and their Quotes,
- * which stay in the source's own language.
- */
-export const ScientistFactsSchema = z.strictObject({
-  slug: SlugSchema,
-  personal: PersonalFactsSchema,
-  editorial: z.strictObject({ verified: z.boolean(), featured: z.boolean() }),
-  life: z.array(LifeEventFactsSchema),
-  /** Images per life event, by key `${year}-${kind}`. */
-  gallery: z.record(z.string(), z.array(ImageFactsSchema).min(1)),
-  denomination: ReferenceSchema,
-  detail: DetailFactsSchema,
+export const EditorialFactsSchema = z.strictObject({
+  verified: z.boolean(),
+  featured: z.boolean(),
 });
+
+export const ScientistFactsSchema = z
+  .strictObject({
+    slug: SlugSchema,
+    personal: PersonalFactsSchema,
+    editorial: EditorialFactsSchema,
+    life: z.array(LifeEventFactsSchema),
+    gallery: z
+      .record(z.string(), z.array(ImageFactsSchema).min(1))
+      .describe("Images per life event, by key `${year}-${kind}`."),
+    denomination: ReferenceSchema,
+    detail: DetailFactsSchema,
+  })
+  .describe(
+    "What doesn't depend on language: dates, images, sources and their " +
+      "Quotes, which stay in the source's own language.",
+  );
 
 export type ScientistFacts = z.infer<typeof ScientistFactsSchema>;
 
 export const LifeEventTextSchema = z.strictObject({
-  title: text,
-  place: text,
-  /** `*keyword*` marks accent words; `[Name](slug)` links a scientist. */
-  story: text,
+  title: TextSchema,
+  place: TextSchema,
+  story: TextSchema.describe(
+    "`*keyword*` marks accent words; `[Name](slug)` links a scientist.",
+  ),
 });
 
 export const ImageTextSchema = z.strictObject({
-  alt: text,
-  caption: text,
-  credit: text,
+  alt: TextSchema,
+  caption: TextSchema,
+  credit: TextSchema,
+});
+
+export const VerseTextSchema = z.strictObject({
+  text: TextSchema,
+  citation: TextSchema,
+  translation: TextSchema,
 });
 
 export const EpilogueTextSchema = z.strictObject({
-  denomination: text,
-  reflection: z.array(text).min(1),
-  verse: z.strictObject({ text, citation: text, translation: text }),
+  denomination: TextSchema,
+  reflection: z.array(TextSchema).min(1),
+  verse: VerseTextSchema,
+});
+
+export const ControversyTextSchema = z.strictObject({
+  title: TextSchema,
+  summary: TextSchema,
 });
 
 export const DetailTextSchema = z.strictObject({
-  biography: z.array(text),
-  contributions: z.array(text),
-  faith: z.array(text),
-  controversies: z.array(z.strictObject({ title: text, summary: text })),
+  biography: z.array(TextSchema),
+  contributions: z.array(TextSchema),
+  faith: z.array(TextSchema),
+  controversies: z.array(ControversyTextSchema),
 });
 
-/** One language's words for a scientist, matched to the facts by key. */
-export const ScientistTextSchema = z.strictObject({
-  personal: z.strictObject({ name: text, hook: text, portraitAlt: text }),
-  /** By life event `id`. */
-  life: z.record(z.string(), LifeEventTextSchema),
-  /** By gallery key, in the same order as the facts' images. */
-  gallery: z.record(z.string(), z.array(ImageTextSchema)),
-  epilogue: EpilogueTextSchema,
-  /** In the same order as the facts' claims and controversies. */
-  detail: DetailTextSchema,
-  quotes: QuotesSchema,
+export const PersonalTextSchema = z.strictObject({
+  name: TextSchema,
+  hook: TextSchema,
+  portraitAlt: TextSchema,
 });
+
+export const ScientistTextSchema = z
+  .strictObject({
+    personal: PersonalTextSchema,
+    life: z
+      .record(z.string(), LifeEventTextSchema)
+      .describe("By life event `id`."),
+    gallery: z
+      .record(z.string(), z.array(ImageTextSchema))
+      .describe("By gallery key, in the same order as the facts' images."),
+    epilogue: EpilogueTextSchema,
+    detail: DetailTextSchema.describe(
+      "In the same order as the facts' claims and controversies.",
+    ),
+    quotes: QuotesSchema,
+  })
+  .describe("One language's words for a scientist, matched to the facts.");
 
 export type ScientistText = z.infer<typeof ScientistTextSchema>;

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { QuotesSchema, ReferenceSchema } from "@reference";
-import { nonEmptyArray, TextSchema as text } from "@shared";
+import { nonEmptyArray, TextSchema } from "@shared";
 
 import { Field } from "./field.js";
 import { LifeSchema, mentionProblems } from "./life/index.js";
@@ -51,84 +51,87 @@ export {
 } from "./life/index.js";
 
 export const ClaimSchema = z.strictObject({
-  text,
+  text: TextSchema,
   reference: ReferenceSchema,
 });
 
 export type Claim = z.infer<typeof ClaimSchema>;
 
-/** Only documented, sourced disputes; an empty list hides the section. */
 export const DetailSchema = z.strictObject({
-  biography: z.array(text).min(2).max(3),
+  biography: z.array(TextSchema).min(2).max(3),
   contributions: z.array(ClaimSchema).min(3).max(5),
   faith: z.array(ClaimSchema).min(2).max(4),
-  controversies: z.array(ControversySchema),
+  controversies: z
+    .array(ControversySchema)
+    .describe("Only documented, sourced disputes; empty hides the section."),
 });
 
 export type Detail = z.infer<typeof DetailSchema>;
 
 export const HistoricalImageSchema = z.strictObject({
   src: z.url(),
-  alt: text,
-  caption: text,
-  credit: text,
+  alt: TextSchema,
+  caption: TextSchema,
+  credit: TextSchema,
   source: z.url(),
 });
 
 export type HistoricalImage = z.infer<typeof HistoricalImageSchema>;
 
-/** Images per life event, by key `${year}-${kind}`. */
-export const GallerySchema = z.record(
-  z.string(),
-  z.array(HistoricalImageSchema).min(1),
-);
+export const GallerySchema = z
+  .record(z.string(), z.array(HistoricalImageSchema).min(1))
+  .describe("Images per life event, by key `${year}-${kind}`.");
 
 export type Gallery = z.infer<typeof GallerySchema>;
 
-/** Documented tradition or "Desconocida"; the reference backs either. */
-export const DenominationSchema = z.strictObject({
-  label: text,
-  reference: ReferenceSchema,
-});
+export const DenominationSchema = z
+  .strictObject({
+    label: TextSchema,
+    reference: ReferenceSchema,
+  })
+  .describe('Documented tradition or "Desconocida"; a reference backs both.');
 
 export const VerseSchema = z.strictObject({
-  text,
-  citation: text,
-  translation: text,
+  text: TextSchema,
+  citation: TextSchema,
+  translation: TextSchema,
 });
 
 export const EpilogueSchema = z.strictObject({
   denomination: DenominationSchema,
-  reflection: z.array(text).min(1),
+  reflection: z.array(TextSchema).min(1),
   verse: VerseSchema,
 });
 
 export type Epilogue = z.infer<typeof EpilogueSchema>;
 
-/** Everything about one scientist in one language. */
-export const ScientistSchema = z.strictObject({
-  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
-  personal: PersonalInformationSchema,
-  /** Not shown as content. */
-  editorial: EditorialSchema,
-  life: LifeSchema,
-  gallery: GallerySchema,
-  epilogue: EpilogueSchema,
-  detail: DetailSchema,
-  quotes: QuotesSchema,
-});
+export const ScientistSchema = z
+  .strictObject({
+    slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+    personal: PersonalInformationSchema,
+    editorial: EditorialSchema.describe("Not shown as content."),
+    life: LifeSchema,
+    gallery: GallerySchema,
+    epilogue: EpilogueSchema,
+    detail: DetailSchema,
+    quotes: QuotesSchema,
+  })
+  .describe("Everything about one scientist in one language.");
 
 export type Scientist = z.infer<typeof ScientistSchema>;
 
-/** What lists of scientists show: the catalog, neighbors, featured ones. */
 export const ScientistSummarySchema = ScientistSchema.pick({
   slug: true,
   personal: true,
   editorial: true,
-}).extend({
-  /** The scientist's name in every language, for searching by any of them. */
-  names: z.array(text).min(1),
-});
+})
+  .extend({
+    names: z
+      .array(TextSchema)
+      .min(1)
+      .describe("The scientist's name in every language, for searching."),
+  })
+  .describe("What lists show: the catalog, neighbors, featured ones.");
 
 export type ScientistSummary = z.infer<typeof ScientistSummarySchema>;
 

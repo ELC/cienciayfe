@@ -1,12 +1,14 @@
 import { z } from "zod";
 
-import { nonEmptyArray, PageMetaSchema, TextSchema as text } from "@shared";
+import { nonEmptyArray, PageMetaSchema, TextSchema } from "@shared";
+
+const AboutNavSchema = z.strictObject({ about: TextSchema });
 
 export const AboutContentSchema = z.strictObject({
   meta: PageMetaSchema,
-  nav: z.strictObject({ about: text }),
-  title: text,
-  paragraphs: nonEmptyArray(text),
+  nav: AboutNavSchema,
+  title: TextSchema,
+  paragraphs: nonEmptyArray(TextSchema),
 });
 
 export type AboutContent = z.infer<typeof AboutContentSchema>;

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { ReferenceSchema } from "@reference";
-import { TextSchema as text } from "@shared";
+import { TextSchema } from "@shared";
 
 export const LifeEventKind = {
   Born: "born",
@@ -19,22 +19,25 @@ export type LifeEventKind = (typeof LifeEventKind)[keyof typeof LifeEventKind];
 export const LifeEventSchema = z.strictObject({
   year: z.int(),
   kind: z.enum(LifeEventKind),
-  title: text,
-  place: text,
-  /** Adds context the card doesn't; `*keyword*` marks accent words. */
-  story: text,
+  title: TextSchema,
+  place: TextSchema,
+  story: TextSchema.describe(
+    "Adds context the card doesn't; `*keyword*` marks accent words.",
+  ),
   reference: ReferenceSchema,
 });
 
 export type LifeEvent = z.infer<typeof LifeEventSchema>;
 
-/** one narrative moment, paired 1:1 with a life event. */
-export const StoryMomentSchema = z.strictObject({
-  kind: z.enum(LifeEventKind),
-  /** Narrative paragraph; `*keyword*` marks words shown in the accent color. */
-  story: text,
-  reference: ReferenceSchema,
-});
+export const StoryMomentSchema = z
+  .strictObject({
+    kind: z.enum(LifeEventKind),
+    story: TextSchema.describe(
+      "Narrative paragraph; `*keyword*` marks words shown in the accent color.",
+    ),
+    reference: ReferenceSchema,
+  })
+  .describe("One narrative moment, paired 1:1 with a life event.");
 
 export type StoryMoment = z.infer<typeof StoryMomentSchema>;
 

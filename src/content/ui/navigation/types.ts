@@ -2,17 +2,15 @@ import type { LinkOptions, RegisteredRouter } from "@tanstack/react-router";
 import { z } from "zod";
 
 import type { Language } from "@i18n";
-import { TextSchema as text } from "@shared";
+import { TextSchema } from "@shared";
 
 import { NavLinkId } from "./ids.gen.js";
 
-/**
- * The site navigation's words: its accessible name and, from each feature's
- * `nav` text, one label per link.
- */
 export const NavigationContentSchema = z.strictObject({
-  label: text,
-  links: z.record(z.enum(NavLinkId), text),
+  label: TextSchema.describe("The navigation's accessible name."),
+  links: z
+    .record(z.enum(NavLinkId), TextSchema)
+    .describe("One label per link, from each feature's `nav` text."),
 });
 
 export type NavigationContent = z.infer<typeof NavigationContentSchema>;

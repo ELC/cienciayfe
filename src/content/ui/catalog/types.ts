@@ -1,15 +1,26 @@
 import { z } from "zod";
 
-import { PageMetaSchema, TextSchema as text } from "@shared";
+import { PageMetaSchema, TextSchema } from "@shared";
+
+const CatalogNavSchema = z.strictObject({
+  catalog: TextSchema,
+  random: TextSchema,
+});
+
+const SearchContentSchema = z.strictObject({
+  label: TextSchema,
+  empty: TextSchema,
+  clear: TextSchema,
+});
 
 export const CatalogContentSchema = z.strictObject({
   meta: PageMetaSchema,
-  nav: z.strictObject({ catalog: text, random: text }),
-  kicker: text,
-  title: text,
-  legendLabel: text,
-  cardMore: text,
-  search: z.strictObject({ label: text, empty: text, clear: text }),
+  nav: CatalogNavSchema,
+  kicker: TextSchema,
+  title: TextSchema,
+  legendLabel: TextSchema,
+  cardMore: TextSchema,
+  search: SearchContentSchema,
 });
 
 export type CatalogContent = z.infer<typeof CatalogContentSchema>;

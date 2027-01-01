@@ -1,13 +1,13 @@
 import { z } from "zod";
 
-/** User-facing copy. */
-export const TextSchema = z.string().min(1);
+export const TextSchema = z.string().min(1).describe("User-facing copy.");
 
-/** How a page presents itself to search engines and link previews. */
-export const PageMetaSchema = z.strictObject({
-  title: TextSchema,
-  description: TextSchema,
-});
+export const PageMetaSchema = z
+  .strictObject({
+    title: TextSchema,
+    description: TextSchema,
+  })
+  .describe("How a page presents itself to search engines and link previews.");
 
 export type PageMeta = z.infer<typeof PageMetaSchema>;
 

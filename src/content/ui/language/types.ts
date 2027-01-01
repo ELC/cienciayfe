@@ -1,17 +1,18 @@
 import { z } from "zod";
 
-import { TextSchema as text } from "@shared";
+import { TextSchema } from "@shared";
 
-/** Offers a reader the page in their browser's language. */
-export const SuggestionContentSchema = z.strictObject({
-  prompt: text,
-  switchTo: text,
-  stay: text,
-  note: text,
-});
+export const SuggestionContentSchema = z
+  .strictObject({
+    prompt: TextSchema,
+    switchTo: TextSchema,
+    stay: TextSchema,
+    note: TextSchema,
+  })
+  .describe("Offers a reader the page in their browser's language.");
 
 export const LanguageContentSchema = z.strictObject({
-  label: text,
+  label: TextSchema,
   suggestion: SuggestionContentSchema,
 });
 
