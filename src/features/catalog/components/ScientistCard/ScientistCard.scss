@@ -6,8 +6,9 @@
   text-decoration: none;
   perspective: 1000px;
 
-  &:hover &__inner,
-  &:focus-visible &__inner {
+  &--hoverable:hover &__inner,
+  &:focus-visible &__inner,
+  &--flipped &__inner {
     transform: rotateY(180deg);
   }
 

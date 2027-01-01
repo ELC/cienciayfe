@@ -9,6 +9,7 @@ import {
 } from "@scientist";
 
 import { useCatalogPage } from "../../hooks/index.js";
+import { useTapToFlip } from "./hooks.js";
 import "./ScientistCard.scss";
 
 /** `dimmed`: shown faded, for a scientist the search doesn't match. */
@@ -44,8 +45,9 @@ export function ScientistCard({
   const unverifiedClass = scientist.editorial.verified
     ? ""
     : " scientist-card--unverified";
+  const { ref, flipModifiers, onClick } = useTapToFlip();
   const dimmedClass = dimmed ? " scientist-card--dimmed" : "";
-  const cardClass = `scientist-card${unverifiedClass}${dimmedClass}`;
+  const cardClass = `scientist-card${unverifiedClass}${dimmedClass}${flipModifiers}`;
   const cardStyle = {
     ...fieldColorStyle(scientist.personal.field),
     viewTransitionName: `scientist-${scientist.slug}`,
@@ -59,6 +61,8 @@ export function ScientistCard({
       params={{ lang: language, slug: scientist.slug }}
       className={cardClass}
       style={cardStyle}
+      ref={ref}
+      onClick={onClick}
     >
       <div className="scientist-card__inner">
         <div className="scientist-card__face">
