@@ -1,0 +1,96 @@
+.reveal-people {
+  --glow-room: clamp(0rem, (100cqi - 30rem) * 999, 2rem);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 4.5rem);
+  gap: var(--space-4);
+  justify-content: center;
+  justify-self: stretch;
+  box-sizing: border-box;
+
+  // Hidden on narrow screens, where a row of portraits can't fit.
+  max-height: clamp(0rem, (100cqi - 30rem) * 999, 40rem);
+  padding: var(--glow-room);
+  margin: calc(var(--glow-room) * -1);
+  overflow: clip;
+  list-style: none;
+
+  &--shown &__person {
+    animation: reveal-people-rise 500ms cubic-bezier(0.34, 1.3, 0.64, 1)
+      calc(150ms + var(--index) * 80ms) backwards;
+  }
+
+  &__link {
+    display: block;
+
+    &:hover .reveal-people__portrait,
+    &:focus-visible .reveal-people__portrait {
+      scale: 1.1;
+      box-shadow: 0 0 20px var(--field);
+    }
+  }
+
+  &__portrait {
+    --size: 4.5rem;
+
+    display: block;
+    width: var(--size);
+    height: var(--size);
+    object-fit: cover;
+    object-position: top;
+    border: 3px solid var(--field);
+    border-radius: 50%;
+    transition:
+      scale 250ms,
+      box-shadow 250ms;
+  }
+
+  &--with-facts {
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    max-width: var(--layout-wide-width);
+    max-height: none;
+    overflow: visible;
+
+    .reveal-people__link {
+      display: grid;
+      gap: var(--space-4);
+      align-content: start;
+      justify-items: center;
+      height: 100%;
+      padding: var(--space-4);
+      color: inherit;
+      text-decoration: none;
+      background: var(--color-surface);
+      border-top: 3px solid var(--field);
+      border-radius: var(--radius-card);
+    }
+
+    .reveal-people__portrait {
+      --size: clamp(4.5rem, 10svh, 7rem);
+    }
+  }
+
+  &__about {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  &__name {
+    font: var(--font-size-medium) var(--font-family-serif);
+    color: var(--color-accent);
+  }
+
+  &__fact {
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+}
+
+@keyframes reveal-people-rise {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    translate: 0 1rem;
+  }
+}

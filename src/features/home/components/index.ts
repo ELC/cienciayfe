@@ -1,5 +1,9 @@
-export { ClosingSection } from "./ClosingSection/index.js";
-export { FeaturedScientists } from "./FeaturedScientists/index.js";
-export { FeaturedSection } from "./FeaturedSection/index.js";
-export { HeroSection } from "./HeroSection/index.js";
-export { IntroSection } from "./IntroSection/index.js";
+export { AnswerOptions } from "./AnswerOptions/index.js";
+export { CardDeck } from "./CardDeck/index.js";
+export { Confetti } from "./Confetti/index.js";
+export { CountUp } from "./CountUp/index.js";
+export { QuizGame } from "./QuizGame/index.js";
+export { Reveal } from "./Reveal/index.js";
+export { RevealPeople } from "./RevealPeople/index.js";
+export { ScoreBoard } from "./ScoreBoard/index.js";
+export { TopCard } from "./TopCard/index.js";

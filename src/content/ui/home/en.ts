@@ -8,29 +8,40 @@ export const en: HomeContent = {
       "Every claim, with its source.",
   },
   nav: { home: "Home" },
-  hero: {
-    kicker: "«The heavens declare the glory of God» — Psalm 19",
-    title: "Ciencia y Fe",
-    tagline:
-      "Scientists who studied creation to know its Creator. Every claim, with its source.",
-    cta: "Explore the catalog",
-    scrollHint: "Scroll to discover",
+  quiz: {
+    heading: "Lives that changed history...",
+    prompt: "One riddle, three choices. Ready for the challenge?",
+    start: "Start",
+    next: "Next card",
+    skip: "Skip the game",
   },
-  intro: {
-    title: "What is Ciencia y Fe?",
-    text:
-      "A catalog of Christian scientists whose faith inspired their work, " +
-      "built on verifiable references and open about the controversies.",
-    link: "About the project →",
+  score: {
+    points: "points",
+    outOf: "of",
+    correct: "right",
+    verdicts: {
+      excellent: "Remarkable. You clearly know your history.",
+      good: "Well played! Did any of them surprise you?",
+      fair: "Not bad. There's a lot left to discover.",
+      low: "Plenty of new names to meet. That's the fun part.",
+    },
+    retry: "Try again",
   },
-  featured: {
-    title: "Featured scientists",
-    link: "See all scientists →",
-    more: "Read their story →",
-  },
-  closing: {
-    title: "Five centuries of science and faith",
-    text: "From Copernicus to Lemaître, explore their lives and what they believed.",
-    cta: "See the catalog",
+  reveal: {
+    afterPlaying: {
+      question: "What did all of these people have in common?",
+      title: "Every one of them believed in God",
+      lede:
+        "And they weren't alone: science and faith walked together far " +
+        "more than we're told.",
+    },
+    afterSkipping: {
+      question: "Four scientists who changed history...",
+      title: "...and they all believed in God",
+      lede:
+        "Science and faith walked together more often than we tend to " +
+        "hear. Discover their stories.",
+    },
+    cta: "Meet all the scientists",
   },
 };

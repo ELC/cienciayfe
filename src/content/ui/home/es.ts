@@ -8,29 +8,40 @@ export const es: HomeContent = {
       "Cada afirmación, con su fuente.",
   },
   nav: { home: "Inicio" },
-  hero: {
-    kicker: "«Los cielos cuentan la gloria de Dios» — Salmo 19",
-    title: "Ciencia y Fe",
-    tagline:
-      "Científicos que estudiaron la creación para conocer a su Creador. Cada afirmación, con su fuente.",
-    cta: "Explorar el catálogo",
-    scrollHint: "Desliza para descubrir",
+  quiz: {
+    heading: "Vidas que cambiaron la historia...",
+    prompt: "Un acertijo, tres opciones, ¿listo para el desafío?",
+    start: "Empezar",
+    next: "Siguiente carta",
+    skip: "Saltar el juego",
   },
-  intro: {
-    title: "¿Qué es Ciencia y Fe?",
-    text:
-      "Un catálogo de científicos cristianos cuya fe inspiró su trabajo, " +
-      "construido sobre referencias verificables y abierto a las controversias.",
-    link: "Conocer el proyecto →",
+  score: {
+    points: "puntos",
+    outOf: "de",
+    correct: "aciertos",
+    verdicts: {
+      excellent: "Notable. Se nota que conoces la historia.",
+      good: "¡Bien jugado! ¿Alguno te sorprendió?",
+      fair: "Nada mal. Queda mucho por descubrir.",
+      low: "Muchos nombres nuevos por conocer. Eso es lo divertido.",
+    },
+    retry: "Intentar de nuevo",
   },
-  featured: {
-    title: "Científicos destacados",
-    link: "Ver todos los científicos →",
-    more: "Conocer su historia →",
-  },
-  closing: {
-    title: "Cinco siglos de ciencia y fe",
-    text: "Desde Copérnico hasta Lemaître, recorre sus vidas y lo que creían.",
-    cta: "Ver el catálogo",
+  reveal: {
+    afterPlaying: {
+      question: "¿Qué tenían todos estos personajes en común?",
+      title: "Todos ellos creían en Dios",
+      lede:
+        "Y no fueron los únicos: la ciencia y la fe caminaron juntas más " +
+        "de lo que solemos oír.",
+    },
+    afterSkipping: {
+      question: "Cuatro científicos que cambiaron la historia...",
+      title: "...y todos creían en Dios",
+      lede:
+        "La ciencia y la fe caminaron juntas más de lo que solemos oír. " +
+        "Conoce sus historias.",
+    },
+    cta: "Conoce a todos los científicos",
   },
 };

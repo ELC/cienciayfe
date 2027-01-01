@@ -1,0 +1,123 @@
+.answer-options {
+  display: grid;
+
+  // Three columns from 30rem wide, a single column below, never 2 + 1.
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(clamp(30%, (30rem - 100%) * 999, 100%), 1fr)
+  );
+  grid-auto-rows: 1fr;
+  gap: var(--space-4);
+  width: min(56rem, 100%);
+
+  &__option {
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-height: calc(2lh + 2 * var(--space-4) + 2px);
+    padding: var(--space-4) var(--space-6);
+    font: italic var(--font-size-medium) var(--font-family-serif);
+    color: var(--color-text);
+    cursor: pointer;
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    animation: answer-options-from-stack 600ms cubic-bezier(0.34, 1.3, 0.64, 1)
+      calc(var(--deal-duration) + 250ms + var(--index) * 100ms) backwards;
+    transition:
+      color 400ms,
+      background-color 400ms,
+      border-color 400ms,
+      opacity 400ms;
+
+    &:hover:enabled {
+      border-color: var(--color-accent);
+    }
+
+    &:active:enabled .answer-options__name {
+      scale: 0.9;
+    }
+
+    &--placeholder {
+      visibility: hidden;
+      animation: none;
+    }
+
+    &--right {
+      z-index: 3;
+      color: var(--color-bg);
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    &--right .answer-options__name {
+      animation: answer-options-bump 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    &--wrong {
+      border-color: var(--field-physics);
+
+      &::after {
+        position: absolute;
+        inset-inline-end: var(--space-4);
+        font: normal 700 var(--font-size-large) / 1 var(--font-family-base);
+        color: var(--field-physics);
+        content: "✕";
+        animation: answer-options-pop 350ms cubic-bezier(0.34, 1.56, 0.64, 1)
+          120ms backwards;
+      }
+    }
+
+    &--faded {
+      opacity: 0.35;
+    }
+  }
+
+  &__name {
+    display: inline-block;
+    transition:
+      filter 300ms,
+      opacity 300ms,
+      scale 150ms;
+    animation: answer-options-morph-in 500ms cubic-bezier(0.34, 1.56, 0.64, 1)
+      calc(var(--deal-duration) * 2 + 200ms + var(--index) * 100ms) backwards;
+  }
+
+  &--leaving &__name {
+    filter: blur(6px);
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+@keyframes answer-options-from-stack {
+  from {
+    opacity: 0;
+    rotate: calc(var(--offset-from-center) * 8deg);
+    scale: 0.5;
+    translate: calc(var(--offset-from-center) * -100%) -14rem;
+  }
+}
+
+@keyframes answer-options-morph-in {
+  from {
+    filter: blur(6px);
+    opacity: 0;
+    scale: 1.15;
+  }
+}
+
+@keyframes answer-options-bump {
+  40% {
+    scale: 1.12;
+  }
+}
+
+@keyframes answer-options-pop {
+  from {
+    opacity: 0;
+    rotate: -45deg;
+    scale: 0.3;
+  }
+}

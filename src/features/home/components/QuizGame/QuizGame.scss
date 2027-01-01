@@ -1,0 +1,40 @@
+.quiz-game {
+  display: grid;
+  gap: var(--space-6);
+  place-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  min-height: calc(100svh - var(--home-chrome-height));
+  padding-bottom: var(--space-4);
+  overflow-x: clip;
+  text-align: center;
+
+  &__heading {
+    max-width: 24ch;
+    margin: 0 0 clamp(var(--space-4), 4svh, var(--space-8));
+    font: 400 clamp(1.6rem, 5vw, 2.6rem) / 1.2 var(--font-family-serif);
+    text-wrap: balance;
+  }
+
+  &__skip {
+    margin-top: var(--space-2);
+    font-size: var(--font-size-small);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    animation: quiz-game-fade-in 500ms ease-out
+      calc(var(--deal-duration) + 550ms) backwards;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-text);
+    }
+  }
+}
+
+@keyframes quiz-game-fade-in {
+  from {
+    opacity: 0;
+  }
+}
