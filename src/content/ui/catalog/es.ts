@@ -7,7 +7,7 @@ export const es: CatalogContent = {
       "Catálogo de científicos cristianos de la astronomía, la física, la " +
       "química, la biología y las matemáticas, con referencias verificables.",
   },
-  nav: { catalog: "Catálogo", random: "Científico al azar" },
+  nav: { catalog: "Catálogo", random: "Descubrir científico" },
   kicker: "«Los cielos cuentan la gloria de Dios» — Salmo 19",
   title: "Científicos",
   legendLabel: "Filtrar por campo",

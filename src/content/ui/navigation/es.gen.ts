@@ -6,5 +6,5 @@ export const links: Record<NavLinkId, string> = {
   catalog: "Catálogo",
   chronology: "Cronología",
   home: "Inicio",
-  random: "Científico al azar",
+  random: "Descubrir científico",
 };

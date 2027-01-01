@@ -7,7 +7,7 @@ export const en: CatalogContent = {
       "A catalog of Christian scientists in astronomy, physics, chemistry, " +
       "biology and mathematics, with verifiable references.",
   },
-  nav: { catalog: "Catalog", random: "Random scientist" },
+  nav: { catalog: "Catalog", random: "Discover a scientist" },
   kicker: "«The heavens declare the glory of God» — Psalm 19",
   title: "Scientists",
   legendLabel: "Filter by field",
