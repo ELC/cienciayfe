@@ -1,35 +1,34 @@
 import { useRouterState } from "@tanstack/react-router";
 import { type RefObject, useLayoutEffect, useState } from "react";
 
-function rowWidth(links: HTMLElement): number {
-  const items = Array.from(links.children);
-  const gap = parseFloat(getComputedStyle(links).columnGap) || 0;
-  const widths = items.map((item) => item.getBoundingClientRect().width);
-  return widths.reduce((sum, width) => sum + width, 0) + gap * items.length;
+const oneLineStyle = "position:static;width:max-content;grid-auto-flow:column";
+
+/** Measured synchronously, so the one-line layout is never painted. */
+function oneLineWidth(links: HTMLElement): number {
+  const savedStyle = links.getAttribute("style");
+  links.setAttribute("style", oneLineStyle);
+  const width = links.getBoundingClientRect().width;
+  if (savedStyle === null) links.removeAttribute("style");
+  else links.setAttribute("style", savedStyle);
+  return width;
 }
 
-/**
- * True when the links don't fit on one line. Their row width is measured
- * while they're laid out in a row and remembered for when they're not.
- */
+/** Compact (mobile first, also on the server) until the links fit. */
 export function useCompactNav(
   nav: RefObject<HTMLElement | null>,
   links: RefObject<HTMLElement | null>,
 ): boolean {
-  const [compact, setCompact] = useState(false);
+  const [compact, setCompact] = useState(true);
   useLayoutEffect(() => {
     const navElement = nav.current;
     const linksElement = links.current;
     if (navElement === null || linksElement === null) {
       return;
     }
-    let needed = 0;
     const check = (): void => {
-      if (linksElement.dataset.layout === "row") {
-        needed = rowWidth(linksElement);
-      }
-      setCompact(navElement.clientWidth < needed);
+      setCompact(navElement.clientWidth < oneLineWidth(linksElement));
     };
+    check();
     const observer = new ResizeObserver(check);
     observer.observe(navElement);
     return () => observer.disconnect();

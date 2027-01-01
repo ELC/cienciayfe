@@ -63,7 +63,6 @@ export function SiteNav({
   const menuClass = open
     ? "site-nav__links--menu site-nav__links--open"
     : "site-nav__links--menu";
-  const navClass = compact ? "site-nav site-nav--compact" : "site-nav";
   const linksClass = `site-nav__links ${compact ? menuClass : ""}`;
   const menuButton = compact ? (
     <MenuButton label={label} open={open} onToggle={toggle} />
@@ -76,13 +75,16 @@ export function SiteNav({
   ));
 
   return (
-    <nav ref={nav} className={navClass} aria-label={label}>
+    <nav
+      ref={nav}
+      className={compact ? "site-nav" : "site-nav site-nav--row"}
+      aria-label={label}
+    >
       {menuButton}
       <div
         ref={links}
         id={linksId}
         className={linksClass}
-        data-layout={compact ? "menu" : "row"}
         inert={compact && !open}
       >
         {navLinks}
