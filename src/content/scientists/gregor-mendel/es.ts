@@ -10,6 +10,9 @@ export const es: ScientistText = {
     hook:
       "Demasiado tímido para ser párroco y sin título de maestro, " +
       "encontró su lugar en el huerto de un monasterio.",
+    riddle:
+      "Suspendí dos veces el examen para ser profesor, así que me puse a " +
+      "cultivar guisantes en un huerto… decenas de miles de ellos.",
     portraitAlt: "Fotografía de Gregor Mendel",
   },
   life: {

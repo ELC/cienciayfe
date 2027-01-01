@@ -8,6 +8,9 @@ export const es: ScientistText = {
   personal: {
     name: "Michael Faraday",
     hook: "Hijo de un herrero pobre, aprendiz de encuadernador, leía los libros que le daban para coser.",
+    riddle:
+      "Dejé la escuela a los 13 años para encuadernar libros, y me hice " +
+      "científico leyendo a escondidas los que tenía que coser.",
     portraitAlt: "Fotografía de Michael Faraday",
   },
   life: {

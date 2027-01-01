@@ -10,6 +10,9 @@ export const es: ScientistText = {
     hook:
       "Huérfano de padre a los diez años y canónigo sin ser sacerdote, " +
       "tardó casi treinta años en publicar su idea.",
+    riddle:
+      "Fui médico, administrador y hasta escribí sobre monedas falsas, " +
+      "pero me recuerdan por sacar a la Tierra del centro del universo.",
     portraitAlt: "Retrato de Nicolás Copérnico",
   },
   life: {

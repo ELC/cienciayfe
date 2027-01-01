@@ -8,6 +8,8 @@ export const en: ScientistText = {
   personal: {
     name: "Robert Boyle",
     hook: "A thunderstorm in Geneva made him think Judgment Day had come. That night he made a promise.",
+    riddle:
+      "I was the fourteenth child in my family, and I put a bell in a jar with no air just to prove it would go silent.",
     portraitAlt: "Portrait of Robert Boyle",
   },
   life: {

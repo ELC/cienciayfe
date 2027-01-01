@@ -8,6 +8,9 @@ export const es: ScientistText = {
   personal: {
     name: "Galileo Galilei",
     hook: "Pensó en ser monje, pulió sus propias lentes y acabó ciego, confinado en una villa junto a Florencia.",
+    riddle:
+      "Hoy uno de mis dedos se exhibe en un museo de Florencia, y fui de " +
+      "los primeros en ver lunas dando vueltas alrededor de Júpiter.",
     portraitAlt: "Retrato de Galileo Galilei",
   },
   life: {

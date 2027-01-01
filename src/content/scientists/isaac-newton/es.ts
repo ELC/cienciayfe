@@ -8,6 +8,9 @@ export const es: ScientistText = {
   personal: {
     name: "Isaac Newton",
     hook: "Nació tan pequeño que habría cabido en una jarra. De joven escribió a Dios la lista de sus pecados.",
+    riddle:
+      "Me metí una aguja detrás del ojo para estudiar la luz, y años " +
+      "después perseguía falsificadores como jefe de la Casa de la Moneda.",
     portraitAlt: "Retrato de Isaac Newton",
   },
   life: {

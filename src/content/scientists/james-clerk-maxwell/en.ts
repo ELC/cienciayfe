@@ -8,6 +8,8 @@ export const en: ScientistText = {
   personal: {
     name: "James Clerk Maxwell",
     hook: "At school they called him «Dafty». As a child he only wanted to know one thing: «What's the go o' that?».",
+    riddle:
+      "As a child I kept asking «how does that work?». As a grown-up I took the first colour photograph ever: a tartan ribbon.",
     portraitAlt: "Photograph of James Clerk Maxwell",
   },
   life: {

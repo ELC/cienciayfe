@@ -10,6 +10,10 @@ export const en: ScientistText = {
     hook:
       "Fatherless at ten and a canon who was never a priest, " +
       "he took nearly thirty years to publish his idea.",
+    riddle:
+      "I was a doctor, an administrator and even wrote about bad coins, " +
+      "but I'm remembered for moving the Earth away from the centre of the " +
+      "universe.",
     portraitAlt: "Portrait of Nicolaus Copernicus",
   },
   life: {

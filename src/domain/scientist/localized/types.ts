@@ -109,6 +109,9 @@ export const DetailTextSchema = z.strictObject({
 export const PersonalTextSchema = z.strictObject({
   name: TextSchema,
   hook: TextSchema,
+  riddle: TextSchema.describe(
+    "A fun fact for guessing who; no name, faith or dates.",
+  ),
   portraitAlt: TextSchema,
 });
 

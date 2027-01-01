@@ -8,6 +8,8 @@ export const en: ScientistText = {
   personal: {
     name: "Georges Lemaître",
     hook: "A soldier in the trenches, then a priest. Einstein found his big idea «abominable».",
+    riddle:
+      "Einstein told me my physics was «abominable». Years later he applauded my idea that the universe had a beginning.",
     portraitAlt: "Photograph of Georges Lemaître",
   },
   life: {

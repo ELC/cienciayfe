@@ -8,6 +8,9 @@ export const es: ScientistText = {
   personal: {
     name: "Johannes Kepler",
     hook: "Un niño frágil, una madre acusada de bruja y un cielo que se negaba a ser un círculo.",
+    riddle:
+      "Escribí una de las primeras historias de ciencia ficción, un viaje " +
+      "a la Luna, y tuve que defender a mi madre cuando la acusaron de bruja.",
     portraitAlt: "Retrato de Johannes Kepler",
   },
   life: {

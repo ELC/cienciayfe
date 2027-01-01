@@ -10,6 +10,8 @@ export const en: ScientistText = {
     hook:
       "Too shy to be a parish priest and without a teaching degree, " +
       "he found his place in a monastery garden.",
+    riddle:
+      "I failed the exam to become a teacher twice, so I started growing peas in a garden… tens of thousands of them.",
     portraitAlt: "Photograph of Gregor Mendel",
   },
   life: {

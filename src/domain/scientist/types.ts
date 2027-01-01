@@ -29,6 +29,7 @@ export const PersonalInformationSchema = z.strictObject({
   died: z.int().optional(),
   field: z.enum(Field),
   hook: z.string().min(1).max(MAX_HOOK_LENGTH),
+  riddle: TextSchema.describe("What they did; no name, faith or dates."),
   portrait: PortraitSchema,
 });
 

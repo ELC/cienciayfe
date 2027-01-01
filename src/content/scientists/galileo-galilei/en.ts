@@ -8,6 +8,8 @@ export const en: ScientistText = {
   personal: {
     name: "Galileo Galilei",
     hook: "He thought of becoming a monk, polished his own lenses and ended up blind, confined to a villa near Florence.",
+    riddle:
+      "One of my fingers is on display in a museum in Florence, and I was among the first to see moons circling Jupiter.",
     portraitAlt: "Portrait of Galileo Galilei",
   },
   life: {

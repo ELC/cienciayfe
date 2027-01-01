@@ -8,6 +8,9 @@ export const en: ScientistText = {
   personal: {
     name: "Blaise Pascal",
     hook: "One night in 1654 he wrote «Fire» on a slip of paper and carried it sewn into his clothes until death.",
+    riddle:
+      "As a teenager I invented a calculator to help my father with his " +
+      "taxes, and I also came up with one of the first buses in Paris.",
     portraitAlt: "Portrait of Blaise Pascal",
   },
   life: {

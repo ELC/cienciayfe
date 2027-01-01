@@ -8,6 +8,9 @@ export const es: ScientistText = {
   personal: {
     name: "Robert Boyle",
     hook: "Una tormenta en Ginebra le hizo creer que llegaba el día del juicio. Esa noche hizo una promesa.",
+    riddle:
+      "Fui el hijo número catorce de mi familia, y metí una campanilla en " +
+      "un frasco sin aire solo para comprobar que así dejaba de sonar.",
     portraitAlt: "Retrato de Robert Boyle",
   },
   life: {
