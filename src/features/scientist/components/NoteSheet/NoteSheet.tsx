@@ -1,9 +1,9 @@
-import { type MouseEvent, type ReactElement, useRef } from "react";
+import type { ReactElement } from "react";
 import { createPortal } from "react-dom";
 
 import type { Reference } from "@reference";
 
-import { useScientistPage } from "../../hooks/index.js";
+import { useDialog, useScientistPage } from "../../hooks/index.js";
 import "./NoteSheet.scss";
 
 type NoteSheetProps = { reference: Reference; number: number };
@@ -11,10 +11,11 @@ type SourceProps = { reference: Reference };
 
 function Source({ reference }: SourceProps): ReactElement {
   const { citeUrl } = useScientistPage();
+  const href = citeUrl(reference);
   return (
     <a
       className="note-sheet__link"
-      href={citeUrl(reference)}
+      href={href}
       target="_blank"
       rel="noreferrer"
     >
@@ -28,23 +29,18 @@ export function NoteSheet({ reference, number }: NoteSheetProps): ReactElement {
   const {
     text: { closeGallery },
   } = useScientistPage();
-  const dialog = useRef<HTMLDialogElement>(null);
-  const open = (): void => dialog.current?.showModal();
-  const close = (): void => dialog.current?.close();
-  const closeOnBackdrop = (event: MouseEvent<HTMLDialogElement>): void => {
-    if (event.target === dialog.current) close();
-  };
+  const dialog = useDialog();
   const sheet = (
     <dialog
-      ref={dialog}
+      ref={dialog.ref}
       className="note-sheet"
       aria-label={reference.title}
-      onClick={closeOnBackdrop}
+      onClick={dialog.closeOnBackdrop}
     >
       <button
         type="button"
         className="note-sheet__close"
-        onClick={close}
+        onClick={dialog.close}
         aria-label={closeGallery}
       >
         ×
@@ -53,12 +49,17 @@ export function NoteSheet({ reference, number }: NoteSheetProps): ReactElement {
       <Source reference={reference} />
     </dialog>
   );
+  const portal = createPortal(sheet, document.body);
   return (
     <sup className="note-sheet__anchor">
-      <button type="button" className="note-sheet__number" onClick={open}>
+      <button
+        type="button"
+        className="note-sheet__number"
+        onClick={dialog.open}
+      >
         {number}
       </button>
-      {createPortal(sheet, document.body)}
+      {portal}
     </sup>
   );
 }

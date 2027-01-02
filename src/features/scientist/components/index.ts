@@ -1,3 +1,6 @@
+export { CarouselDots } from "./CarouselDots/index.js";
+export { Cite } from "./Cite/index.js";
+export { Controversy } from "./Controversy/index.js";
 export { Epilogue, epilogueAnchor } from "./Epilogue/index.js";
 export { Gallery } from "./Gallery/index.js";
 export { Note } from "./Note/index.js";

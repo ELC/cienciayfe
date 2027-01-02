@@ -1,21 +1,18 @@
-import {
-  type CSSProperties,
-  type ReactElement,
-  useCallback,
-  useRef,
-} from "react";
+import type { ReactElement } from "react";
 import type { HistoricalImage, LifeEvent, StoryMoment } from "@scientist";
 
-import { animateScroll, useScientistPage } from "../../hooks/index.js";
-import { eventFragments, NoteSheet, RichText, TimelineCard } from "../index.js";
+import { useScientistPage } from "../../hooks/index.js";
+import {
+  CarouselDots,
+  eventFragments,
+  NoteSheet,
+  RichText,
+  TimelineCard,
+} from "../index.js";
 
-import { dotLook, MAX_DOTS, windowStart } from "./dots.js";
-import { useSlideProgress, useSwipePastEnd } from "./hooks.js";
-import { useCarouselKeys } from "./keys.js";
+import { useCarouselTrack } from "./hooks.js";
 
 import "./TimelineCarousel.scss";
-
-const LEAVE_MS = 700;
 /** How close to a slide, in slides, the swipe counts as resting on it. */
 const SETTLED = 0.02;
 
@@ -25,33 +22,33 @@ type TimelineCarouselProps = {
   imagesOf: (event: LifeEvent) => HistoricalImage[];
   noteOf: (moment: StoryMoment) => number;
 };
-type CarouselDotsProps = { count: number; progress: number };
 
-function dotStyle(index: number, count: number, progress: number) {
-  const { grow, scale } = dotLook(index, count, progress);
-  return { "--dot-grow": grow, scale } as CSSProperties;
-}
+type SlideProps = {
+  id: string;
+  className: string;
+  event: LifeEvent;
+  moment: StoryMoment;
+  source: Pick<TimelineCarouselProps, "imagesOf" | "noteOf">;
+};
 
-function CarouselDots({ count, progress }: CarouselDotsProps): ReactElement {
-  const windowStyle = {
-    "--dots-shown": Math.min(count, MAX_DOTS),
-    "--dots-start": windowStart(count, progress),
-  } as CSSProperties;
-  const dots = Array.from({ length: count }, (_, index) => (
-    <span
-      key={index}
-      className="timeline-carousel__dot"
-      style={dotStyle(index, count, progress)}
-    />
-  ));
+function CarouselSlide({
+  id,
+  className,
+  event,
+  moment,
+  source,
+}: SlideProps): ReactElement {
+  const images = source.imagesOf(event);
+  const number = source.noteOf(moment);
   return (
-    <div
-      className="timeline-carousel__dots"
-      style={windowStyle}
-      aria-hidden="true"
-    >
-      <div className="timeline-carousel__dot-row">{dots}</div>
-    </div>
+    <li id={id} className={className}>
+      <p className="timeline-carousel__year">{event.year}</p>
+      <TimelineCard event={event} images={images} sheet />
+      <p className="timeline-carousel__story">
+        <RichText text={moment.story} />
+        <NoteSheet reference={moment.reference} number={number} />
+      </p>
+    </li>
   );
 }
 
@@ -61,36 +58,22 @@ export function TimelineCarousel(props: TimelineCarouselProps): ReactElement {
   const {
     text: { timeline },
   } = useScientistPage();
-  const section = useRef<HTMLElement>(null);
-  const track = useRef<HTMLOListElement>(null);
-  const progress = useSlideProgress(track);
-  const scrollPast = useCallback(() => {
-    const bottom = section.current?.getBoundingClientRect().bottom ?? 0;
-    animateScroll(scrollY + bottom, LEAVE_MS);
-  }, []);
-  useSwipePastEnd(track, scrollPast);
-  useCarouselKeys(track, scrollPast);
+  const { section, track, progress } = useCarouselTrack();
   const fragments = eventFragments(events);
   const slideClass = (index: number): string =>
     Math.abs(progress - index) < SETTLED
       ? "timeline-carousel__slide timeline-carousel__slide--settled"
       : "timeline-carousel__slide";
+  const source = { imagesOf: props.imagesOf, noteOf };
   const slides = events.map((event, index) => (
-    <li
-      key={`${event.year}-${event.title}`}
+    <CarouselSlide
+      key={fragments[index]}
       id={fragments[index]}
       className={slideClass(index)}
-    >
-      <p className="timeline-carousel__year">{event.year}</p>
-      <TimelineCard event={event} images={props.imagesOf(event)} sheet />
-      <p className="timeline-carousel__story">
-        <RichText text={moments[index].story} />
-        <NoteSheet
-          reference={moments[index].reference}
-          number={noteOf(moments[index])}
-        />
-      </p>
-    </li>
+      event={event}
+      moment={moments[index]}
+      source={source}
+    />
   ));
   return (
     <section

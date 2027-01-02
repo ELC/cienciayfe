@@ -1,0 +1,31 @@
+.carousel-dots {
+  --dot-pitch: calc(var(--space-2) * 2);
+
+  // Room for the shown dots, their gaps and one fully grown pill.
+  justify-self: center;
+  width: calc(
+    var(--dots-shown) * var(--dot-pitch) - var(--space-2) + var(--space-4)
+  );
+  overflow: hidden;
+
+  &__row {
+    display: grid;
+    grid-auto-flow: column;
+    gap: var(--space-2);
+    justify-content: start;
+    align-items: center;
+    translate: calc(var(--dots-start) * var(--dot-pitch) * -1) 0;
+  }
+
+  &__dot {
+    // --dot-grow follows the swipe: 1 on the current slide, 0 a slide away.
+    width: calc(var(--space-2) + var(--dot-grow, 0) * var(--space-4));
+    height: var(--space-2);
+    background: color-mix(
+      in srgb,
+      var(--color-accent) calc(var(--dot-grow, 0) * 100%),
+      var(--color-border)
+    );
+    border-radius: var(--space-1);
+  }
+}

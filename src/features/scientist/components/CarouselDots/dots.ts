@@ -13,6 +13,17 @@ export function windowStart(count: number, progress: number): number {
   return clamp(progress - center, 0, Math.max(count - MAX_DOTS, 0));
 }
 
+/** How much a dot at `offset` into the window shrinks, 0 to 1: at an edge
+ * with more dots hidden past it. */
+function edgeShrink(offset: number, start: number, count: number): number {
+  const last = Math.min(count, MAX_DOTS) - 1;
+  const hiddenBefore = Math.min(start, 1);
+  const hiddenAfter = Math.max(Math.min(count - MAX_DOTS - start, 1), 0);
+  const shrinkBefore = hiddenBefore * clamp(1 - offset, 0, 1);
+  const shrinkAfter = hiddenAfter * clamp(offset - last + 1, 0, 1);
+  return Math.max(shrinkBefore, shrinkAfter);
+}
+
 /** Dots shrink at a window edge that hides more, and vanish past it. */
 export function dotLook(
   index: number,
@@ -22,12 +33,8 @@ export function dotLook(
   const start = windowStart(count, progress);
   const offset = index - start;
   const last = Math.min(count, MAX_DOTS) - 1;
-  const hiddenBefore = Math.min(start, 1);
-  const hiddenAfter = Math.min(count - MAX_DOTS - start, 1);
-  const shrinkBefore = hiddenBefore * clamp(1 - offset, 0, 1);
-  const shrinkAfter = Math.max(hiddenAfter, 0) * clamp(offset - last + 1, 0, 1);
   const shown = clamp(Math.min(offset + 1, last + 1 - offset), 0, 1);
-  const scale = (1 - EDGE_SHRINK * Math.max(shrinkBefore, shrinkAfter)) * shown;
+  const scale = (1 - EDGE_SHRINK * edgeShrink(offset, start, count)) * shown;
   const grow = Math.max(0, 1 - Math.abs(index - progress));
   return { grow, scale };
 }

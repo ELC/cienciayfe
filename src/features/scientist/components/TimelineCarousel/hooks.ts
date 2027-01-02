@@ -1,6 +1,13 @@
-import { type RefObject, useEffect, useState } from "react";
+import {
+  type RefObject,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
-import { atLastSlide } from "./keys.js";
+import { animateScroll } from "../../hooks/index.js";
+import { atLastSlide, useCarouselKeys } from "./keys.js";
 
 /** Slides scrolled so far, fractional mid-swipe (1.5 is halfway to 2). */
 export function useSlideProgress(track: RefObject<HTMLElement | null>): number {
@@ -62,4 +69,27 @@ export function useSwipePastEnd(
       element.removeEventListener("touchend", onEnd);
     };
   }, [track, onPastEnd]);
+}
+
+const LEAVE_MS = 700;
+
+type CarouselTrack = {
+  section: RefObject<HTMLElement | null>;
+  track: RefObject<HTMLOListElement | null>;
+  progress: number;
+};
+
+/** Swiping or pressing on past the last slide scrolls the page past the
+ * carousel. */
+export function useCarouselTrack(): CarouselTrack {
+  const section = useRef<HTMLElement>(null);
+  const track = useRef<HTMLOListElement>(null);
+  const progress = useSlideProgress(track);
+  const scrollPast = useCallback(() => {
+    const bottom = section.current?.getBoundingClientRect().bottom ?? 0;
+    animateScroll(scrollY + bottom, LEAVE_MS);
+  }, []);
+  useSwipePastEnd(track, scrollPast);
+  useCarouselKeys(track, scrollPast);
+  return { section, track, progress };
 }

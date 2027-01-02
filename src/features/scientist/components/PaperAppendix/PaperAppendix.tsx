@@ -4,7 +4,7 @@ import type { Detail } from "@scientist";
 
 import { SectionHeading } from "../index.js";
 
-import { paperSections } from "./sections.js";
+import { type PaperSection, paperSections } from "./sections.js";
 
 import { useScientistPage } from "../../hooks/index.js";
 import "./PaperAppendix.scss";
@@ -12,6 +12,22 @@ import "./PaperAppendix.scss";
 const detailsAnchor = "details";
 
 type PaperAppendixProps = { detail: Detail; storyReferences: Reference[] };
+
+type AppendixSectionProps = { section: PaperSection };
+
+function AppendixSection({ section }: AppendixSectionProps): ReactElement {
+  return (
+    <section id={section.id} className="paper-appendix__section" data-fragment>
+      <SectionHeading
+        className="paper-appendix__section-title"
+        fragment={section.id}
+      >
+        {section.title}
+      </SectionHeading>
+      {section.content}
+    </section>
+  );
+}
 
 export function PaperAppendix({
   detail,
@@ -22,20 +38,7 @@ export function PaperAppendix({
   } = useScientistPage();
   const sections = paperSections(detail, [...storyReferences], appendix);
   const items = sections.map((section) => (
-    <section
-      key={section.id}
-      id={section.id}
-      className="paper-appendix__section"
-      data-fragment
-    >
-      <SectionHeading
-        className="paper-appendix__section-title"
-        fragment={section.id}
-      >
-        {section.title}
-      </SectionHeading>
-      {section.content}
-    </section>
+    <AppendixSection key={section.id} section={section} />
   ));
   return (
     <div className="paper-appendix" id={detailsAnchor} data-fragment>

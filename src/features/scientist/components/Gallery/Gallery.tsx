@@ -1,14 +1,9 @@
-import {
-  type MouseEvent,
-  type ReactElement,
-  type ReactNode,
-  useRef,
-} from "react";
+import type { ReactElement, ReactNode } from "react";
 import type { HistoricalImage } from "@scientist";
 
 import { usePreloadedImages } from "./hooks.js";
 
-import { useScientistPage } from "../../hooks/index.js";
+import { useDialog, useScientistPage } from "../../hooks/index.js";
 import "./Gallery.scss";
 
 type GalleryProps = {
@@ -52,38 +47,35 @@ export function Gallery(props: GalleryProps): ReactElement {
   const {
     text: { openGallery, closeGallery },
   } = useScientistPage();
-  const dialog = useRef<HTMLDialogElement>(null);
+  const dialog = useDialog();
   usePreloadedImages(images);
-  const open = (): void => dialog.current?.showModal();
-  const close = (): void => dialog.current?.close();
-  const closeOnBackdrop = (event: MouseEvent<HTMLDialogElement>): void => {
-    if (event.target === dialog.current) close();
-  };
   const dialogClass =
     props.sheet === true ? "gallery gallery--sheet" : "gallery";
   const figures = images.map((image) => (
     <GalleryFigure key={image.src} image={image} />
   ));
+  const triggerClass = `gallery__trigger ${props.triggerClassName}`;
+  const triggerLabel = `${openGallery}: ${label}`;
   return (
     <>
       <button
         type="button"
-        className={`gallery__trigger ${props.triggerClassName}`}
-        onClick={open}
-        aria-label={`${openGallery}: ${label}`}
+        className={triggerClass}
+        onClick={dialog.open}
+        aria-label={triggerLabel}
       >
         {props.children}
       </button>
       <dialog
-        ref={dialog}
+        ref={dialog.ref}
         className={dialogClass}
         aria-label={label}
-        onClick={closeOnBackdrop}
+        onClick={dialog.closeOnBackdrop}
       >
         <button
           type="button"
           className="gallery__close"
-          onClick={close}
+          onClick={dialog.close}
           aria-label={closeGallery}
         >
           ×

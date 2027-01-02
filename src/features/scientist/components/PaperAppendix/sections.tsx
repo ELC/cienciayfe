@@ -1,13 +1,14 @@
 import type { ReactElement, ReactNode } from "react";
 import type { Reference } from "@reference";
 
-import { useScientistPage } from "../../hooks/index.js";
 import type { Claim, Detail } from "@scientist";
 
 import type { ScientistContent } from "@content";
-import { ReferenceItem } from "../index.js";
+import { Cite, Controversy, ReferenceItem } from "../index.js";
 
 type AppendixContent = ScientistContent["appendix"];
+
+type Disputed = Detail["controversies"][number];
 
 type ClaimListProps = {
   claims: Claim[];
@@ -16,34 +17,25 @@ type ClaimListProps = {
 
 export type PaperSection = { id: string; title: string; content: ReactNode };
 
-type CiteProps = { reference: Reference; number: number };
+type ClaimItemProps = { claim: Claim; number: number };
 
-function Cite({ reference, number }: CiteProps): ReactElement {
-  const { citeUrl } = useScientistPage();
+function ClaimItem({ claim, number }: ClaimItemProps): ReactElement {
   return (
-    <sup className="paper-appendix__cite">
-      <a
-        className="paper-appendix__cite-link"
-        href={citeUrl(reference)}
-        target="_blank"
-        rel="noreferrer"
-      >
-        {number}
-      </a>
-    </sup>
+    <li className="paper-appendix__claim">
+      {claim.text}
+      <Cite reference={claim.reference} number={number} />
+    </li>
   );
 }
 
 function ClaimList({ claims, numberOf }: ClaimListProps): ReactElement {
-  const items = claims.map((claim) => {
-    const number = numberOf(claim.reference);
-    return (
-      <li key={claim.text} className="paper-appendix__claim">
-        {claim.text}
-        <Cite reference={claim.reference} number={number} />
-      </li>
-    );
-  });
+  const items = claims.map((claim) => (
+    <ClaimItem
+      key={claim.text}
+      claim={claim}
+      number={numberOf(claim.reference)}
+    />
+  ));
   return <ul className="paper-appendix__claims">{items}</ul>;
 }
 
@@ -67,34 +59,39 @@ function controversyBlocks(
   detail: Detail,
   numberOf: (reference: Reference) => number,
 ): ReactElement[] {
-  return detail.controversies.map((controversy) => {
-    const cites = controversy.references.map((reference) => {
-      const number = numberOf(reference);
-      return <Cite key={number} reference={reference} number={number} />;
-    });
-    return (
-      <div key={controversy.title} className="paper-appendix__controversy">
-        <h3 className="paper-appendix__controversy-title">
-          {controversy.title}
-        </h3>
-        <p className="paper-appendix__paragraph">
-          {controversy.summary}
-          {cites}
-        </p>
-      </div>
-    );
-  });
+  const numbersOf = (controversy: Disputed): number[] =>
+    controversy.references.map(numberOf);
+  return detail.controversies.map((controversy) => (
+    <Controversy
+      key={controversy.title}
+      controversy={controversy}
+      numbers={numbersOf(controversy)}
+    />
+  ));
+}
+
+type BibliographyEntryProps = { reference: Reference; index: number };
+
+/** `#ref-N` is where the story's and the appendix's citations point. */
+function BibliographyEntry({
+  reference,
+  index,
+}: BibliographyEntryProps): ReactElement {
+  const id = `ref-${index + 1}`;
+  return (
+    <li className="paper-appendix__reference" id={id}>
+      <ReferenceItem reference={reference} />
+    </li>
+  );
 }
 
 function bibliographyItems(references: Reference[]): ReactElement[] {
   return references.map((reference, index) => (
-    <li
+    <BibliographyEntry
       key={reference.title}
-      className="paper-appendix__reference"
-      id={`ref-${index + 1}`}
-    >
-      <ReferenceItem reference={reference} />
-    </li>
+      reference={reference}
+      index={index}
+    />
   ));
 }
 
