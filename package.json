@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run format:check && npm run lint:css && npm run lint && tsc -b && vite build",
+    "build": "npm run format:check && npm run lint:css && npm run test:eslint && npm run lint && tsc -b && vite build",
+    "test:eslint": "node --test \"eslint/**/*.test.js\"",
     "preview": "vite preview",
     "lint:css": "stylelint \"src/**/*.scss\"",
     "lint": "eslint .",
