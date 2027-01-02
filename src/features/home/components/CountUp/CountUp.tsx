@@ -5,5 +5,6 @@ import { useCountUp } from "./hooks.js";
 type CountUpProps = { to: number };
 
 export function CountUp({ to }: CountUpProps): ReactElement {
-  return <span>{useCountUp(to).toLocaleString()}</span>;
+  const count = useCountUp(to).toLocaleString();
+  return <span>{count}</span>;
 }

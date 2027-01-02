@@ -26,9 +26,10 @@ function pieceStyle(index: number): CSSProperties {
 
 /** A one-shot burst: remount it to replay. */
 export function Confetti(): ReactElement {
-  const pieces = Array.from({ length: PIECES }, (_, index) => (
-    <span key={index} className="confetti__piece" style={pieceStyle(index)} />
-  ));
+  const pieces = Array.from({ length: PIECES }, (_, index) => {
+    const style = pieceStyle(index);
+    return <span key={index} className="confetti__piece" style={style} />;
+  });
   return (
     <div className="confetti" aria-hidden>
       {pieces}

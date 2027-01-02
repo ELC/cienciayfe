@@ -1,3 +1,4 @@
+export { AnswerOption } from "./AnswerOption/index.js";
 export { AnswerOptions } from "./AnswerOptions/index.js";
 export { CardDeck } from "./CardDeck/index.js";
 export { Confetti } from "./Confetti/index.js";

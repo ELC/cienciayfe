@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 
 import { useLanguage } from "@i18n";
@@ -11,12 +11,47 @@ import "./Reveal.scss";
 
 type RevealProps = { scientists: ScientistSummary[]; afterSkipping: boolean };
 
+type CatalogLinkProps = { label: string };
+
+function CatalogLink({ label }: CatalogLinkProps): ReactElement {
+  const lang = useLanguage();
+  const params = { lang };
+  return (
+    <Link to="/$lang/catalog/" params={params} className="reveal__cta">
+      {label}
+    </Link>
+  );
+}
+
+/** `finale`: the last step, holding the people and the link on. */
+type RevealStepProps = {
+  shown: boolean;
+  finale?: boolean;
+  children: ReactNode;
+};
+
+/** A step that fades in once scrolled to, hidden from readers until then. */
+function RevealStep({
+  shown,
+  finale = false,
+  children,
+}: RevealStepProps): ReactElement {
+  const shownClass = shown ? " reveal__step--shown" : "";
+  const finaleClass = finale ? " reveal__finale" : "";
+  const className = `reveal__step${shownClass}${finaleClass}`;
+  const hidden = !shown;
+  return (
+    <div className={className} aria-hidden={hidden}>
+      {children}
+    </div>
+  );
+}
+
 export function Reveal({
   scientists,
   afterSkipping,
 }: RevealProps): ReactElement {
   const { text } = useHomePage();
-  const lang = useLanguage();
   const lines = afterSkipping
     ? text.reveal.afterSkipping
     : text.reveal.afterPlaying;
@@ -27,35 +62,25 @@ export function Reveal({
   ];
   const { ref, shownCount } = useStepByStep(parts.length + 1);
   const peopleShown = shownCount > parts.length;
-  const steps = parts.map((part, index) => {
-    const shown = index < shownCount;
-    const stepClass = shown
-      ? "reveal__step reveal__step--shown"
-      : "reveal__step";
-    return (
-      <div key={index} className={stepClass} aria-hidden={!shown}>
-        {part}
-      </div>
-    );
-  });
-  const finaleClass = peopleShown
-    ? "reveal__step reveal__step--shown reveal__finale"
-    : "reveal__step reveal__finale";
+  const isShown = (index: number): boolean => index < shownCount;
+  const steps = parts.map((part, index) => (
+    <RevealStep key={index} shown={isShown(index)}>
+      {part}
+    </RevealStep>
+  ));
   const revealClass = afterSkipping ? "reveal reveal--full-screen" : "reveal";
 
   return (
     <section ref={ref} className={revealClass}>
       {steps}
-      <div className={finaleClass} aria-hidden={!peopleShown}>
+      <RevealStep shown={peopleShown} finale>
         <RevealPeople
           scientists={scientists}
           shown={peopleShown}
           withFacts={afterSkipping}
         />
-        <Link to="/$lang/catalog/" params={{ lang }} className="reveal__cta">
-          {text.reveal.cta}
-        </Link>
-      </div>
+        <CatalogLink label={text.reveal.cta} />
+      </RevealStep>
     </section>
   );
 }

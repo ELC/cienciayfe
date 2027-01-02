@@ -18,6 +18,23 @@ type CardDeckProps = {
   onNext: () => void;
 };
 
+/** `depth`: how deep the card sits under the top one; `uncovered`: the top
+ * card is leaving, so this one straightens and shows its riddle. */
+type DeckCardProps = { riddle: string; depth: number; uncovered: boolean };
+
+function DeckCard({ riddle, depth, uncovered }: DeckCardProps): ReactElement {
+  const tilt = uncovered ? 0 : (depth + 1) * TILT_PER_CARD_DEG;
+  const style = { rotate: `${tilt}deg`, "--depth": depth } as CSSProperties;
+  const riddleClass = uncovered
+    ? "card-deck__riddle"
+    : "card-deck__riddle card-deck__riddle--hidden";
+  return (
+    <div className="card-deck__card" style={style}>
+      <p className={riddleClass}>{riddle}</p>
+    </div>
+  );
+}
+
 export function CardDeck({
   quiz,
   onStart,
@@ -27,19 +44,18 @@ export function CardDeck({
   const below = cardsBelow(quiz);
   const nextCardDepth = below.length - 1;
   const topCardKey = quiz.stage === QuizStage.Intro ? "intro" : quiz.card;
-  const stack = below.map((round, depth) => {
-    const uncovered = depth === nextCardDepth && quiz.cardLeaving;
-    const tilt = uncovered ? 0 : (depth + 1) * TILT_PER_CARD_DEG;
-    const style = { rotate: `${tilt}deg`, "--depth": depth } as CSSProperties;
-    const riddleClass = uncovered
-      ? "card-deck__riddle"
-      : "card-deck__riddle card-deck__riddle--hidden";
-    return (
-      <div key={round.answer.slug} className="card-deck__card" style={style}>
-        <p className={riddleClass}>{round.answer.personal.riddle}</p>
-      </div>
-    );
-  });
+  const isNext = (depth: number): boolean =>
+    depth === nextCardDepth && quiz.cardLeaving;
+  const stack = below.map((round, depth) => (
+    <DeckCard
+      key={round.answer.slug}
+      riddle={round.answer.personal.riddle}
+      depth={depth}
+      uncovered={isNext(depth)}
+    />
+  ));
+
+  const nextDisabled = !isAnswered(quiz) || quiz.cardLeaving;
 
   return (
     <div className="card-deck">
@@ -50,7 +66,7 @@ export function CardDeck({
       <button
         type="button"
         className="card-deck__next"
-        disabled={!isAnswered(quiz) || quiz.cardLeaving}
+        disabled={nextDisabled}
         onClick={onNext}
         aria-label={text.quiz.next}
       >

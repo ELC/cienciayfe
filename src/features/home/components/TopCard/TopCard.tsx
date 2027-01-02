@@ -22,12 +22,13 @@ function topCardClass(quiz: QuizState): string {
   return ["top-card", ...modifiers.map((m) => `top-card--${m}`)].join(" ");
 }
 
-export function TopCard({ quiz, onStart }: TopCardProps): ReactElement {
+function TopCardContent({ quiz, onStart }: TopCardProps): ReactElement {
   const { text } = useHomePage();
   const round = currentRound(quiz);
-  const content = round ? (
-    <p className="top-card__riddle">{round.answer.personal.riddle}</p>
-  ) : (
+  if (round) {
+    return <p className="top-card__riddle">{round.answer.personal.riddle}</p>;
+  }
+  return (
     <>
       <p className="top-card__riddle">{text.quiz.prompt}</p>
       <button
@@ -40,6 +41,13 @@ export function TopCard({ quiz, onStart }: TopCardProps): ReactElement {
       </button>
     </>
   );
+}
 
-  return <article className={topCardClass(quiz)}>{content}</article>;
+export function TopCard({ quiz, onStart }: TopCardProps): ReactElement {
+  const className = topCardClass(quiz);
+  return (
+    <article className={className}>
+      <TopCardContent quiz={quiz} onStart={onStart} />
+    </article>
+  );
 }

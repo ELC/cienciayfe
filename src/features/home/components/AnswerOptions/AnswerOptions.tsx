@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactElement } from "react";
+import type { ReactElement } from "react";
 
 import {
   CHOICES_PER_ROUND,
@@ -7,7 +7,7 @@ import {
   currentRound,
   type QuizState,
 } from "../../quiz/index.js";
-import { Confetti } from "../index.js";
+import { AnswerOption } from "../index.js";
 import "./AnswerOptions.scss";
 
 type AnswerOptionsProps = {
@@ -15,15 +15,18 @@ type AnswerOptionsProps = {
   onAnswer: (slug: string) => void;
 };
 
-const placeholder = (index: number): ReactElement => (
-  <button
-    key={`placeholder-${index}`}
-    type="button"
-    className="answer-options__option answer-options__option--placeholder"
-    disabled
-    aria-hidden
-  />
-);
+const placeholder = (index: number): ReactElement => {
+  const key = `placeholder-${index}`;
+  return (
+    <button
+      key={key}
+      type="button"
+      className="answer-options__option answer-options__option--placeholder"
+      disabled
+      aria-hidden
+    />
+  );
+};
 
 export function AnswerOptions({
   quiz,
@@ -34,26 +37,16 @@ export function AnswerOptions({
     const choice = choices[index];
     if (!choice) return placeholder(index);
     const outcome = choiceOutcome(quiz, choice.slug);
-    const style = {
-      "--index": index,
-      "--offset-from-center": index - (CHOICES_PER_ROUND - 1) / 2,
-    } as CSSProperties;
     const celebrate =
       outcome === ChoiceOutcome.Right && choice.slug === quiz.pickedSlug;
+    const state = { index, outcome, locked: quiz.cardLeaving, celebrate };
     return (
-      <button
+      <AnswerOption
         key={index}
-        type="button"
-        className={`answer-options__option answer-options__option--${outcome}`}
-        style={style}
-        disabled={outcome !== ChoiceOutcome.Pending || quiz.cardLeaving}
-        onClick={() => onAnswer(choice.slug)}
-      >
-        <span key={choice.slug} className="answer-options__name">
-          {choice.personal.name}
-        </span>
-        {celebrate ? <Confetti /> : null}
-      </button>
+        choice={choice}
+        state={state}
+        onAnswer={onAnswer}
+      />
     );
   });
 
