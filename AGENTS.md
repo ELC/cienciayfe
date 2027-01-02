@@ -94,7 +94,28 @@
 - A component's private custom hooks live in a `hooks.ts` next to it, not in the
   `.tsx`; hooks shared across the feature go in the feature's `hooks/` folder.
 - Keep logic out of the returned TSX: compute class names, conditionals and
-  derived values in local variables before `return`.
+  derived values in local variables before `return`. JSX braces (and spread
+  props) hold only (`local/jsx-plain-expressions`):
+  - variables and member access, including a plain index (`{labels.nav}`,
+    `{fragments[index]}`), and literals;
+  - a call on those with plain arguments (`{list.keyOf(item)}`,
+    `{isShown(index)}`), so name the helper for what it answers;
+  - `{flag && <Element />}`, where `flag` is a named boolean (never a number:
+    `0 &&` renders `0`).
+
+  No ternaries, templates, arithmetic, nested calls, inline handlers or object
+  literals. A list row that needs its own handler becomes its own component.
+
+- A `.map` that renders elements returns one element straight from an arrow with
+  no body (`local/jsx-map-component`): a plain tag is fine, but a row with logic
+  becomes a component. Don't wrap a single HTML tag in a component just to
+  satisfy this.
+- Never pick elements with a ternary (`local/jsx-no-ternary`): show or hide one
+  element with `flag && <Element />`, and choose between two with a component
+  that picks its output with early `if` returns.
+- Don't add a type or a component only to get under a limit: group parameters or
+  props when they form a real concept, and split a function where a piece
+  deserves its own name.
 
 ## TypeScript
 
