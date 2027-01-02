@@ -27,6 +27,13 @@ function pinnedTrack(): Track | null {
   };
 }
 
+/** The slide the page is scrolled to, the nearest one mid-swipe. */
+const currentSlide = (track: Track): number =>
+  Math.round(((scrollY - track.top) / track.range) * track.last);
+
+const slideTop = (track: Track, index: number): number =>
+  track.top + (track.range * index) / track.last;
+
 function stepOf(event: KeyboardEvent): number {
   const typing =
     event.target instanceof HTMLElement && event.target.isContentEditable;
@@ -48,31 +55,29 @@ export function useTimelineKeys(): void {
   useEffect(() => {
     let target: number | null = null;
     let cancel = (): void => {};
+    const slideTo = (track: Track, next: number): void => {
+      target = next;
+      cancel();
+      cancel = animateScroll(slideTop(track, next), SLIDE_MS, easeInOutSine);
+      setTimeout(() => {
+        if (target === next) {
+          target = null;
+        }
+      }, SLIDE_MS);
+    };
     const onKey = (event: KeyboardEvent): void => {
       const step = stepOf(event);
       const track = step === 0 ? null : pinnedTrack();
       if (track === null) {
         return;
       }
-      const position = ((scrollY - track.top) / track.range) * track.last;
-      const next = (target ?? Math.round(position)) + step;
+      const next = (target ?? currentSlide(track)) + step;
       if (next < 0 || next > track.last) {
         target = null;
         return;
       }
       event.preventDefault();
-      target = next;
-      cancel();
-      cancel = animateScroll(
-        track.top + (track.range * next) / track.last,
-        SLIDE_MS,
-        easeInOutSine,
-      );
-      setTimeout(() => {
-        if (target === next) {
-          target = null;
-        }
-      }, SLIDE_MS);
+      slideTo(track, next);
     };
     addEventListener("keydown", onKey);
     return () => {

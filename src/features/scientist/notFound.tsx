@@ -15,12 +15,13 @@ export function ScientistNotFound({
     return null;
   }
   const content = data;
+  const params = { lang: language };
   return (
     <section className="page scientist-page">
       <h1 className="page__title">{content.notFound}</h1>
       <Link
         to="/$lang/catalog/"
-        params={{ lang: language }}
+        params={params}
         className="scientist-page__back"
       >
         {content.back}

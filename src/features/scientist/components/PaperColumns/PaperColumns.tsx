@@ -1,6 +1,11 @@
 import type { ReactElement } from "react";
 import type { Reference } from "@reference";
-import { type LifeEvent, galleryOf, type Scientist } from "@scientist";
+import {
+  type LifeEvent,
+  galleryOf,
+  type Scientist,
+  type StoryMoment,
+} from "@scientist";
 
 import { storyOf } from "../../data/index.js";
 import {
@@ -22,43 +27,49 @@ function uniqueReferences(references: Reference[]): Reference[] {
   ];
 }
 
-export function PaperColumns({ scientist }: PaperColumnsProps): ReactElement {
-  const events = scientist.life;
-  const moments = storyOf(events);
-  const epilogue = scientist.epilogue;
-  const { denomination } = epilogue;
+/** The story's sources, numbered in first-cited order, and a reference's
+ * number among them. */
+type StoryNotes = {
+  references: Reference[];
+  noteOf: (reference: Reference) => number;
+};
+
+/** `lead` is cited first, in the byline, then each moment's source. */
+function storyNotes(lead: Reference, moments: StoryMoment[]): StoryNotes {
   const references = uniqueReferences([
-    denomination.reference,
+    lead,
     ...moments.map((moment) => moment.reference),
   ]);
   const noteOf = (reference: Reference): number =>
     references.findIndex((candidate) => candidate.title === reference.title) +
     1;
+  return { references, noteOf };
+}
+
+export function PaperColumns({ scientist }: PaperColumnsProps): ReactElement {
+  const { life: events, epilogue } = scientist;
+  const moments = storyOf(events);
+  const { denomination } = epilogue;
+  const { references, noteOf } = storyNotes(denomination.reference, moments);
   const imagesOf = (event: LifeEvent): ReturnType<typeof galleryOf> =>
     galleryOf(scientist, event);
+  const momentNote = (moment: StoryMoment): number => noteOf(moment.reference);
+  const bylineNote = noteOf(denomination.reference);
   const byline = (
     <>
       {denomination.label}
-      <Note
-        reference={denomination.reference}
-        number={noteOf(denomination.reference)}
-      />
+      <Note reference={denomination.reference} number={bylineNote} />
     </>
   );
   const slots = {
     timelineColumn: <ScrollTimeline events={events} imagesOf={imagesOf} />,
-    storyColumn: (
-      <StoryMoments
-        moments={moments}
-        noteOf={(moment) => noteOf(moment.reference)}
-      />
-    ),
+    storyColumn: <StoryMoments moments={moments} noteOf={momentNote} />,
     carousel: (
       <TimelineCarousel
         events={events}
         moments={moments}
         imagesOf={imagesOf}
-        noteOf={(moment) => noteOf(moment.reference)}
+        noteOf={momentNote}
       />
     ),
     storyReferences: references,

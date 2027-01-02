@@ -28,9 +28,10 @@ export function SectionHeading({
       .getElementById(fragment)
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+  const href = `#${fragment}`;
   return (
     <h2 {...heading}>
-      <a className="section-heading" href={`#${fragment}`} onClick={select}>
+      <a className="section-heading" href={href} onClick={select}>
         {children}
       </a>
     </h2>

@@ -6,6 +6,14 @@ const restingSelector = "[data-timeline-resting]";
 const sectionSelector = "[data-fragment]";
 const SETTLE_MS = 150;
 
+/** The page scroll where the pinned `timeline` rests on `row`. */
+function restingTop(timeline: HTMLElement, row: HTMLElement): number {
+  const rect = timeline.getBoundingClientRect();
+  const last = Math.max(Number(timeline.dataset.timelineCount) - 1, 1);
+  const share = Number(row.dataset.timelineIndex) / last;
+  return rect.top + scrollY + (rect.height - innerHeight) * share;
+}
+
 /** A timeline row scrolls to where the pinned track rests on it. */
 function scrollToFragment(id: string): void {
   const target = id === "" ? null : document.getElementById(id);
@@ -17,10 +25,7 @@ function scrollToFragment(id: string): void {
     target.scrollIntoView();
     return;
   }
-  const rect = timeline.getBoundingClientRect();
-  const last = Math.max(Number(timeline.dataset.timelineCount) - 1, 1);
-  const share = Number(target.dataset.timelineIndex) / last;
-  scrollTo({ top: rect.top + scrollY + (rect.height - innerHeight) * share });
+  scrollTo({ top: restingTop(timeline, target) });
 }
 
 function lastSectionScrolledPast(): string {

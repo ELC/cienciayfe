@@ -14,12 +14,13 @@ type NoteTipProps = { reference: Reference; id: string };
 function NoteTip({ reference, id }: NoteTipProps): ReactElement {
   const { citeUrl } = useScientistPage();
   const title = <span className="note__title">{reference.title}</span>;
+  const href = citeUrl(reference);
   return (
     <a
       className="note__tip"
       role="tooltip"
       id={id}
-      href={citeUrl(reference)}
+      href={href}
       target="_blank"
       rel="noreferrer"
     >
@@ -33,10 +34,11 @@ type NoteNumberProps = { reference: Reference; number: number; id: string };
 
 function NoteNumber({ reference, number, id }: NoteNumberProps): ReactElement {
   const { citeUrl } = useScientistPage();
+  const href = citeUrl(reference);
   return (
     <a
       className="note__number"
-      href={citeUrl(reference)}
+      href={href}
       target="_blank"
       rel="noreferrer"
       aria-describedby={id}

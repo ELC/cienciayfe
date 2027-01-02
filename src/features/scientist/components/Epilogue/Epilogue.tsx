@@ -21,17 +21,18 @@ export function Epilogue({ epilogue }: EpilogueProps): ReactElement {
     </p>
   ));
   const citation = `${verse.citation} (${verse.translation})`;
+  const titleId = `${epilogueAnchor}-titulo`;
   return (
     <section
       className="epilogue"
       id={epilogueAnchor}
-      aria-labelledby={`${epilogueAnchor}-titulo`}
+      aria-labelledby={titleId}
       data-fragment
     >
       <SectionHeading
         fragment={epilogueAnchor}
         className="epilogue__title"
-        id={`${epilogueAnchor}-titulo`}
+        id={titleId}
       >
         {epilogueTitle}
       </SectionHeading>

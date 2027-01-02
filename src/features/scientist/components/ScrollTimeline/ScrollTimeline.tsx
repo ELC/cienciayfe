@@ -31,13 +31,14 @@ function TimelineRow(props: TimelineRowProps): ReactElement {
   const base = `scroll-timeline__row scroll-timeline__row--${event.kind}`;
   const className = resting ? `${base} scroll-timeline__row--resting` : base;
   const restingFlag = resting ? "" : undefined;
+  const style = rowStyle(index);
   return (
     <li
       id={props.fragment}
       className={className}
       data-timeline-index={index}
       data-timeline-resting={restingFlag}
-      style={rowStyle(index)}
+      style={style}
     >
       <span className="scroll-timeline__mark">{event.year}</span>
       <TimelineCard event={event} images={props.images} />
@@ -57,13 +58,14 @@ export function ScrollTimeline({
   const timeline = useRef<HTMLElement>(null);
   const resting = useRestingIndex(timeline, events.length);
   const fragments = eventFragments(events);
+  const isResting = (index: number): boolean => index === resting;
   const rows = events.map((event, index) => (
     <TimelineRow
-      key={`${event.year}-${event.title}`}
+      key={fragments[index]}
       event={event}
       index={index}
       fragment={fragments[index]}
-      resting={index === resting}
+      resting={isResting(index)}
       images={imagesOf(event)}
     />
   ));

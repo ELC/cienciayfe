@@ -18,12 +18,15 @@ function NeighborLink({
   direction,
 }: NeighborLinkProps): ReactElement {
   const language = useLanguage();
+  const params = { lang: language, slug: scientist.slug };
+  const style = fieldColorStyle(scientist.personal.field);
+  const lifespan = formatLifespan(scientist);
   return (
     <Link
       to="/$lang/catalog/$slug/"
-      params={{ lang: language, slug: scientist.slug }}
+      params={params}
       className="scientist-neighbors__link"
-      style={fieldColorStyle(scientist.personal.field)}
+      style={style}
     >
       <img
         className="scientist-neighbors__portrait"
@@ -35,9 +38,7 @@ function NeighborLink({
         <span className="scientist-neighbors__name">
           {scientist.personal.name}
         </span>
-        <span className="scientist-neighbors__lifespan">
-          {formatLifespan(scientist)}
-        </span>
+        <span className="scientist-neighbors__lifespan">{lifespan}</span>
       </span>
       <span className="scientist-neighbors__hook">
         {scientist.personal.hook}

@@ -33,9 +33,10 @@ export function TimelineCard({
     labels: { kinds },
   } = useScientistPage();
   const className = cardClass(event, images.length > 0);
+  const kind = kinds[event.kind];
   const content = (
     <>
-      <p className="timeline-card__kind">{kinds[event.kind]}</p>
+      <p className="timeline-card__kind">{kind}</p>
       <p className="timeline-card__title">{event.title}</p>
       <p className="timeline-card__place">📍 {event.place}</p>
     </>

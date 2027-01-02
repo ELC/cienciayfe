@@ -45,6 +45,7 @@ function PaperHeader({
   const { appendix } = text;
   const field = labels.fields[scientist.personal.field];
   const byline = `${formatLifespan(scientist)} · ${field}`;
+  const jumpHref = `#${epilogueAnchor}`;
   return (
     <>
       <img
@@ -58,14 +59,22 @@ function PaperHeader({
           {byline} · {bylineSuffix}
         </p>
         <p className="paper__abstract">{scientist.personal.hook}</p>
-        <a
-          className="paper__jump"
-          href={`#${epilogueAnchor}`}
-          onClick={smoothJump}
-        >
+        <a className="paper__jump" href={jumpHref} onClick={smoothJump}>
           {appendix.jump}
         </a>
       </header>
+    </>
+  );
+}
+
+type PaperBodyProps = { single: boolean; slots: PaperProps["slots"] };
+
+function PaperBody({ single, slots }: PaperBodyProps): ReactElement {
+  if (single) return <>{slots.carousel}</>;
+  return (
+    <>
+      {slots.timelineColumn}
+      {slots.storyColumn}
     </>
   );
 }
@@ -78,22 +87,12 @@ export function Paper({ scientist, detail, slots }: PaperProps): ReactElement {
   const columnsClass = single
     ? "paper__columns paper__columns--carousel"
     : "paper__columns";
-  const content = single ? (
-    slots.carousel
-  ) : (
-    <>
-      {slots.timelineColumn}
-      {slots.storyColumn}
-    </>
-  );
+  const fieldStyle = fieldColorStyle(scientist.personal.field);
   return (
-    <article
-      className="page page--wide paper"
-      style={fieldColorStyle(scientist.personal.field)}
-    >
+    <article className="page page--wide paper" style={fieldStyle}>
       <PaperHeader scientist={scientist} bylineSuffix={slots.bylineSuffix} />
       <div ref={columns} className={columnsClass}>
-        {content}
+        <PaperBody single={single} slots={slots} />
       </div>
       {slots.epilogue}
       <PaperAppendix detail={detail} storyReferences={slots.storyReferences} />
