@@ -66,3 +66,26 @@ export function useCountdown(
   }, [active, left, seconds]);
   return left;
 }
+
+const DISMISS_SECONDS = 15;
+
+/** The suggestion, open until answered, the answer's handler and the
+ * seconds `left` before it answers to stay on `page`. */
+type OfferedLanguage = {
+  suggestion: Suggestion | null;
+  open: boolean;
+  choose: (language: Language) => void;
+  left: number;
+};
+
+export function useOfferedLanguage(page: Language): OfferedLanguage {
+  const suggestion = useSuggestion(page);
+  const [answered, setAnswered] = useState(false);
+  const open = suggestion !== null && !answered;
+  const choose = (language: Language): void => {
+    saveLanguage(language);
+    setAnswered(true);
+  };
+  const left = useCountdown(open, DISMISS_SECONDS, () => choose(page));
+  return { suggestion, open, choose, left };
+}

@@ -1,4 +1,10 @@
-import { type RefObject, useEffect } from "react";
+import {
+  type RefObject,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import { Key } from "@shared";
 
@@ -29,4 +35,20 @@ export function useDismiss(
       document.removeEventListener("keydown", onKey);
     };
   }, [container, open, close]);
+}
+
+type PickerMenu = {
+  container: RefObject<HTMLDivElement | null>;
+  open: boolean;
+  toggle: () => void;
+  close: () => void;
+};
+
+export function usePickerMenu(): PickerMenu {
+  const container = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
+  useDismiss(container, open, close);
+  const toggle = (): void => setOpen(!open);
+  return { container, open, toggle, close };
 }

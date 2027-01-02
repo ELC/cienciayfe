@@ -1,5 +1,5 @@
 import { useRouterState } from "@tanstack/react-router";
-import { type RefObject, useLayoutEffect, useState } from "react";
+import { type RefObject, useLayoutEffect, useRef, useState } from "react";
 
 const oneLineStyle = "position:static;width:max-content;grid-auto-flow:column";
 
@@ -13,11 +13,16 @@ function oneLineWidth(links: HTMLElement): number {
   return width;
 }
 
+type CompactNav = {
+  nav: RefObject<HTMLElement | null>;
+  links: RefObject<HTMLDivElement | null>;
+  compact: boolean;
+};
+
 /** Compact (mobile first, also on the server) until the links fit. */
-export function useCompactNav(
-  nav: RefObject<HTMLElement | null>,
-  links: RefObject<HTMLElement | null>,
-): boolean {
+export function useCompactNav(): CompactNav {
+  const nav = useRef<HTMLElement>(null);
+  const links = useRef<HTMLDivElement>(null);
   const [compact, setCompact] = useState(true);
   useLayoutEffect(() => {
     const navElement = nav.current;
@@ -32,8 +37,8 @@ export function useCompactNav(
     const observer = new ResizeObserver(check);
     observer.observe(navElement);
     return () => observer.disconnect();
-  }, [nav, links]);
-  return compact;
+  }, []);
+  return { nav, links, compact };
 }
 
 type Menu = { open: boolean; toggle: () => void; close: () => void };

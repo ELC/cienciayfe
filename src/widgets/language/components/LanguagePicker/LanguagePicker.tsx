@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { type ReactElement, useCallback, useRef, useState } from "react";
+import type { ReactElement } from "react";
 
 import {
   type Language,
@@ -8,71 +8,89 @@ import {
   languages,
   saveLanguage,
   useLanguage,
+  withLanguage,
 } from "@i18n";
 
 import { useLanguageContent } from "../../hooks/index.js";
-import { useDismiss } from "./hooks.js";
+import { usePickerMenu } from "./hooks.js";
 
 import "./LanguagePicker.scss";
 
-type LanguageItemsProps = { current: Language; onPick: () => void };
+type LanguageMenuProps = { current: Language; onPick: () => void };
+
+type LanguageItemProps = {
+  lang: Language;
+  current: Language;
+  onPick: () => void;
+};
+
+/** A link to the current page in `lang`, remembered once picked. */
+function LanguageItem({
+  lang,
+  current,
+  onPick,
+}: LanguageItemProps): ReactElement {
+  const pick = (): void => {
+    saveLanguage(lang);
+    onPick();
+  };
+  const isCurrent = lang === current;
+  const currentClass = isCurrent ? " language-picker__link--current" : "";
+  const className = `language-picker__link${currentClass}`;
+  const ariaCurrent = isCurrent ? "true" : undefined;
+  const params = withLanguage(lang);
+  const text = languageLabel(lang);
+  return (
+    <li>
+      <Link
+        to="./"
+        params={params}
+        className={className}
+        hrefLang={lang}
+        lang={lang}
+        aria-current={ariaCurrent}
+        onClick={pick}
+      >
+        {text}
+      </Link>
+    </li>
+  );
+}
 
 /** One link per language, pointing at the current page in that language. */
-function LanguageItems({ current, onPick }: LanguageItemsProps): ReactElement {
-  const items = languages.map((lang) => {
-    const pick = (): void => {
-      saveLanguage(lang);
-      onPick();
-    };
-    const currentClass =
-      lang === current ? " language-picker__link--current" : "";
-    return (
-      <li key={lang}>
-        <Link
-          to="./"
-          params={(previous) => ({ ...previous, lang })}
-          className={`language-picker__link${currentClass}`}
-          hrefLang={lang}
-          lang={lang}
-          aria-current={lang === current ? "true" : undefined}
-          onClick={pick}
-        >
-          {languageLabel(lang)}
-        </Link>
-      </li>
-    );
-  });
-  return <>{items}</>;
+function LanguageMenu({ current, onPick }: LanguageMenuProps): ReactElement {
+  const items = languages.map((lang) => (
+    <LanguageItem key={lang} lang={lang} current={current} onPick={onPick} />
+  ));
+  return (
+    <ul id="language-picker-menu" className="language-picker__menu">
+      {items}
+    </ul>
+  );
 }
 
 /** Switches the current page's language prefix and remembers the choice. */
 export function LanguagePicker(): ReactElement {
   const current = useLanguage();
   const { label } = useLanguageContent();
-  const container = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(false);
-  const close = useCallback(() => setOpen(false), []);
-  useDismiss(container, open, close);
-
-  const menu = open ? (
-    <ul id="language-picker-menu" className="language-picker__menu">
-      <LanguageItems current={current} onPick={close} />
-    </ul>
-  ) : null;
+  const picker = usePickerMenu();
+  const buttonLabel = `${label}: ${languageNames[current]}`;
+  const code = current.toUpperCase();
+  const { open } = picker;
 
   return (
-    <div ref={container} className="language-picker">
+    <div ref={picker.container} className="language-picker">
       <button
         type="button"
         className="language-picker__button"
-        aria-label={`${label}: ${languageNames[current]}`}
-        aria-expanded={open}
+        aria-label={buttonLabel}
+        aria-expanded={picker.open}
         aria-controls="language-picker-menu"
-        onClick={() => setOpen(!open)}
+        onClick={picker.toggle}
       >
-        🌐 {current.toUpperCase()} ▾
+        🌐 {code} ▾
       </button>
-      {menu}
+      {open && <LanguageMenu current={current} onPick={picker.close} />}
     </div>
   );
 }
