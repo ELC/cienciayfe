@@ -1,3 +1,5 @@
+import { resolve } from "node:path";
+
 import boundaries from "eslint-plugin-boundaries";
 
 /** @type {import("eslint").Linter.Config} */
@@ -5,6 +7,7 @@ export const architectureBoundaries = {
   files: ["src/**/*.{ts,tsx}"],
   plugins: { boundaries },
   settings: {
+    "boundaries/root-path": resolve(import.meta.dirname, "../.."),
     "import/resolver": {
       typescript: { project: "tsconfig.app.json" },
     },
