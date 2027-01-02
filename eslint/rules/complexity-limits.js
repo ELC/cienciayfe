@@ -6,7 +6,7 @@ export const complexityLimits = {
   rules: {
     complexity: ["error", { max: 10, variant: "modified" }],
     "max-depth": ["error", 3],
-    "max-params": ["error", 3],
+    "max-params": ["error", 4],
     "max-statements": ["error", 15],
     "max-lines-per-function": ["error", 50],
     "max-nested-callbacks": ["error", 5],

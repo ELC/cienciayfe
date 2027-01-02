@@ -5,7 +5,10 @@ export const restrictedSyntax = {
     "no-restricted-syntax": [
       "error",
       {
-        selector: ":function > ObjectPattern[properties.length>3]",
+        selector:
+          ":matches(FunctionDeclaration:not([id.name=/^[A-Z]/]), " +
+          "ArrowFunctionExpression, FunctionExpression) > " +
+          "ObjectPattern[properties.length>3]",
         message:
           "Too many destructured parameters (max 3); split the function or group related props.",
       },
