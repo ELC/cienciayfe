@@ -42,13 +42,18 @@ export async function loadApp() {
   const { allChurchHistory } = await load("/src/content/church/all.ts");
   const reference = await load("/src/domain/reference/index.ts");
   const i18n = await load("/src/shared/i18n/index.ts");
-  const church = allChurchHistory();
+  const site = siteOf(scientists, allChurchHistory(), reference);
+  return { site, i18n, root, close: () => server.close() };
+}
+
+/** The content, by Language, and its citation links. */
+function siteOf(scientists, church, reference) {
   const scientistsIn = (language) => scientists.allScientists(language);
   const quotesIn = (language) => [
     ...scientistsIn(language).flatMap((scientist) => scientist.quotes),
     ...church[language].quotes,
   ];
-  const site = {
+  return {
     scientists: scientistsIn,
     church: (language) => church[language],
     isTranslatable: reference.isTranslatable,
@@ -56,7 +61,6 @@ export async function loadApp() {
     citationUrl: (ref, language) =>
       reference.citationUrl(ref, language, quotesIn(language)),
   };
-  return { site, i18n, root, close: () => server.close() };
 }
 
 function isReference(value) {

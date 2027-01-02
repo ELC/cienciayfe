@@ -51,6 +51,19 @@ function rangeOf(page, near) {
   return [Math.max(0, from), Math.min(page.length, to)];
 }
 
+/** The window of `length` tokens at `start`, scored against the `size`
+ * wanted words, or null unless it starts and ends on one of them. */
+function windowAt(page, wanted, size, [start, length]) {
+  const first = page[start];
+  const last = page[start + length - 1];
+  if (!wanted.has(first.word) || !wanted.has(last.word)) {
+    return null;
+  }
+  const shared = overlap(wanted, page.slice(start, start + length));
+  const score = shared / Math.max(size, length);
+  return { score, shared, start: first.start, end: last.end };
+}
+
 /** Windows a little shorter or longer than the target, word-aligned. */
 function bestWindow(page, wanted, near) {
   const size = [...wanted.values()].reduce((sum, count) => sum + count, 0);
@@ -58,16 +71,9 @@ function bestWindow(page, wanted, near) {
   let best = null;
   for (let length = Math.max(1, size - 3); length <= size + 4; length++) {
     for (let start = from; start + length <= to; start++) {
-      const first = page[start];
-      const last = page[start + length - 1];
-      if (!wanted.has(first.word) || !wanted.has(last.word)) {
-        continue;
-      }
-      const window = page.slice(start, start + length);
-      const shared = overlap(wanted, window);
-      const score = shared / Math.max(size, length);
-      if (best === null || score > best.score) {
-        best = { score, shared, start: first.start, end: last.end };
+      const window = windowAt(page, wanted, size, [start, length]);
+      if (window !== null && (best === null || window.score > best.score)) {
+        best = window;
       }
     }
   }

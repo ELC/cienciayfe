@@ -2,9 +2,13 @@ const endpoint = "https://translate.googleapis.com/translate_a/single";
 
 /** Google Translate's keyless endpoint: the translation and detected source. */
 export async function translate(text, to, from = "auto") {
-  const params = new URLSearchParams({ client: "gtx", sl: from, tl: to });
-  params.append("dt", "t");
-  params.append("q", text);
+  const params = new URLSearchParams([
+    ["client", "gtx"],
+    ["sl", from],
+    ["tl", to],
+    ["dt", "t"],
+    ["q", text],
+  ]);
   for (let attempt = 1; ; attempt++) {
     const response = await fetch(`${endpoint}?${params}`);
     if (response.ok) {
