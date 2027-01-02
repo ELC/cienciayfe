@@ -1,3 +1,4 @@
+export { type HiddenProps, hiddenIf } from "./a11y.js";
 export { usePageViewTracking } from "./analytics.js";
 export { routerBasename, siteName, siteUrl } from "./config.js";
 export { fuzzyMatcher } from "./fuzzy.js";

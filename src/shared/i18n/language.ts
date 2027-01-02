@@ -37,6 +37,15 @@ export function languageOf(param: string): Language {
   return isLanguage(param) ? param : defaultLanguage;
 }
 
+type LanguageParam = { lang: Language };
+
+/** Route params updater: the current page's params, in `language`. */
+export function withLanguage(
+  language: Language,
+): <T extends object>(params: T) => T & LanguageParam {
+  return (params) => ({ ...params, lang: language });
+}
+
 /** "ES Español": code and own name, never a flag. */
 export function languageLabel(language: Language): string {
   return `${language.toUpperCase()} ${languageNames[language]}`;

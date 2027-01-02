@@ -10,6 +10,7 @@ export {
   languages,
   localize,
   type Localized,
+  withLanguage,
 } from "./language.js";
 export {
   browserLanguage,
