@@ -1,8 +1,27 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { type ReactElement, useEffect } from "react";
 
-import { languageLabel, languages, preferredLanguage } from "@i18n";
+import {
+  type Language,
+  languageLabel,
+  languages,
+  preferredLanguage,
+} from "@i18n";
 import { siteName } from "@shared";
+
+type LanguageLinkProps = { lang: Language };
+
+function LanguageLink({ lang }: LanguageLinkProps): ReactElement {
+  const params = { lang };
+  const label = languageLabel(lang);
+  return (
+    <li>
+      <Link to="/$lang/" params={params} hrefLang={lang} lang={lang}>
+        {label}
+      </Link>
+    </li>
+  );
+}
 
 /**
  * Static hosting can't negotiate languages, so the browser picks: the
@@ -17,11 +36,7 @@ function LanguageRedirect(): ReactElement {
   }, [navigate]);
 
   const links = languages.map((lang) => (
-    <li key={lang}>
-      <Link to="/$lang/" params={{ lang }} hrefLang={lang} lang={lang}>
-        {languageLabel(lang)}
-      </Link>
-    </li>
+    <LanguageLink key={lang} lang={lang} />
   ));
   return <ul className="page">{links}</ul>;
 }
