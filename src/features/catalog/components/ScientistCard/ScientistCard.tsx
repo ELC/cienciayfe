@@ -54,11 +54,12 @@ export function ScientistCard({
     viewTransitionClass: "scientist-card",
   } as CSSProperties;
   const years = formatLifespan(scientist);
+  const params = { lang: language, slug: scientist.slug };
 
   return (
     <Link
       to="/$lang/catalog/$slug/"
-      params={{ lang: language, slug: scientist.slug }}
+      params={params}
       className={cardClass}
       style={cardStyle}
       ref={ref}
