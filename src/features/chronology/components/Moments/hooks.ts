@@ -65,3 +65,21 @@ export function useOpenAtSlide(
     element.scrollTo({ left, behavior: "instant" });
   }, [track, focus, carousel]);
 }
+
+type MomentsTrack = {
+  track: Track;
+  slide: number;
+  handlers: Partial<SwipeHandlers & Slide>;
+};
+
+type TrackOptions = { focus: number; carousel: boolean; onClose: () => void };
+
+export function useMomentsTrack(options: TrackOptions): MomentsTrack {
+  const { focus, carousel, onClose } = options;
+  const track = useRef<HTMLUListElement>(null);
+  const { slide, onScroll } = useSlide(track);
+  const swipe = useSwipeClose(onClose);
+  useOpenAtSlide(track, focus, carousel);
+  const handlers = carousel ? { ...swipe, onScroll } : {};
+  return { track, slide, handlers };
+}

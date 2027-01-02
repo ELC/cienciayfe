@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
 
 import type { ChurchEvent } from "@church";
+import { hiddenIf } from "@shared";
 import {
   boxStyle,
   type Frame,
@@ -9,6 +10,7 @@ import {
   MIN_SPAN_PX,
   timeAt,
 } from "../../layout/index.js";
+import { type Select, type Selection, SelectionKind } from "../index.js";
 
 import "./ChurchMark.scss";
 
@@ -18,7 +20,14 @@ const LINE = 17;
 /** The chart's frame and its full width across the axis. */
 export type Band = { frame: Frame; crossLength: number };
 
-type ChurchMarkProps = { member: Grouped; band: Band; onClick: () => void };
+type ChurchMarkProps = { member: Grouped; band: Band; onSelect: Select };
+
+/** Clicking a mark opens its whole group, led by its first milestone. */
+const churchSelection = ({ group }: Grouped): Selection => ({
+  kind: SelectionKind.Church,
+  id: group.map((member) => member.title).join("|"),
+  events: group,
+});
 
 function markStyle(event: ChurchEvent, band: Band): CSSProperties {
   const { frame, crossLength } = band;
@@ -45,7 +54,7 @@ function markStyle(event: ChurchEvent, band: Band): CSSProperties {
 export function ChurchMark({
   member,
   band,
-  onClick,
+  onSelect,
 }: ChurchMarkProps): ReactElement {
   const { event, group, merged } = member;
   const kind = event.end === undefined ? "line" : "band";
@@ -56,20 +65,21 @@ export function ChurchMark({
   ].join(" ");
   const count = group.length;
   const label = count > 1 ? `${event.title} (+${count - 1})` : event.title;
+  const style = markStyle(event, band);
+  const hidden = hiddenIf(merged);
+  const handleClick = (): void => onSelect(churchSelection(member));
+  const showCount = count > 1 && !merged;
   return (
     <button
       type="button"
       className={className}
-      style={markStyle(event, band)}
+      style={style}
       aria-label={label}
-      aria-hidden={merged || undefined}
-      tabIndex={merged ? -1 : undefined}
+      {...hidden}
       title={label}
-      onClick={onClick}
+      onClick={handleClick}
     >
-      {count > 1 && !merged && (
-        <span className="church-mark__count">{count}</span>
-      )}
+      {showCount && <span className="church-mark__count">{count}</span>}
     </button>
   );
 }

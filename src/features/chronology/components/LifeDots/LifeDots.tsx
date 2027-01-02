@@ -1,11 +1,9 @@
 import type { ReactElement } from "react";
 
 import type { Placed, Track } from "../../layout/index.js";
-import { type Select, SelectionKind } from "../index.js";
+import { LifeDot, type Select, SelectionKind } from "../index.js";
 import { type Dot, dotsOf } from "./dots.js";
-
-import { useChronologyPage } from "../../hooks/index.js";
-import "./LifeDots.scss";
+import { useDotLabel } from "./hooks.js";
 
 type DotHandlers = {
   onSelect: Select;
@@ -17,51 +15,25 @@ type DotHandlers = {
 
 type LifeDotsProps = { person: Placed; track: Track; on: DotHandlers };
 
+type PersonDotProps = { dot: Dot; person: Placed; on: DotHandlers };
+
+function PersonDot({ dot, person, on }: PersonDotProps): ReactElement {
+  const { cluster } = dot;
+  const size = cluster.events.length;
+  const label = useDotLabel(person, size);
+  const color = `var(--field-${person.field})`;
+  const look = { style: dot.style, color, label, dimmed: on.dimmed };
+  const id = `${person.slug}-${cluster.year}`;
+  const select = (): void =>
+    on.onSelect({ kind: SelectionKind.Life, id, person, cluster });
+  const actions = { onSelect: select, onHover: on.onHover };
+  const group = { size, merged: dot.merged };
+  return <LifeDot look={look} group={group} on={actions} />;
+}
+
 export function LifeDots({ person, track, on }: LifeDotsProps): ReactElement {
-  const { onSelect, onHover, dimmed } = on;
-  const {
-    text: { life: content },
-  } = useChronologyPage();
-  const borderColor = `var(--field-${person.field})`;
-  const select =
-    ({ cluster }: Dot) =>
-    (): void =>
-      onSelect({
-        kind: SelectionKind.Life,
-        id: `${person.slug}-${cluster.year}`,
-        person,
-        cluster,
-      });
-  const label = ({ cluster }: Dot): string => {
-    const count = cluster.events.length;
-    const word = count === 1 ? content.moment : content.moments;
-    return `${person.name}: ${count} ${word}`;
-  };
-  const buttons = dotsOf(person, track).map((dot) => {
-    const merged = dot.merged ? "life-dot--merged" : "";
-    const className = `life-dot ${merged} ${dimmed ? "life-dot--dimmed" : ""}`;
-    const size = dot.cluster.events.length;
-    const background = size > 1 ? borderColor : undefined;
-    return (
-      <button
-        key={dot.key}
-        type="button"
-        className={className}
-        style={{ ...dot.style, borderColor, background }}
-        tabIndex={dot.merged ? -1 : undefined}
-        aria-hidden={dot.merged || undefined}
-        aria-label={label(dot)}
-        onClick={select(dot)}
-        onMouseEnter={() => onHover(true)}
-        onMouseLeave={() => onHover(false)}
-        onFocus={() => onHover(true)}
-        onBlur={() => onHover(false)}
-      >
-        {size > 1 && !dot.merged && (
-          <span className="life-dot__count">{size}</span>
-        )}
-      </button>
-    );
-  });
+  const buttons = dotsOf(person, track).map((dot) => (
+    <PersonDot key={dot.key} dot={dot} person={person} on={on} />
+  ));
   return <>{buttons}</>;
 }

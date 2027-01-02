@@ -7,13 +7,25 @@ import {
   useState,
 } from "react";
 
-import { type AnimatedNumber, useChronologyPage } from "../../hooks/index.js";
 import {
+  type AnimatedNumber,
+  useAnimatedNumber,
+  useChronologyPage,
+  useViewportHeight,
+  useWidth,
+} from "../../hooks/index.js";
+import {
+  DEFAULT_ZOOM,
+  END,
+  FIT_RATIO,
+  PACK_SCALE,
   PAD,
   type Spine,
   START,
+  TAIL,
   timeAt,
   verticalSpine,
+  ZOOMS,
 } from "../../layout/index.js";
 
 /** Share of the viewport height where the chart is read. */
@@ -96,4 +108,28 @@ export function useZoomAnchor(
     const delta = timeAt(scale, anchor.current) - readingOffset(element);
     window.scrollTo({ top: withinTimeline(element, delta) });
   }, [scroller, scale]);
+}
+
+/** Matches --duration-slow, so zooming keeps pace with the other motion. */
+const ZOOM_MS = 300;
+
+/** The zoom's scale, never so small the chart is shorter than the screen. */
+function scaleFor(zoomIndex: number, height: number): number {
+  const zoomed = ZOOMS[zoomIndex] ?? ZOOMS[DEFAULT_ZOOM] ?? 1;
+  const room = height * FIT_RATIO - PAD - TAIL;
+  return Math.max(zoomed, room / (END - START));
+}
+
+type ChartScale = { chartWidth: number; motion: AnimatedNumber; spine: Spine };
+
+export function useChartScale(
+  zoomIndex: number,
+  scroller: RefObject<HTMLElement | null>,
+): ChartScale {
+  const chartWidth = useWidth(scroller);
+  const target = scaleFor(zoomIndex, useViewportHeight());
+  const motion = useAnimatedNumber(target, ZOOM_MS);
+  const spine = useSpine(chartWidth, Math.min(target, PACK_SCALE));
+  useZoomAnchor(scroller, motion);
+  return { motion, spine, chartWidth };
 }

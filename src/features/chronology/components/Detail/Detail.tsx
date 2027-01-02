@@ -14,6 +14,29 @@ import "./Detail.scss";
 
 type DetailProps = { selection: Selection; mode: DetailMode; panel: Panel };
 
+type DetailBodyProps = {
+  selection: Selection;
+  mode: DetailMode;
+  onClose: () => void;
+};
+
+function DetailBody({
+  selection,
+  mode,
+  onClose,
+}: DetailBodyProps): ReactElement {
+  if (selection.kind === SelectionKind.Life) {
+    const carousel = mode === DetailMode.Sheet;
+    return (
+      <LifeDetail selection={selection} carousel={carousel} onClose={onClose} />
+    );
+  }
+  const paged = mode === DetailMode.Drawer;
+  return (
+    <ChurchDetail events={selection.events} paged={paged} onClose={onClose} />
+  );
+}
+
 /** A bottom sheet on phones, a drawer from the right on wider screens. */
 export function Detail({ selection, mode, panel }: DetailProps): ReactElement {
   useOutsideClose(panel);
@@ -26,23 +49,9 @@ export function Detail({ selection, mode, panel }: DetailProps): ReactElement {
   const onAnimationEnd = (): void => {
     if (panel.closing) panel.onClosed();
   };
-  const body =
-    selection.kind === SelectionKind.Life ? (
-      <LifeDetail
-        selection={selection}
-        carousel={mode === DetailMode.Sheet}
-        onClose={panel.onClose}
-      />
-    ) : (
-      <ChurchDetail
-        events={selection.events}
-        paged={mode === DetailMode.Drawer}
-        onClose={panel.onClose}
-      />
-    );
   return (
     <div className={className} role="dialog" onAnimationEnd={onAnimationEnd}>
-      {body}
+      <DetailBody selection={selection} mode={mode} onClose={panel.onClose} />
     </div>
   );
 }

@@ -15,29 +15,30 @@ export function Pager<T>({
   pages,
   closing,
 }: PagerProps<T>): ReactElement | null {
-  const {
-    text: { life },
-  } = useChronologyPage();
+  const { life } = useChronologyPage().text;
   useArrowPages(pages);
   const shown = pages.last ? " life-detail__slot--shown" : "";
+  const slotClassName = `life-detail__slot${shown}`;
+  const slotInert = !pages.last;
+  const to = pages.start + pages.items.length;
+  const progress = `${pages.start + 1}–${to} / ${pages.total}`;
   if (pages.first && pages.last) {
     // One page: nothing to turn, only the closing link (if any) remains.
-    return closing ? (
+    if (!closing) return null;
+    return (
       <div className="life-detail__footer">
         <div className="life-detail__slot life-detail__slot--shown">
           {closing}
         </div>
       </div>
-    ) : null;
+    );
   }
   return (
     <div className="life-detail__footer">
-      <div className={`life-detail__slot${shown}`} inert={!pages.last}>
+      <div className={slotClassName} inert={slotInert}>
         {closing}
       </div>
-      <p className="life-detail__progress">
-        {pages.start + 1}–{pages.start + pages.items.length} / {pages.total}
-      </p>
+      <p className="life-detail__progress">{progress}</p>
       <div className="life-detail__actions">
         <button
           type="button"

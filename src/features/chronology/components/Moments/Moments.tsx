@@ -1,7 +1,7 @@
-import { type ReactElement, type ReactNode, useRef } from "react";
+import type { ReactElement, ReactNode } from "react";
 
 import { MomentDots } from "../index.js";
-import { useOpenAtSlide, useSlide, useSwipeClose } from "./hooks.js";
+import { useMomentsTrack } from "./hooks.js";
 
 import "./Moments.scss";
 
@@ -27,20 +27,21 @@ type MomentsProps<T> = {
  */
 export function Moments<T>(props: MomentsProps<T>): ReactElement {
   const { list, carousel, onClose } = props;
-  const track = useRef<HTMLUListElement>(null);
-  const { slide, onScroll } = useSlide(track);
-  const swipe = useSwipeClose(onClose);
-  useOpenAtSlide(track, list.focus, carousel);
+  const { track, slide, handlers } = useMomentsTrack({
+    focus: list.focus,
+    carousel,
+    onClose,
+  });
   const mode = carousel ? "carousel" : "list";
-  const handlers = carousel ? { ...swipe, onScroll } : {};
   const items = list.items.map((item) => (
     <li key={list.keyOf(item)} className="moments__item">
       {list.render(item)}
     </li>
   ));
+  const className = `moments moments--${mode}`;
   return (
     <>
-      <div className={`moments moments--${mode}`}>
+      <div className={className}>
         <ul ref={track} className="moments__list" {...handlers}>
           {items}
         </ul>

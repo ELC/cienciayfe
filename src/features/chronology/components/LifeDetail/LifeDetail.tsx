@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { type CSSProperties, type ReactElement, useRef } from "react";
+import type { CSSProperties, ReactElement } from "react";
 
 import { useLanguage } from "@i18n";
 import type { LifeEvent } from "@scientist";
@@ -12,9 +12,8 @@ import {
   type MomentSource,
   Moments,
   Pager,
-  usePages,
 } from "../index.js";
-import { type MomentList, useMoments } from "./hooks.js";
+import { type MomentList, useLifePages } from "./hooks.js";
 
 import { useChronologyPage } from "../../hooks/index.js";
 import "./LifeDetail.scss";
@@ -34,6 +33,23 @@ function sourceOf(
   return { items: events, focus, render, keyOf };
 }
 
+type FullStoryLinkProps = { slug: string };
+
+function FullStoryLink({ slug }: FullStoryLinkProps): ReactElement {
+  const { text } = useChronologyPage();
+  const language = useLanguage();
+  const params = { lang: language, slug };
+  return (
+    <Link
+      className="life-detail__link"
+      to="/$lang/catalog/$slug/"
+      params={params}
+    >
+      {text.life.fullStory}
+    </Link>
+  );
+}
+
 type LifeDetailProps = {
   selection: LifeSelection;
   carousel: boolean;
@@ -47,43 +63,29 @@ type LifeDetailProps = {
 export function LifeDetail(props: LifeDetailProps): ReactElement {
   const { selection, carousel, onClose } = props;
   const { person } = selection;
-  const { text } = useChronologyPage();
-  const language = useLanguage();
-  const list = useMoments(selection);
-  const body = useRef<HTMLDivElement>(null);
-  const pages = usePages(list.events, list.focus, body);
+  const life = useLifePages(selection, carousel);
+  const { list, pages } = life;
   const field = { "--field": `var(--field-${person.field})` } as CSSProperties;
   const portrait = (
     <img className="life-detail__portrait" src={person.portrait} alt="" />
   );
-  const params = { lang: language, slug: person.slug };
   const shown = carousel
     ? sourceOf(list, list.events, list.focus)
     : sourceOf(list, pages.items, 0);
-  const paged = carousel ? "" : "life-detail__moments--paged";
-  const story = (
-    <Link
-      className="life-detail__link"
-      to="/$lang/catalog/$slug/"
-      params={params}
-    >
-      {text.life.fullStory}
-    </Link>
-  );
+  const className = carousel
+    ? "life-detail__moments"
+    : "life-detail__moments life-detail__moments--paged";
+  const paged = !carousel;
+  const story = <FullStoryLink slug={person.slug} />;
   return (
     <>
       <DetailHeader media={portrait} onClose={onClose}>
         <LifeHeading selection={selection} />
       </DetailHeader>
-      <div
-        ref={body}
-        key={carousel ? 0 : pages.start}
-        className={`life-detail__moments ${paged}`}
-        style={field}
-      >
+      <div ref={life.body} key={life.key} className={className} style={field}>
         <Moments list={shown} carousel={carousel} onClose={onClose} />
       </div>
-      {!carousel && <Pager pages={pages} closing={story} />}
+      {paged && <Pager pages={pages} closing={story} />}
     </>
   );
 }

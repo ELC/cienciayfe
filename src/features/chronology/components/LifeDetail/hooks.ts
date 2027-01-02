@@ -1,9 +1,9 @@
-import { useMemo } from "react";
+import { type RefObject, useMemo, useRef } from "react";
 
 import type { Reference } from "@reference";
 import type { LifeEvent } from "@scientist";
 
-import type { LifeSelection } from "../index.js";
+import { type LifeSelection, type Pages, usePages } from "../index.js";
 
 /** Every moment of the life, and which one the clicked circle starts at. */
 export type MomentList = {
@@ -30,4 +30,23 @@ export function useMoments(selection: LifeSelection): MomentList {
       references: distinct(cited),
     };
   }, [person, cluster]);
+}
+
+/** `key` remounts `body` on every page turn. */
+export type LifePages = {
+  list: MomentList;
+  body: RefObject<HTMLDivElement | null>;
+  pages: Pages<LifeEvent>;
+  key: number;
+};
+
+export function useLifePages(
+  selection: LifeSelection,
+  carousel: boolean,
+): LifePages {
+  const list = useMoments(selection);
+  const body = useRef<HTMLDivElement>(null);
+  const pages = usePages(list.events, list.focus, body);
+  const key = carousel ? 0 : pages.start;
+  return { list, body, pages, key };
 }

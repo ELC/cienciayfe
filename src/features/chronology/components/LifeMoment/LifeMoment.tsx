@@ -26,9 +26,11 @@ export function LifeMoment({
   };
   const tone =
     event.kind === LifeEventKind.Faith ? MomentTone.Accent : MomentTone.Field;
+  const look = { tone };
+  const note = { reference: event.reference, number };
   return (
-    <Moment heading={heading} look={{ tone }}>
-      <Story text={event.story} note={{ reference: event.reference, number }} />
+    <Moment heading={heading} look={look}>
+      <Story text={event.story} note={note} />
     </Moment>
   );
 }

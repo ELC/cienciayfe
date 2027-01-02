@@ -30,13 +30,15 @@ function Item({ event }: ItemProps): ReactElement {
     title: event.title,
     place: `⛪ ${churches.join(", ")}`,
   };
+  const look = { tone: MomentTone.Accent, within: true };
+  const sourceUrl = citeUrl(event.source);
   return (
-    <Moment heading={heading} look={{ tone: MomentTone.Accent, within: true }}>
+    <Moment heading={heading} look={look}>
       <p className="church-detail__note">
         {event.summary}{" "}
         <a
           className="church-detail__source"
-          href={citeUrl(event.source)}
+          href={sourceUrl}
           target="_blank"
           rel="noreferrer"
         >
@@ -66,35 +68,48 @@ type ChurchDetailProps = {
   onClose: () => void;
 };
 
-/** The milestones of one mark: a single one, or a group of close ones. */
-export function ChurchDetail(props: ChurchDetailProps): ReactElement {
-  const { events, paged, onClose } = props;
-  const { text } = useChronologyPage();
+type PagedListProps = { events: ChurchEvent[] };
+
+function PagedList({ events }: PagedListProps): ReactElement {
   const body = useRef<HTMLDivElement>(null);
   const pages = usePages(events, 0, body);
-  const emblem = <span className="church-detail__emblem" aria-hidden="true" />;
-  const list = paged ? (
+  const items = pages.items.map((event) => (
+    <Item key={event.title} event={event} />
+  ));
+  return (
     <>
       <div
         ref={body}
         key={pages.start}
         className="church-detail__list church-detail__list--paged"
       >
-        {pages.items.map((event) => (
-          <Item key={keyOf(event)} event={event} />
-        ))}
+        {items}
       </div>
       <Pager pages={pages} />
     </>
-  ) : (
-    <Moments list={carouselOf(events)} carousel onClose={onClose} />
   );
+}
+
+function ChurchList({
+  events,
+  paged,
+  onClose,
+}: ChurchDetailProps): ReactElement {
+  if (paged) return <PagedList events={events} />;
+  const carousel = carouselOf(events);
+  return <Moments list={carousel} carousel onClose={onClose} />;
+}
+
+/** The milestones of one mark: a single one, or a group of close ones. */
+export function ChurchDetail(props: ChurchDetailProps): ReactElement {
+  const { text } = useChronologyPage();
+  const emblem = <span className="church-detail__emblem" aria-hidden="true" />;
   return (
     <>
-      <DetailHeader media={emblem} onClose={onClose}>
+      <DetailHeader media={emblem} onClose={props.onClose}>
         <p className="church-detail__title">{text.church.title}</p>
       </DetailHeader>
-      {list}
+      <ChurchList {...props} />
     </>
   );
 }

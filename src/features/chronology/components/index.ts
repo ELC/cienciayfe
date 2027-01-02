@@ -17,6 +17,7 @@ export { Life } from "./Life/index.js";
 export { LifeDetail, type MomentList } from "./LifeDetail/index.js";
 export { LifeMoment } from "./LifeMoment/index.js";
 export { LifeHeading } from "./LifeHeading/index.js";
+export { LifeDot } from "./LifeDot/index.js";
 export { LifeDots } from "./LifeDots/index.js";
 export {
   Moment,
