@@ -23,8 +23,8 @@ export function useAnimatedNumber(
       return;
     }
     const began = performance.now();
-    let frame = 0;
     setAnimating(true);
+    let frame = 0;
     const step = (now: number): void => {
       const progress = Math.min(1, (now - began) / duration);
       from.current = start + (target - start) * easeInOut(progress);

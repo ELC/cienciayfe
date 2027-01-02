@@ -17,6 +17,15 @@ function centre(cluster: Cluster, index: number): number {
   return sum / cluster.events.length;
 }
 
+/** Px between the centres of the circles at `index` and the one before it
+ * for their edges to keep CLEARANCE_PX. */
+function gapNeeded(clusters: Cluster[], index: number, sizeOf: SizeOf): number {
+  const radius = (at: number): number =>
+    sizeOf(clusters[at]?.events.length ?? 0, at) / 2;
+  const touching = radius(index - 1) + radius(index) + CLEARANCE_PX;
+  return Math.max(touching, DOT_GAP_PX);
+}
+
 /** Merges the last circle into the previous one while they overlap. */
 function mergeTail(clusters: Cluster[], clustering: Clustering): void {
   const { scale, sizeOf } = clustering;
@@ -24,11 +33,7 @@ function mergeTail(clusters: Cluster[], clustering: Clustering): void {
     const last = clusters[i];
     const previous = clusters[i - 1];
     if (!last || !previous) return;
-    const touching =
-      sizeOf(previous.events.length, i - 1) / 2 +
-      sizeOf(last.events.length, i) / 2 +
-      CLEARANCE_PX;
-    const needed = Math.max(touching, DOT_GAP_PX);
+    const needed = gapNeeded(clusters, i, sizeOf);
     if ((last.year - previous.year) * scale >= needed) return;
     previous.events.push(...last.events);
     clusters.pop();

@@ -51,17 +51,21 @@ function nameArea(fit: Fit, centre: number, row: number): Area {
   };
 }
 
+/** The name's centre: above the portrait at `x`, shifted inwards so it
+ * stays within the chart. */
+function nameCentre(fit: Fit, x: number): number {
+  const { box, person } = fit;
+  const half = box.nameHalf(person);
+  return Math.min(box.bounds[1] - half, Math.max(box.bounds[0] + half, x));
+}
+
 /** A lane's bar and the first free row for its name, or null if taken. */
 function optionAt(fit: Fit, lane: number): Option | null {
-  const { box, taken, person } = fit;
+  const { box, taken } = fit;
   const bar = barArea(fit, lane);
   if (hits(bar, taken.bars) > 0) return null;
   const x = box.cross(lane);
-  const half = box.nameHalf(person);
-  const centre = Math.min(
-    box.bounds[1] - half,
-    Math.max(box.bounds[0] + half, x),
-  );
+  const centre = nameCentre(fit, x);
   const clear = (row: number): boolean => {
     const area = nameArea(fit, centre, row);
     return (
